@@ -266,7 +266,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- KONFIGURACJA DANYCH PORTFOLIO (TUTAJ PODMIENIASZ PLIKI AUDIO I DANE)  -->
+  <!-- KONFIGURACJA DANYCH PORTFOLIO (PODPIĘTE 12 PLIKÓW MP3)                -->
   <!-- ===================================================================== -->
   <script>
     const SITE_CONFIG = {
@@ -275,9 +275,6 @@
       youtube: "https://youtube.com"
     };
 
-    // 6 UTWORÓW Z TWOJEGO PORTFOLIO:
-    // Po wrzuceniu plików MP3 do folderu "audio/" na GitHubie wpisz ich ścieżki w rawUrl i mixUrl
-    // (bez spacji i polskich znaków w nazwach plików, np. "audio/jarek_raw.mp3" oraz "audio/jarek_mix.mp3").
     const MUSIC_DEMOS = [
       {
         id: 1,
@@ -286,8 +283,8 @@
         genre: "Rock / Alt",
         bpm: "74 BPM",
         notes: "Pełny miks wielośladowy (multitrack) od zera: indywidualna obróbka każdego elementu zestawu perkusyjnego (stopa, werbel, tomy, blachy), basu oraz ściany przesterowanych gitar. Kontrola ekspresyjnego wokalu w wysokich rejestrach (saturacja lampowa i wielopasmowa kompresja).",
-        rawUrl: "", // np. "audio/jarek_raw.mp3"
-        mixUrl: ""  // np. "audio/jarek_mix.mp3"
+        rawUrl: "jarek_raw.mp3",
+        mixUrl: "jarek_mix.mp3"
       },
       {
         id: 2,
@@ -296,8 +293,8 @@
         genre: "Rock / Alt",
         bpm: "138 BPM",
         notes: "Zaawansowany miks wielośladowy (multitrack) złożonej aranżacji: szczegółowa obróbka całej perkusji z osobna (spójność fazowa, bramkowanie i punch), separacja solówek gitarowych oraz wielościeżkowych chórków. Kontrola agresywnych częstotliwości w krzyczanym wokalu (2-4 kHz).",
-        rawUrl: "", // np. "audio/enola_raw.mp3"
-        mixUrl: ""  // np. "audio/enola_mix.mp3"
+        rawUrl: "enola_raw.mp3",
+        mixUrl: "enola_mix.mp3"
       },
       {
         id: 3,
@@ -306,8 +303,8 @@
         genre: "Pop / Electronic",
         bpm: "122 BPM",
         notes: "Wyrównanie dużej dynamiki między intymną zwrotką a potężnym, stadionowym refrenem. Przestrzenna obróbka wokalu żeńskiego (długie pogłosy i delaye typu ping-pong), sidechain na syntezatorach oraz głęboki, filmowy dół.",
-        rawUrl: "", // np. "audio/legendy_raw.mp3"
-        mixUrl: ""  // np. "audio/legendy_mix.mp3"
+        rawUrl: "Legendy_raw.mp3",
+        mixUrl: "Legendy_mix.mp3"
       },
       {
         id: 4,
@@ -316,8 +313,8 @@
         genre: "Pop / Electronic",
         bpm: "116 BPM",
         notes: "Nowoczesna obróbka wokalu z wykorzystaniem korekcji wysokości (pitch correction) jako elementu brzmieniowego. Szeroka scena stereo oparta na analogowych syntezatorach, zbalansowany sub-bas oraz klejący bus compression na sumie.",
-        rawUrl: "", // np. "audio/czy_ja_snie_raw.mp3"
-        mixUrl: ""  // np. "audio/czy_ja_snie_mix.mp3"
+        rawUrl: "CZY_JA_%C5%9ANIE_raw.mp3",
+        mixUrl: "CZY_JA_%C5%9ANIE_mix.mp3"
       },
       {
         id: 5,
@@ -326,8 +323,8 @@
         genre: "Rap / Trap",
         bpm: "124 BPM",
         notes: "Obróbka melodyjnego rapu i śpiewanych refrenów z użyciem pitch correction (Auto-Tune) jako elementu stylistycznego. Szerokie rozłożenie podkładu (atmosferyczne pady i chórki w tle), kontrola sybilantów, punch na stopie oraz kontrolowany bas 808.",
-        rawUrl: "", // np. "audio/rockefeller_raw.mp3"
-        mixUrl: ""  // np. "audio/rockefeller_mix.mp3"
+        rawUrl: "rockeffeler_raw.mp3",
+        mixUrl: "rockeffeler_mix.mp3"
       },
       {
         id: 6,
@@ -336,19 +333,18 @@
         genre: "Rap / Trap",
         bpm: "92 BPM",
         notes: "Miks wokalu rapowego z podkładem 2-track: wyeksponowanie szybkiej artykulacji i dynamiki zwrotek bez ostrości w górze pasma. Integracja wokaliz soulowych/chórków z bitem, wyrównanie poziomów między nawijką a refrenem oraz mastering pod streaming.",
-        rawUrl: "", // np. "audio/aureliusz_raw.mp3"
-        mixUrl: ""  // np. "audio/aureliusz_mix.mp3"
+        rawUrl: "aureliusz_raw.mp3",
+        mixUrl: "aureliusz_mix.mp3"
       }
     ];
 
-    // SEKCJA DUBBINGOWA:
     const DUBBING_PROJECTS = [
       {
         id: "dub-1",
         title: "Serial Animowany - Scena Akcji & Dialogi (Odcinek Pilotażowy)",
         role: "Obróbka głosów (Dialogue Edit) • Odbudowa SFX / M&E • Mix 2.0",
         description: "Kompleksowa postprodukcja dźwięku do fragmentu serialu animowanego. Surowe nagrania lektorów z różnych mikrofonów zostały wyrównane barwowo, oczyszczone z szumów tła i osadzone w przestrzeni sceny za pomocą pogłosów konwolucyjnych oraz efektów Foley.",
-        youtubeEmbedUrl: "", // np. "https://www.youtube.com/embed/TWOJE_ID_FILMU"
+        youtubeEmbedUrl: "",
         rawUrl: "",
         mixUrl: ""
       }
@@ -647,8 +643,8 @@
               <div class="flex items-center justify-between mb-3">
                 <span class="text-xs font-semibold text-zinc-300">Porównaj samą ścieżkę głosową:</span>
                 <div class="inline-flex p-1 rounded-lg bg-zinc-900 border border-zinc-800">
-                  <button data-btn-raw="'${dub.id}'" onclick="player.setMode('${dub.id}', 'raw')" class="px-2.5 py-1 rounded text-[11px] font-bold text-zinc-400 hover:text-white transition cursor-pointer">RAW</button>
-                  <button data-btn-mix="'${dub.id}'" onclick="player.setMode('${dub.id}', 'mix')" class="px-2.5 py-1 rounded text-[11px] font-bold bg-orange-500 text-zinc-950 transition cursor-pointer">MIX</button>
+                  <button data-btn-raw="${dub.id}" onclick="player.setMode('${dub.id}', 'raw')" class="px-2.5 py-1 rounded text-[11px] font-bold text-zinc-400 hover:text-white transition cursor-pointer">RAW</button>
+                  <button data-btn-mix="${dub.id}" onclick="player.setMode('${dub.id}', 'mix')" class="px-2.5 py-1 rounded text-[11px] font-bold bg-orange-500 text-zinc-950 transition cursor-pointer">MIX</button>
                 </div>
               </div>
 
