@@ -1,2640 +1,727 @@
 <!DOCTYPE html>
-<html lang="pl">
+<html lang="pl" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BIAŁY OG - Miks, Mastering i Postprodukcja Audio</title>
-  <meta name="description" content="Portfolio inżyniera dźwięku BIAŁY OG - miks i mastering piosenek oraz postprodukcja audio do seriali animowanych i dubbingu." />
-
-  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-
+  <title>BIAŁY OG | Mix, Mastering & Dubbing Studio</title>
+  <meta name="description" content="Profesjonalny mix i mastering muzyki oraz postprodukcja dubbingu do seriali animowanych. Porównaj brzmienie RAW vs MIX w czasie rzeczywistym." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            studio: {
+              bg: '#09090b',
+              card: '#121216',
+              border: '#27272a',
+              accent: '#f97316',
+              accentHover: '#ea580c',
+              cyan: '#06b6d4',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    /* ==========================================================================
-       1. TOKENY DESIGNU (PRO-AUDIO DARK UI)
-       ========================================================================== */
-    :root {
-      --bg-main: #09090b;
-      --bg-card: #121216;
-      --bg-elevated: #18181f;
-      --border: #23232a;
-      --border-hover: #343440;
-
-      --text-primary: #f4f4f5;
-      --text-secondary: #a1a1aa;
-      --text-muted: #71717a;
-
-      /* Kolory trybów A/B */
-      --accent-mix: #ff4d2e;
-      --accent-mix-hover: #ff6246;
-      --accent-mix-soft: rgba(255, 77, 46, 0.14);
-      --accent-mix-border: rgba(255, 77, 46, 0.45);
-
-      --accent-raw: #64748b;
-      --accent-raw-soft: rgba(100, 116, 139, 0.16);
-      --accent-raw-border: rgba(100, 116, 139, 0.45);
-
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-
-      --font-display: 'Space Grotesk', sans-serif;
-      --font-sans: 'Inter', sans-serif;
-      --font-mono: 'JetBrains Mono', monospace;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      -webkit-font-smoothing: antialiased;
-      scroll-behavior: smooth;
-    }
-
     body {
-      min-height: 100vh;
-      background-color: var(--bg-main);
-      color: var(--text-primary);
-      line-height: 1.55;
-      overflow-x: hidden;
-      display: flex;
-      flex-direction: column;
+      background-color: #09090b;
+      color: #fafafa;
     }
-
-    h1, h2, h3, h4 {
-      font-family: var(--font-display);
-      letter-spacing: -0.02em;
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    /* Pasek przewijania */
-    ::-webkit-scrollbar {
-      width: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-main);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #272730;
-      border-radius: 999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #3a3a47;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* ==========================================================================
-       2. PRZYKLEJONY NAGŁÓWEK (LOGO + 2 ZAKŁADKI Z LICZNIKAMI + KONTAKT)
-       ========================================================================== */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(9, 9, 11, 0.88);
+    .glass-panel {
+      background: rgba(18, 18, 22, 0.78);
       backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
-
-    .header-inner {
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    .glow-orange {
+      box-shadow: 0 0 28px -6px rgba(249, 115, 22, 0.35);
     }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.01em;
-      white-space: nowrap;
+    .glow-cyan {
+      box-shadow: 0 0 28px -6px rgba(6, 182, 212, 0.35);
     }
-
-    .brand-led {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background-color: var(--accent-mix);
-      box-shadow: 0 0 10px rgba(255, 77, 46, 0.75);
-    }
-
-    .brand-tag {
-      display: none;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      font-weight: 500;
-      color: var(--text-muted);
-      padding: 2px 7px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-    }
-
-    @media (min-width: 768px) {
-      .brand-tag {
-        display: inline-block;
-      }
-    }
-
-    /* Dwie zakładki w centrum */
-    .main-tabs {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 4px;
-      gap: 4px;
-    }
-
-    .tab-btn {
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-family: var(--font-display);
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
-      min-height: 38px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .tab-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .tab-btn.active {
-      background: var(--accent-mix);
-      color: #ffffff;
-      box-shadow: 0 2px 14px rgba(255, 77, 46, 0.3);
-    }
-
-    .tab-count {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-secondary);
-      transition: background-color 0.2s ease, color 0.2s ease;
-    }
-
-    .tab-btn.active .tab-count {
-      background: rgba(9, 9, 11, 0.28);
-      color: #ffffff;
-    }
-
-    /* Przycisk Kontakt */
-    .contact-btn {
-      padding: 9px 16px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--bg-card);
-      color: var(--text-primary);
-      font-size: 0.85rem;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-      white-space: nowrap;
-      min-height: 40px;
-    }
-
-    .contact-btn:hover {
-      border-color: var(--border-hover);
-      background: var(--bg-elevated);
-    }
-
-    .contact-btn svg {
-      width: 15px;
-      height: 15px;
-      color: var(--accent-mix);
-    }
-
-    @media (max-width: 640px) {
-      .header-inner {
-        padding: 12px 0;
-        flex-wrap: wrap;
-      }
-      .main-tabs {
-        order: 3;
-        width: 100%;
-      }
-      .tab-btn {
-        flex: 1;
-        justify-content: center;
-        padding: 10px 12px;
-      }
-    }
-
-    /* ==========================================================================
-       3. GŁÓWNA ZAWARTOŚĆ I NAGŁÓWKI SEKCJI
-       ========================================================================== */
-    main {
-      flex: 1;
-      padding: 36px 0 72px;
-    }
-
-    .tab-panel {
-      display: none;
-      animation: panelFade 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .tab-panel.active {
-      display: block;
-    }
-
-    @keyframes panelFade {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .section-header {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 30px;
-      padding-bottom: 22px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    @media (min-width: 768px) {
-      .section-header {
-        flex-direction: row;
-        align-items: flex-end;
-        justify-content: space-between;
-      }
-    }
-
-    .section-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent-mix);
-      margin-bottom: 6px;
-    }
-
-    .section-title {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
-      font-weight: 700;
-      line-height: 1.15;
-    }
-
-    .section-subtitle {
-      color: var(--text-secondary);
-      font-size: 0.94rem;
-      max-width: 620px;
-      margin-top: 8px;
-    }
-
-    .legend-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      padding: 9px 14px;
-      border-radius: var(--radius-md);
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--text-secondary);
-      flex-shrink: 0;
-    }
-
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .dot-raw {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-raw);
-    }
-
-    .dot-mix {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent-mix);
-    }
-
-    /* ==========================================================================
-       4. ZAKŁADKA MUZYKA - SIATKA 2 KOLUMNY (10 KART REALIZACJI)
-       ========================================================================== */
-    .music-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 20px;
-    }
-
-    @media (min-width: 860px) {
-      .music-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .track-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      transition: border-color 0.22s ease, box-shadow 0.22s ease;
-    }
-
-    .track-card:hover {
-      border-color: var(--border-hover);
-    }
-
-    .track-card.is-playing.mode-mix {
-      border-color: var(--accent-mix-border);
-      box-shadow: 0 0 0 1px rgba(255, 77, 46, 0.12), 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .track-card.is-playing.mode-raw {
-      border-color: var(--accent-raw-border);
-      box-shadow: 0 0 0 1px rgba(100, 116, 139, 0.14), 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .track-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .track-title-wrap {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      min-width: 0;
-    }
-
-    .track-num {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 8px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .track-title {
-      font-size: 1.08rem;
-      font-weight: 600;
-      line-height: 1.25;
-      color: var(--text-primary);
-    }
-
-    .genre-badge {
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 3px 8px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .track-desc {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* Wizualizer Canvas */
-    .waveform-box {
-      position: relative;
-      width: 100%;
-      height: 68px;
-      border-radius: 10px;
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      overflow: hidden;
+    input[type="range"] {
+      -webkit-appearance: none;
+      background: transparent;
       cursor: pointer;
-      user-select: none;
-      transition: border-color 0.2s ease;
     }
-
-    .waveform-box:hover {
-      border-color: var(--border-hover);
-    }
-
-    .waveform-canvas {
-      display: block;
-      width: 100%;
-      height: 100%;
-    }
-
-    .waveform-mode-tag {
-      position: absolute;
-      top: 6px;
-      right: 8px;
-      font-family: var(--font-mono);
-      font-size: 0.64rem;
-      font-weight: 600;
-      padding: 2px 6px;
-      border-radius: 5px;
-      pointer-events: none;
-      letter-spacing: 0.03em;
-    }
-
-    .mode-mix .waveform-mode-tag {
-      background: var(--accent-mix-soft);
-      color: #ff8a75;
-      border: 1px solid var(--accent-mix-border);
-    }
-
-    .mode-raw .waveform-mode-tag {
-      background: var(--accent-raw-soft);
-      color: #cbd5e1;
-      border: 1px solid var(--accent-raw-border);
-    }
-
-    /* Pasek sterowania karty */
-    .player-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: auto;
-    }
-
-    .player-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex: 1;
-      min-width: 220px;
-    }
-
-    .play-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 11px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hover);
-      color: var(--text-primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .play-btn:hover {
-      border-color: var(--text-secondary);
-      transform: scale(1.03);
-    }
-
-    .play-btn:active {
-      transform: scale(0.96);
-    }
-
-    .is-playing.mode-mix .play-btn {
-      background: var(--accent-mix);
-      border-color: var(--accent-mix);
-      color: #ffffff;
-      box-shadow: 0 4px 14px rgba(255, 77, 46, 0.35);
-    }
-
-    .is-playing.mode-raw .play-btn {
-      background: var(--accent-raw);
-      border-color: var(--accent-raw);
-      color: #ffffff;
-    }
-
-    .play-btn svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    .spinner {
-      width: 17px;
-      height: 17px;
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      border-top-color: #ffffff;
-      border-radius: 50%;
-      animation: spin 0.7s linear infinite;
-      display: none;
-    }
-
-    .is-loading .spinner {
-      display: block;
-    }
-
-    .is-loading .icon-play,
-    .is-loading .icon-pause {
-      display: none !important;
-    }
-
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
-
-    /* Dwustanowy przełącznik A/B */
-    .ab-toggle {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-      gap: 3px;
-      flex: 1;
-      max-width: 260px;
-    }
-
-    .ab-btn {
-      flex: 1;
-      padding: 8px 10px;
-      border-radius: 7px;
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      transition: all 0.16s ease;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 36px;
-      white-space: nowrap;
-    }
-
-    .ab-btn:hover {
-      color: var(--text-primary);
-    }
-
-    .ab-btn .led {
-      width: 6px;
+    input[type="range"]::-webkit-slider-runnable-track {
       height: 6px;
-      border-radius: 50%;
-      background: currentColor;
-      opacity: 0.35;
-    }
-
-    .ab-btn.raw.active {
-      background: var(--accent-raw-soft);
-      color: #cbd5e1;
-      border: 1px solid var(--accent-raw-border);
-    }
-
-    .ab-btn.raw.active .led {
-      background: var(--accent-raw);
-      opacity: 1;
-      box-shadow: 0 0 8px rgba(100, 116, 139, 0.85);
-    }
-
-    .ab-btn.mix.active {
-      background: var(--accent-mix-soft);
-      color: #ff8a75;
-      border: 1px solid var(--accent-mix-border);
-    }
-
-    .ab-btn.mix.active .led {
-      background: var(--accent-mix);
-      opacity: 1;
-      box-shadow: 0 0 8px rgba(255, 77, 46, 0.9);
-    }
-
-    .time-readout {
-      font-family: var(--font-mono);
-      font-size: 0.76rem;
-      color: var(--text-secondary);
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      padding: 8px 10px;
-      border-radius: 9px;
-      white-space: nowrap;
-    }
-
-    .time-readout .curr {
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    /* ==========================================================================
-       5. ZAKŁADKA DUBBING - WYRÓŻNIONY SHOWCASE (PEŁNA SZEROKOŚĆ) + 4 ETAPY
-       ========================================================================== */
-    .dubbing-list {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      margin-bottom: 44px;
-    }
-
-    .dub-showcase {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 1fr;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    @media (min-width: 900px) {
-      .dub-showcase {
-        grid-template-columns: 5fr 7fr;
-      }
-    }
-
-    .dub-showcase.is-playing.mode-mix {
-      border-color: var(--accent-mix-border);
-      box-shadow: 0 0 0 1px rgba(255, 77, 46, 0.14), 0 16px 36px rgba(0, 0, 0, 0.5);
-    }
-
-    .dub-showcase.is-playing.mode-raw {
-      border-color: var(--accent-raw-border);
-      box-shadow: 0 0 0 1px rgba(100, 116, 139, 0.16), 0 16px 36px rgba(0, 0, 0, 0.5);
-    }
-
-    /* Lewa strona: panel wizualny 16:9 z przyciskiem YouTube */
-    .dub-visual {
-      position: relative;
-      min-height: 240px;
-      background: linear-gradient(135deg, #1b1318 0%, #101016 55%, #261410 100%);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      cursor: pointer;
-      overflow: hidden;
-    }
-
-    @media (min-width: 900px) {
-      .dub-visual {
-        border-bottom: none;
-        border-right: 1px solid var(--border);
-        min-height: 320px;
-      }
-    }
-
-    .dub-visual-waves {
-      position: absolute;
-      inset: 0;
-      opacity: 0.22;
-      pointer-events: none;
-    }
-
-    .dub-play-circle {
-      position: relative;
-      z-index: 2;
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      background: rgba(9, 9, 11, 0.8);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
-      margin-bottom: 12px;
-    }
-
-    .dub-visual:hover .dub-play-circle {
-      background: var(--accent-mix);
-      border-color: var(--accent-mix);
-      transform: scale(1.06);
-    }
-
-    .dub-visual-caption {
-      position: relative;
-      z-index: 2;
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: #e4e4e7;
-      background: rgba(9, 9, 11, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 5px 11px;
       border-radius: 999px;
     }
-
-    .dub-visual-top-badge {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      z-index: 2;
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      color: #ff8a75;
-      background: rgba(255, 77, 46, 0.14);
-      border: 1px solid var(--accent-mix-border);
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-
-    /* Prawa strona: szczegóły projektu + odtwarzacz A/B */
-    .dub-content {
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .dub-content {
-        padding: 28px;
-      }
-    }
-
-    .dub-category {
-      font-family: var(--font-mono);
-      font-size: 0.74rem;
-      color: var(--accent-mix);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .dub-title {
-      font-size: clamp(1.3rem, 2.2vw, 1.65rem);
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .dub-desc {
-      font-size: 0.9rem;
-      color: var(--text-secondary);
-      line-height: 1.6;
-    }
-
-    .dub-ab-toggle {
-      max-width: 390px;
-    }
-
-    .dub-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .yt-scene-btn {
-      padding: 10px 18px;
-      border-radius: 10px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-hover);
-      color: var(--text-primary);
-      font-size: 0.86rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
-    }
-
-    .yt-scene-btn:hover {
-      border-color: var(--accent-mix-border);
-      background: rgba(255, 77, 46, 0.1);
-    }
-
-    .yt-scene-btn svg {
-      color: var(--accent-mix);
-    }
-
-    .source-note {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    /* Sekcja 4 etapów pracy nad dźwiękiem do animacji */
-    .workflow-block {
-      border-top: 1px solid var(--border);
-      padding-top: 34px;
-    }
-
-    .workflow-heading {
-      font-size: 1.28rem;
-      font-weight: 700;
-      margin-bottom: 18px;
-    }
-
-    .workflow-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    @media (min-width: 640px) {
-      .workflow-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (min-width: 980px) {
-      .workflow-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .workflow-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px;
-    }
-
-    .workflow-num {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--accent-mix);
-      margin-bottom: 8px;
-    }
-
-    .workflow-title {
-      font-size: 0.96rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-    }
-
-    .workflow-text {
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-      line-height: 1.5;
-    }
-
-    /* ==========================================================================
-       6. STOPKA, MODALE (KONTAKT + YOUTUBE) I TOAST
-       ========================================================================== */
-    .site-footer {
-      border-top: 1px solid var(--border);
-      padding: 22px 0;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.2s ease;
-    }
-
-    .modal-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-box {
-      width: 100%;
-      max-width: 460px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-hover);
-      border-radius: var(--radius-lg);
-      overflow: hidden;
-      transform: translateY(12px) scale(0.98);
-      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
-    }
-
-    .modal-box.wide {
-      max-width: 780px;
-    }
-
-    .modal-backdrop.open .modal-box {
-      transform: translateY(0) scale(1);
-    }
-
-    .modal-header {
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .modal-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-    }
-
-    .modal-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-secondary);
-      transition: color 0.18s ease, border-color 0.18s ease;
-    }
-
-    .modal-close:hover {
-      color: var(--text-primary);
-      border-color: var(--border-hover);
-    }
-
-    .modal-body {
-      padding: 20px;
-    }
-
-    .email-row {
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .email-text {
-      font-family: var(--font-mono);
-      font-size: 0.9rem;
-      color: var(--text-primary);
-      word-break: break-all;
-    }
-
-    .copy-btn {
-      padding: 8px 13px;
-      border-radius: 8px;
-      background: var(--accent-mix);
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: background-color 0.18s ease;
-    }
-
-    .copy-btn:hover {
-      background: var(--accent-mix-hover);
-    }
-
-    .social-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .social-card {
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.86rem;
-      font-weight: 500;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .social-card:hover {
-      border-color: var(--accent-mix-border);
-      background: var(--bg-elevated);
-    }
-
-    .social-handle {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      color: var(--text-muted);
-    }
-
-    .video-frame-wrap {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: var(--bg-main);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .video-frame-wrap iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
-
-    .video-empty {
-      padding: 24px;
-      text-align: center;
-      max-width: 480px;
-    }
-
-    .video-empty code {
-      font-family: var(--font-mono);
-      font-size: 0.8rem;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      padding: 2px 6px;
-      border-radius: 5px;
-      color: #ff8a75;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 80;
-      background: #181820;
-      border: 1px solid var(--border-hover);
-      color: var(--text-primary);
-      padding: 11px 16px;
-      border-radius: 10px;
-      font-size: 0.84rem;
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
-      opacity: 0;
-      transform: translateY(12px);
-      pointer-events: none;
-      transition: all 0.22s ease;
-    }
-
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .toast-dot {
-      width: 8px;
-      height: 8px;
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 14px;
+      width: 14px;
       border-radius: 50%;
-      background: #22c55e;
+      background: #ffffff;
+      margin-top: -4px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.6);
     }
   </style>
 </head>
-<body>
+<body class="antialiased selection:bg-orange-500/30 selection:text-orange-200">
 
-  <!-- ==================== PRZYKLEJONY NAGŁÓWEK ==================== -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <div class="brand">
-        <span class="brand-led" aria-hidden="true"></span>
-        <span>BIAŁY OG</span>
-        <span class="brand-tag">AUDIO</span>
-      </div>
+  <!-- NAWIGACJA -->
+  <header class="fixed top-0 inset-x-0 z-50 glass-panel border-b border-zinc-800/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center font-display font-bold text-zinc-950 text-sm tracking-tighter group-hover:scale-105 transition">
+          OG
+        </div>
+        <span class="font-display font-bold text-lg tracking-wider text-white">BIAŁY <span class="text-orange-500">OG</span></span>
+      </a>
 
-      <nav class="main-tabs" role="tablist" aria-label="Zakładki portfolio">
-        <button id="tabBtnMusic" class="tab-btn active" role="tab" aria-selected="true" aria-controls="panelMusic" data-tab="music">
-          <span>Muzyka</span>
-          <span id="musicCountBadge" class="tab-count">10</span>
-        </button>
-        <button id="tabBtnDubbing" class="tab-btn" role="tab" aria-selected="false" aria-controls="panelDubbing" data-tab="dubbing">
-          <span>Dubbing</span>
-          <span id="dubbingCountBadge" class="tab-count">1</span>
-        </button>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-zinc-400">
+        <a href="#muzyka" class="hover:text-white transition">Mix & Mastering</a>
+        <a href="#dubbing" class="hover:text-white transition">Dubbing & Animacja</a>
+        <a href="#proces" class="hover:text-white transition">Jak pracuję</a>
       </nav>
 
-      <button id="openContactBtn" class="contact-btn" type="button">
-        <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-        </svg>
-        <span>Kontakt</span>
-      </button>
+      <div class="flex items-center gap-3">
+        <button onclick="openContactModal()" class="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-zinc-950 font-semibold text-sm transition cursor-pointer">
+          Wyceń projekt
+        </button>
+      </div>
     </div>
   </header>
 
-  <!-- ==================== GŁÓWNA ZAWARTOŚĆ ==================== -->
-  <main class="container">
+  <!-- HERO -->
+  <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
+    <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[620px] h-[320px] bg-orange-500/15 blur-[130px] rounded-full pointer-events-none"></div>
+    <div class="absolute top-48 right-10 w-[340px] h-[260px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
 
-    <!-- ZAKŁADKA 1: MUZYKA (10 MIEJSC) -->
-    <section id="panelMusic" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnMusic">
-      <div class="section-header">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        Przyjmuję zlecenia na mix/mastering i postprodukcję audio
+      </div>
+
+      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
+        Brzmienie, które wynosi <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500">muzykę i obraz</span> na poziom studyjny.
+      </h1>
+
+      <p class="mt-6 text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+        Nazywam się <strong class="text-zinc-200">BIAŁY OG</strong>. Zajmuję się kompleksowym miksem i masteringiem utworów muzycznych oraz obróbką głosów, SFX i miksem dubbingu do seriali animowanych. Przełączaj tryb <strong class="text-orange-400">RAW / MIX</strong> w czasie rzeczywistym i usłysz różnicę bez cięć.
+      </p>
+
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+        <a href="#muzyka" class="px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-zinc-950 font-bold text-sm transition glow-orange">
+          Posłuchaj porównań A/B (Muzyka)
+        </a>
+        <a href="#dubbing" class="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold text-sm transition">
+          Zobacz realizacje dubbingowe
+        </a>
+      </div>
+
+      <!-- STATYSTYKI / KOMPETENCJE -->
+      <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
+        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+          <div class="font-display text-2xl font-bold text-white">A/B Sync</div>
+          <div class="text-xs text-zinc-400 mt-1">Natychmiastowy odsłuch RAW vs MIX</div>
+        </div>
+        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+          <div class="font-display text-2xl font-bold text-orange-400">6+</div>
+          <div class="text-xs text-zinc-400 mt-1">Zrealizowanych miksów w portfolio</div>
+        </div>
+        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+          <div class="font-display text-2xl font-bold text-cyan-400">Dubbing</div>
+          <div class="text-xs text-zinc-400 mt-1">Synchronizacja ust, Foley & mix 2.0</div>
+        </div>
+        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+          <div class="font-display text-2xl font-bold text-white">-14 / -9 LUFS</div>
+          <div class="text-xs text-zinc-400 mt-1">Gotowe pod Spotify, YouTube i emisję</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 1: MUZYKA (6 SLOTÓW A/B) -->
+  <section id="muzyka" class="py-20 border-t border-zinc-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
         <div>
-          <p class="section-eyebrow">Portfolio Realizacji</p>
-          <h1 class="section-title">Miks i Mastering - Realizacje</h1>
-          <p class="section-subtitle">
-            Uruchom dowolny utwór poniżej i przełączaj tryb PRZED (RAW) / PO (MIX) w czasie rzeczywistym podczas odsłuchu, bez przerywania odtwarzania.
+          <span class="text-orange-500 font-semibold text-xs uppercase tracking-widest">Portfolio Muzyczne</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Mix & Mastering — Porównanie A/B</h2>
+          <p class="text-zinc-400 text-sm mt-2 max-w-xl">
+            Kliknij <strong class="text-zinc-200">Play</strong> na dowolnym utworze, a następnie przełączaj przyciski <span class="px-1.5 py-0.5 rounded bg-zinc-800 text-zinc-300 text-xs font-mono">RAW</span> i <span class="px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-400 text-xs font-mono">MIX / MASTER</span> w trakcie odtwarzania, aby ocenić czystość wokalu, przestrzeń i dynamikę.
           </p>
         </div>
-        <div class="legend-pill">
-          <span class="legend-item"><span class="dot-raw"></span>PRZED (RAW)</span>
-          <span class="legend-item"><span class="dot-mix"></span>PO (MIX)</span>
+
+        <!-- FILTR GATUNKÓW -->
+        <div id="genre-filters" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-500 text-zinc-950 transition cursor-pointer">Wszystkie (6)</button>
+          <button data-filter="Rap / Trap" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition cursor-pointer">Rap / Trap</button>
+          <button data-filter="Pop / R&B" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition cursor-pointer">Pop / R&B</button>
+          <button data-filter="Rock / Alt" class="filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition cursor-pointer">Rock / Alt</button>
         </div>
       </div>
 
-      <div id="musicGrid" class="music-grid">
-        <!-- 10 kart generowanych dynamicznie z MUSIC_DEMOS -->
-      </div>
-    </section>
+      <!-- KONTENER NA 6 KART MUZYCZNYCH -->
+      <div id="music-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </div>
+  </section>
 
-    <!-- ZAKŁADKA 2: DUBBING (1 WYRÓŻNIONA REALIZACJA + 4 ETAPY) -->
-    <section id="panelDubbing" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnDubbing">
-      <div class="section-header">
-        <div>
-          <p class="section-eyebrow">Audio do Seriali Animowanych</p>
-          <h1 class="section-title">Postprodukcja Audio i Dubbing</h1>
-          <p class="section-subtitle">
-            Kompleksowa obróbka dźwięku do animacji i fandubbingu - od czyszczenia i montażu dialogów po sound design, przestrzeń i finalny miks pod YouTube.
+  <!-- SEKCJA 2: DUBBING & POSTPRODUKCJA ANIMACJI -->
+  <section id="dubbing" class="py-20 border-t border-zinc-900 bg-zinc-950/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="mb-10">
+        <span class="text-cyan-400 font-semibold text-xs uppercase tracking-widest">Postprodukcja Głosu & Obrazu</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Dubbing do seriali animowanych</h2>
+        <p class="text-zinc-400 text-sm mt-2 max-w-2xl">
+          Kompleksowa obróbka ścieżek dialogowych (czyszczenie, korekcja barwy, dopasowanie pogłosu pomieszczenia do sceny), odbudowa tła M&E (Music & Effects) oraz finalny mix pod emisję wideo.
+        </p>
+      </div>
+
+      <!-- KONTENER NA PROJEKTY DUBBINGOWE -->
+      <div id="dubbing-container" class="space-y-8"></div>
+    </div>
+  </section>
+
+  <!-- SEKCJA 3: PROCES WSPÓŁPRACY -->
+  <section id="proces" class="py-20 border-t border-zinc-900">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-orange-500 font-semibold text-xs uppercase tracking-widest">Workflow</span>
+        <h2 class="font-display text-3xl font-bold text-white mt-1">Jak wygląda współpraca?</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-studio-card border border-studio-border">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 font-display font-bold flex items-center justify-center mb-4">01</div>
+          <h3 class="font-display font-bold text-lg text-white">Wysyłka śladów (Stems)</h3>
+          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+            Przesyłasz surowe ścieżki WAV (24-bit) lub projekt z wyłączonymi efektami na sumie wraz z utworem referencyjnym lub klipem wideo.
           </p>
         </div>
-        <div class="legend-pill">
-          <span class="legend-item"><span class="dot-raw"></span>SUROWE DIALOGI</span>
-          <span class="legend-item"><span class="dot-mix"></span>FINALNY MIKS + SFX</span>
+
+        <div class="p-6 rounded-2xl bg-studio-card border border-studio-border">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 font-display font-bold flex items-center justify-center mb-4">02</div>
+          <h3 class="font-display font-bold text-lg text-white">Mix, edycja i poprawki</h3>
+          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+            Wyrównuję dynamikę, stroję i czyszczę wokale, buduję przestrzeń oraz spójność pasmową. W cenie otrzymujesz pakiet darmowych poprawek.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-studio-card border border-studio-border">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 font-display font-bold flex items-center justify-center mb-4">03</div>
+          <h3 class="font-display font-bold text-lg text-white">Gotowe pliki emisyjne</h3>
+          <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
+            Otrzymujesz zmasterowany plik WAV 24-bit/48kHz, wersję MP3 320kbps oraz — na życzenie — wersję instrumentalną i acapella.
+          </p>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div id="dubbingList" class="dubbing-list">
-        <!-- Karta wyróżniona generowana dynamicznie z DUBBING_PROJECTS -->
+  <!-- STOPKA / KONTAKT -->
+  <footer class="py-14 border-t border-zinc-900 bg-zinc-950">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <div class="font-display font-bold text-xl text-white">BIAŁY <span class="text-orange-500">OG</span></div>
+        <p class="text-xs text-zinc-500 mt-1">Mix & Mastering • Postprodukcja Dubbingu • Sound Design</p>
       </div>
 
-      <!-- 4 etapy pracy nad dźwiękiem do animacji -->
-      <div class="workflow-block">
-        <h2 class="workflow-heading">Etapy pracy nad audio do animacji</h2>
-        <div class="workflow-grid">
-          <article class="workflow-card">
-            <div class="workflow-num">01</div>
-            <h3 class="workflow-title">Czyszczenie i edycja dialogów</h3>
-            <p class="workflow-text">Odszumianie nagrań z różnych mikrofonów, usuwanie klików, wyrównanie barwy oraz precyzyjne dopasowanie do ruchu warg (lip-sync).</p>
-          </article>
-          <article class="workflow-card">
-            <div class="workflow-num">02</div>
-            <h3 class="workflow-title">Sound Design i SFX</h3>
-            <p class="workflow-text">Dobór i warstwowanie efektów specjalnych, kroków (foley) oraz akcentów dźwiękowych podkreślających dynamikę animacji.</p>
-          </article>
-          <article class="workflow-card">
-            <div class="workflow-num">03</div>
-            <h3 class="workflow-title">Atmosfera i przestrzeń</h3>
-            <p class="workflow-text">Budowanie tła lokacji, panoramowanie źródeł dźwięku oraz dobór pogłosu dopasowanego do wnętrza lub pleneru sceny.</p>
-          </article>
-          <article class="workflow-card">
-            <div class="workflow-num">04</div>
-            <h3 class="workflow-title">Miks końcowy i loudness</h3>
-            <p class="workflow-text">Czytelny balans dialogów, muzyki i efektów oraz mastering głośności zgodny ze standardami YouTube i platform wideo.</p>
-          </article>
-        </div>
+      <div class="flex flex-wrap items-center gap-4 text-sm">
+        <a id="footer-email" href="mailto:kontakt@bialyog.pl" class="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-200 transition">
+          kontakt@bialyog.pl
+        </a>
+        <a id="footer-ig" href="https://instagram.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition">
+          Instagram
+        </a>
+        <a id="footer-yt" href="https://youtube.com" target="_blank" rel="noopener" class="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 border border-zinc-800 text-zinc-400 hover:text-white transition">
+          YouTube
+        </a>
       </div>
-    </section>
-
-  </main>
-
-  <!-- ==================== STOPKA ==================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <span>&copy; 2026 BIAŁY OG - Miks, Mastering i Postprodukcja Audio</span>
-      <span>Odsłuch A/B w czasie rzeczywistym (Web Audio API)</span>
     </div>
   </footer>
 
-  <!-- ==================== MODAL: KONTAKT ==================== -->
-  <div id="contactModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h2 id="contactModalTitle" class="modal-title">Kontakt i współpraca</h2>
-        <button id="closeContactBtn" class="modal-close" type="button" aria-label="Zamknij okno kontaktu">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M6 18L18 6" />
-          </svg>
-        </button>
-      </div>
-      <div class="modal-body">
-        <p style="font-size: 0.86rem; color: var(--text-secondary); margin-bottom: 14px;">
-          Masz utwór do miksu/masteringu albo projekt animacji do udźwiękowienia? Napisz na e-mail lub odezwij się przez social media.
-        </p>
+  <!-- MODAL KONTAKTOWY -->
+  <div id="contact-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-2xl max-w-md w-full p-6 relative shadow-2xl">
+      <button onclick="closeContactModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+      <h3 class="font-display text-2xl font-bold text-white">Wyślij zapytanie</h3>
+      <p class="text-xs text-zinc-400 mt-1">Opisz krótko projekt (liczba utworów lub długość odcinka dubbingu).</p>
 
-        <div class="email-row">
-          <span id="contactEmailText" class="email-text"></span>
-          <button id="copyEmailBtn" class="copy-btn" type="button">
-            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
-            </svg>
-            <span id="copyEmailLabel">Kopiuj</span>
-          </button>
-        </div>
-
-        <div id="socialGrid" class="social-grid">
-          <!-- Generowane dynamicznie z SITE_CONFIG -->
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ==================== MODAL: ZOBACZ SCENĘ (YOUTUBE) ==================== -->
-  <div id="sceneModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="sceneModalTitle">
-    <div class="modal-box wide">
-      <div class="modal-header">
+      <form onsubmit="handleContactSubmit(event)" class="mt-5 space-y-4">
         <div>
-          <p id="sceneModalCategory" style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-mix); text-transform: uppercase;"></p>
-          <h2 id="sceneModalTitle" class="modal-title"></h2>
+          <label class="block text-xs font-medium text-zinc-300 mb-1">Rodzaj usługi</label>
+          <select id="service-type" class="w-full px-3 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-orange-500">
+            <option value="Mix + Mastering utworu">Mix + Mastering utworu</option>
+            <option value="Sam Mastering">Sam Mastering</option>
+            <option value="Postprodukcja / Mix Dubbingu">Postprodukcja / Mix Dubbingu</option>
+            <option value="Pakiet EP / Album">Pakiet EP / Album</option>
+          </select>
         </div>
-        <button id="closeSceneBtn" class="modal-close" type="button" aria-label="Zamknij podgląd sceny">
-          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M6 18L18 6" />
-          </svg>
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1">Twój e-mail lub Discord/IG</label>
+          <input id="client-contact" type="text" required placeholder="np. artysta@gmail.com lub @nick" class="w-full px-3 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-orange-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-zinc-300 mb-1">Szczegóły projektu</label>
+          <textarea id="client-message" rows="3" required placeholder="Link do dema, liczba ścieżek, termin..." class="w-full px-3 py-2.5 rounded-lg bg-zinc-950 border border-zinc-800 text-sm text-white focus:outline-none focus:border-orange-500"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-orange-500 hover:bg-orange-600 text-zinc-950 font-bold text-sm transition cursor-pointer">
+          Otwórz wiadomość e-mail
         </button>
-      </div>
-      <div class="modal-body">
-        <div id="sceneVideoWrap" class="video-frame-wrap">
-          <!-- Iframe YouTube lub instrukcja -->
-        </div>
-        <p id="sceneModalDesc" style="font-size: 0.86rem; color: var(--text-secondary); margin-top: 14px;"></p>
-      </div>
+      </form>
     </div>
   </div>
 
-  <!-- ==================== POWIADOMIENIE TOAST ==================== -->
-  <div id="toast" class="toast" role="status" aria-live="polite">
-    <span class="toast-dot"></span>
-    <span id="toastText">Skopiowano!</span>
-  </div>
-
-  <!-- ==================== KONFIGURACJA I SILNIK AUDIO ==================== -->
+  <!-- ===================================================================== -->
+  <!-- KONFIGURACJA DANYCH PORTFOLIO (TUTAJ PODMIENIASZ PLIKI AUDIO I OPISY) -->
+  <!-- ===================================================================== -->
   <script>
-    /* ==========================================================================
-       SEKCJA KONFIGURACYJNA - TUTAJ EDYTUJESZ DANE, TEKSTY I PLIKI AUDIO
-       ========================================================================== */
-
-    // 1. DANE KONTAKTOWE I SOCIAL MEDIA
     const SITE_CONFIG = {
       email: "kontakt@bialyog.pl",
-      socials: [
-        { name: "YouTube", handle: "@bialyog", url: "https://youtube.com" },
-        { name: "Discord", handle: "bialyog", url: "https://discord.com" },
-        { name: "Instagram", handle: "@bialyog", url: "https://instagram.com" },
-        { name: "TikTok", handle: "@bialyog", url: "https://tiktok.com" }
-      ]
+      instagram: "https://instagram.com",
+      youtube: "https://youtube.com"
     };
 
-    // 2. ZAKŁADKA "MUZYKA" - DOKŁADNIE 10 MIEJSC NA REALIZACJE
-    // Instrukcja podmiany audio:
-    // - Utwórz folder "audio" obok pliku index.html i wrzuć zsynchronizowane pliki MP3.
-    // - Wpisz ścieżki w polach rawUrl oraz mixUrl (oba pliki muszą mieć ten sam start).
-    // - Jeśli rawUrl lub mixUrl pozostaną puste "", odtwarzacz uruchomi wbudowany podgląd Web Audio API.
+    // 6 SLOTÓW MUZYCZNYCH:
+    // Aby podpiąć swoje pliki MP3, wrzuć je do folderu "audio/" obok tego pliku HTML
+    // i wpisz ścieżki w rawUrl oraz mixUrl (np. "audio/utwor1_raw.mp3").
+    // Gdy rawUrl lub mixUrl są puste (""), odtwarzacz generuje demonstracyjny sygnał syntetyczny (Przed vs Po miksie).
     const MUSIC_DEMOS = [
       {
-        id: "track-01",
-        title: "Nocny Blok",
+        id: 1,
+        title: "Nocny Przelot",
+        artist: "BIAŁY OG feat. Guest",
         genre: "Rap / Trap",
-        desc: "Miks wokalu, kontrola i saturacja 808, czyszczenie dołu, mastering pod Spotify (-14 LUFS).",
-        rawUrl: "", // np. 'audio/utwor01_raw.mp3'
-        mixUrl: ""  // np. 'audio/utwor01_mix.mp3'
+        bpm: "142 BPM",
+        notes: "Korekcja sybilantów, saturacja basu 808, kompresja równoległa wokalu i szeroki mastering.",
+        rawUrl: "",
+        mixUrl: ""
       },
       {
-        id: "track-02",
-        title: "Szklane Miasto",
-        genre: "Alt-Rock",
-        desc: "Separacja gitar i basu, wycięcie zamulenia w 300 Hz, mocny punch werbla i spójny master.",
-        rawUrl: "", // np. 'audio/utwor02_raw.mp3'
-        mixUrl: ""  // np. 'audio/utwor02_mix.mp3'
+        id: 2,
+        title: "Zimne Światła",
+        artist: "Klienci Studio #02",
+        genre: "Rap / Trap",
+        bpm: "128 BPM",
+        notes: "Czyszczenie pogłosu domowego pokoju, wyrównanie dynamiki wokalu i klejący bus compression.",
+        rawUrl: "",
+        mixUrl: ""
       },
       {
-        id: "track-03",
-        title: "Neon Drive",
-        genre: "Synthwave",
-        desc: "Poszerzenie stereo syntezatorów, sidechain basu pod stopę, analogowe nasycenie i jasna góra.",
-        rawUrl: "", // np. 'audio/utwor03_raw.mp3'
-        mixUrl: ""  // np. 'audio/utwor03_mix.mp3'
+        id: 3,
+        title: "Bez Tchu",
+        artist: "Klienci Studio #03",
+        genre: "Pop / R&B",
+        bpm: "104 BPM",
+        notes: "Strojenie wokalu głównego i chórków, przestrzenne delaye typu ping-pong oraz ciepły analogowy top-end.",
+        rawUrl: "",
+        mixUrl: ""
       },
       {
-        id: "track-04",
-        title: "Letnie Światła",
-        genre: "Indie Pop",
-        desc: "Naturalna kompresja wokalu, przestrzenny delay, klarowny balans instrumentów i ciepły master.",
-        rawUrl: "", // np. 'audio/utwor04_raw.mp3'
-        mixUrl: ""  // np. 'audio/utwor04_mix.mp3'
+        id: 4,
+        title: "Szkło i Dym",
+        artist: "Klienci Studio #04",
+        genre: "Pop / R&B",
+        bpm: "96 BPM",
+        notes: "Separacja stopy i basu synth, miękki de-essing oraz zwiększenie głośności do -9.5 LUFS.",
+        rawUrl: "",
+        mixUrl: ""
       },
       {
-        id: "track-05",
-        title: "Glitch Heart",
-        genre: "Hyperpop / Vocaloid",
-        desc: "Gęsta kompresja równoległa, podbicie prezencji i powietrza, głośny i czysty limiting bez przesteru.",
-        rawUrl: "", // np. 'audio/utwor05_raw.mp3'
-        mixUrl: ""  // np. 'audio/utwor05_mix.mp3'
+        id: 5,
+        title: "Betonowy Horyzont",
+        artist: "Klienci Studio #05",
+        genre: "Rap / Trap",
+        bpm: "136 BPM",
+        notes: "Agresywny punch na werblu, kontrola dołu pasma i czytelność tekstu na małych głośnikach.",
+        rawUrl: "",
+        mixUrl: ""
       },
       {
-        id: "track-06",
-        title: "Cisza Po Burzy",
-        genre: "Akustyczna Ballada",
-        desc: "Odszumienie śladów gitary i głosu, subtelna automatyka głośności, delikatny pogłos typu plate.",
-        rawUrl: "", // np. 'audio/utwor06_raw.mp3'
-        mixUrl: ""  // np. 'audio/utwor06_mix.mp3'
-      },
-      {
-        id: "track-07",
-        title: "Bez Hamulców",
-        genre: "Pop-Punk",
-        desc: "Agresywna kompresja perkusji, czytelne przesterowane gitary, wypchnięty wokal w refrenach.",
-        rawUrl: "", // np. 'audio/utwor07_raw.mp3'
-        mixUrl: ""  // np. 'audio/utwor07_mix.mp3'
-      },
-      {
-        id: "track-08",
-        title: "Północna Kawa",
-        genre: "R&B / Soul",
-        desc: "Jedwabista obróbka wokalu i chórków, głęboki sub-bas, szeroka scena stereo i kontrola dynamiki.",
-        rawUrl: "", // np. 'audio/utwor08_raw.mp3'
-        mixUrl: ""  // np. 'audio/utwor08_mix.mp3'
-      },
-      {
-        id: "track-09",
-        title: "Deszcz Za Oknem",
-        genre: "Lo-Fi / Chillhop",
-        desc: "Ciepła korekcja analogowa, miękki balans perkusji z pianinem, kontrola niskiego pasma.",
-        rawUrl: "", // np. 'audio/utwor09_raw.mp3'
-        mixUrl: ""  // np. 'audio/utwor09_mix.mp3'
-      },
-      {
-        id: "track-10",
-        title: "Pulse Override",
-        genre: "Elektronika / EDM",
-        desc: "Precyzyjny balans sub-basu i stopy, ekspansja dropu, klubowa głośność i pełna zgodność mono.",
-        rawUrl: "", // np. 'audio/utwor10_raw.mp3'
-        mixUrl: ""  // np. 'audio/utwor10_mix.mp3'
+        id: 6,
+        title: "Ostatni Pociąg",
+        artist: "Klienci Studio #06",
+        genre: "Rock / Alt",
+        bpm: "118 BPM",
+        notes: "Miks żywych gitar i perkusji, automatyka głośności w refrenach oraz szeroka scena stereo.",
+        rawUrl: "",
+        mixUrl: ""
       }
     ];
 
-    // 3. ZAKŁADKA "DUBBING" - NA RAZIE 1 WYRÓŻNIONE MIEJSCE NA REALIZACJĘ
-    // Instrukcja:
-    // - youtubeEmbedUrl: wklej link w formacie embed, np. 'https://www.youtube.com/embed/TWOJE_ID_FILMU'
-    // - Aby w przyszłości dodać 2. projekt, odkomentuj poniższy szablon.
+    // SEKCJA DUBBINGOWA:
+    // Wpisz link osadzania YouTube w youtubeEmbedUrl (np. "https://www.youtube.com/embed/TWOJE_ID_FILMU")
+    // oraz opcjonalnie pliki MP3 do porównania samej ścieżki dialogowej RAW vs MIX.
     const DUBBING_PROJECTS = [
       {
-        id: "dub-01",
-        title: "Starcie w Hangarze - Odcinek Specjalny",
-        category: "Serial Animowany / Fandubbing",
-        desc: "Pełna postprodukcja audio: czyszczenie i montaż dialogów nagranych na różnych mikrofonach, dopasowanie do ruchu warg (lip-sync), warstwowy sound design (SFX i foley), odbudowa przestrzeni hali oraz finalny miks i wyrównanie głośności pod YouTube.",
-        rawUrl: "", // np. 'audio/dubbing01_raw.mp3'
-        mixUrl: "", // np. 'audio/dubbing01_mix.mp3'
-        youtubeEmbedUrl: "" // np. 'https://www.youtube.com/embed/dQw4w9WgXcQ'
+        id: "dub-1",
+        title: "Serial Animowany — Scena Akcji & Dialogi (Odcinek Pilotażowy)",
+        role: "Obróbka głosów (Dialogue Edit) • Odbudowa SFX / M&E • Mix 2.0",
+        description: "Kompleksowa postprodukcja dźwięku do fragmentu serialu animowanego. Surowe nagrania lektorów z różnych mikrofonów zostały wyrównane barwowo, oczyszczone z szumów tła i osadzone w przestrzeni sceny za pomocą pogłosów konwolucyjnych oraz efektów Foley.",
+        youtubeEmbedUrl: "", // np. "https://www.youtube.com/embed/dQw4w9WgXcQ"
+        rawUrl: "",
+        mixUrl: ""
       }
-
-      /* SZABLON 2. PROJEKTU DUBBINGOWEGO NA PRZYSZŁOŚĆ (odkomentuj i dodaj przecinek po 1. obiekcie):
-      ,{
-        id: "dub-02",
-        title: "Tytuł kolejnej sceny lub odcinka",
-        category: "Serial Animowany / Dubbing",
-        desc: "Opis zakresu wykonanej pracy nad dialogami, efektami SFX i miksem końcowym.",
-        rawUrl: "", // np. 'audio/dubbing02_raw.mp3'
-        mixUrl: "", // np. 'audio/dubbing02_mix.mp3'
-        youtubeEmbedUrl: "" // np. 'https://www.youtube.com/embed/ID_FILMU'
-      }
-      */
     ];
 
-    /* ==========================================================================
-       SILNIK AUDIO A/B (WEB AUDIO API: WŁASNE PLIKI MP3 + TRYB PODGLĄDU FALLBACK)
-       ========================================================================== */
+    // =====================================================================
+    // SILNIK AUDIO A/B (SYNCHRONIZOWANE PRZEŁĄCZANIE RAW <-> MIX)
+    // =====================================================================
+    document.getElementById("footer-email").href = `mailto:${SITE_CONFIG.email}`;
+    document.getElementById("footer-email").textContent = SITE_CONFIG.email;
+    document.getElementById("footer-ig").href = SITE_CONFIG.instagram;
+    document.getElementById("footer-yt").href = SITE_CONFIG.youtube;
 
-    // Parametry generatora podglądowego dla każdego z 10 slotów muzycznych
-    const FALLBACK_PRESETS = [
-      { bpm: 138, style: "trap", root: 55.0 },      // 01 Rap / Trap
-      { bpm: 122, style: "rock", root: 82.41 },     // 02 Alt-Rock
-      { bpm: 114, style: "synth", root: 55.0 },     // 03 Synthwave
-      { bpm: 108, style: "indie", root: 73.42 },    // 04 Indie Pop
-      { bpm: 152, style: "hyper", root: 65.41 },    // 05 Hyperpop / Vocaloid
-      { bpm: 84,  style: "acoustic", root: 65.41 }, // 06 Akustyczna Ballada
-      { bpm: 164, style: "punk", root: 98.0 },      // 07 Pop-Punk
-      { bpm: 92,  style: "rnb", root: 49.0 },       // 08 R&B / Soul
-      { bpm: 80,  style: "lofi", root: 58.27 },     // 09 Lo-Fi / Chillhop
-      { bpm: 128, style: "edm", root: 55.0 }        // 10 Elektronika / EDM
-    ];
-
-    class AudioABEngine {
+    class ABPlayerController {
       constructor() {
-        this.ctx = null;
-        this.analyser = null;
-        this.freqData = null;
-
-        this.rawGain = null;
-        this.mixGain = null;
-        this.musicSourceBus = null;
-        this.dubRawBus = null;
-        this.dubMixBus = null;
-        this.noiseBuffer = null;
-
         this.activeId = null;
-        this.activeKind = null; // "music" | "dubbing"
-        this.activeItem = null;
-        this.activeIndex = 0;
+        this.mode = "mix";
         this.isPlaying = false;
-        this.isLoading = false;
-        this.mode = "mix"; // "raw" | "mix"
-        this.currentTime = 0;
-        this.duration = 28;
-        this.lastFramePerf = 0;
+        this.rawAudio = new Audio();
+        this.mixAudio = new Audio();
+        this.rawAudio.crossOrigin = "anonymous";
+        this.mixAudio.crossOrigin = "anonymous";
 
-        // Sekwencer fallback
-        this.stepTimer = null;
-        this.stepIndex = 0;
+        this.ctx = null;
+        this.synthTimer = null;
+        this.synthProgress = 0;
+        this.synthDuration = 24;
+        this.usingSynth = false;
 
-        // Własne pliki audio
-        this.bufferCache = new Map();
-        this.customRawNode = null;
-        this.customMixNode = null;
-        this.customStartCtx = 0;
-        this.customStartOffset = 0;
-        this.usingCustomFiles = false;
-      }
-
-      ensureContext() {
-        if (!this.ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          this.ctx = new AudioCtx();
-
-          this.analyser = this.ctx.createAnalyser();
-          this.analyser.fftSize = 128;
-          this.analyser.smoothingTimeConstant = 0.78;
-          this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
-
-          // Główne gałęzie A/B z crossfade 30 ms
-          this.rawGain = this.ctx.createGain();
-          this.mixGain = this.ctx.createGain();
-          this.rawGain.gain.value = 0;
-          this.mixGain.gain.value = 1;
-
-          this.rawGain.connect(this.analyser);
-          this.mixGain.connect(this.analyser);
-          this.analyser.connect(this.ctx.destination);
-
-          this.noiseBuffer = this.createNoiseBuffer(2.0);
-
-          // Tor przetwarzania dla generatora muzyki: wyraźna różnica RAW vs MIX
-          this.musicSourceBus = this.ctx.createGain();
-          this.musicSourceBus.gain.value = 0.85;
-
-          // Ścieżka RAW: bez sub-basu, zamulona w 300 Hz, przycięta góra 2.8 kHz, cichsza
-          const rawHP = this.ctx.createBiquadFilter();
-          rawHP.type = "highpass";
-          rawHP.frequency.value = 115;
-
-          const rawMud = this.ctx.createBiquadFilter();
-          rawMud.type = "peaking";
-          rawMud.frequency.value = 310;
-          rawMud.Q.value = 1.2;
-          rawMud.gain.value = 7.5;
-
-          const rawLP = this.ctx.createBiquadFilter();
-          rawLP.type = "lowpass";
-          rawLP.frequency.value = 2700;
-
-          const rawTrim = this.ctx.createGain();
-          rawTrim.gain.value = 0.65;
-
-          this.musicSourceBus.connect(rawHP);
-          rawHP.connect(rawMud);
-          rawMud.connect(rawLP);
-          rawLP.connect(rawTrim);
-          rawTrim.connect(this.rawGain);
-
-          // Ścieżka MIX: pełny dół, wycięty muł, jasna góra 7.5 kHz, kompresja z punchem, przestrzeń stereo
-          const mixHP = this.ctx.createBiquadFilter();
-          mixHP.type = "highpass";
-          mixHP.frequency.value = 32;
-
-          const mixLowBoost = this.ctx.createBiquadFilter();
-          mixLowBoost.type = "lowshelf";
-          mixLowBoost.frequency.value = 85;
-          mixLowBoost.gain.value = 3.5;
-
-          const mixMidCut = this.ctx.createBiquadFilter();
-          mixMidCut.type = "peaking";
-          mixMidCut.frequency.value = 300;
-          mixMidCut.Q.value = 1.5;
-          mixMidCut.gain.value = -4.0;
-
-          const mixAir = this.ctx.createBiquadFilter();
-          mixAir.type = "highshelf";
-          mixAir.frequency.value = 7500;
-          mixAir.gain.value = 6.5;
-
-          const mixComp = this.ctx.createDynamicsCompressor();
-          mixComp.threshold.value = -19;
-          mixComp.knee.value = 10;
-          mixComp.ratio.value = 4.5;
-          mixComp.attack.value = 0.005;
-          mixComp.release.value = 0.14;
-
-          const mixDry = this.ctx.createGain();
-          mixDry.gain.value = 1.05;
-
-          const mixVerb = this.ctx.createConvolver();
-          mixVerb.buffer = this.createStereoImpulse(1.1, 2.7);
-          const mixVerbGain = this.ctx.createGain();
-          mixVerbGain.gain.value = 0.24;
-
-          this.musicSourceBus.connect(mixHP);
-          mixHP.connect(mixLowBoost);
-          mixLowBoost.connect(mixMidCut);
-          mixMidCut.connect(mixAir);
-          mixAir.connect(mixComp);
-          mixComp.connect(mixDry);
-          mixDry.connect(this.mixGain);
-          mixComp.connect(mixVerb);
-          mixVerb.connect(mixVerbGain);
-          mixVerbGain.connect(this.mixGain);
-
-          // Osobne wejścia dla symulacji dubbingu
-          this.dubRawBus = this.ctx.createGain();
-          this.dubRawBus.connect(this.rawGain);
-          this.dubMixBus = this.ctx.createGain();
-          this.dubMixBus.connect(this.mixGain);
-        }
-
-        if (this.ctx.state === "suspended") {
-          this.ctx.resume();
-        }
-      }
-
-      createNoiseBuffer(seconds) {
-        const len = Math.floor(this.ctx.sampleRate * seconds);
-        const buf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        for (let i = 0; i < len; i++) {
-          data[i] = Math.random() * 2 - 1;
-        }
-        return buf;
-      }
-
-      createStereoImpulse(duration, decay) {
-        const rate = this.ctx.sampleRate;
-        const len = Math.floor(rate * duration);
-        const impulse = this.ctx.createBuffer(2, len, rate);
-        for (let ch = 0; ch < 2; ch++) {
-          const channel = impulse.getChannelData(ch);
-          for (let i = 0; i < len; i++) {
-            const env = Math.pow(1 - i / len, decay);
-            channel[i] = (Math.random() * 2 - 1) * env;
-          }
-        }
-        return impulse;
-      }
-
-      // Płynne przełączenie A/B bez przerwy i trzasków (crossfade 30 ms)
-      setMode(newMode) {
-        this.mode = newMode;
-        if (!this.ctx || !this.rawGain || !this.mixGain) return;
-
-        const now = this.ctx.currentTime;
-        const fade = 0.03;
-
-        this.rawGain.gain.cancelScheduledValues(now);
-        this.mixGain.gain.cancelScheduledValues(now);
-
-        this.rawGain.gain.setValueAtTime(this.rawGain.gain.value, now);
-        this.mixGain.gain.setValueAtTime(this.mixGain.gain.value, now);
-
-        if (newMode === "raw") {
-          this.rawGain.gain.linearRampToValueAtTime(1.0, now + fade);
-          this.mixGain.gain.linearRampToValueAtTime(0.0, now + fade);
-        } else {
-          this.rawGain.gain.linearRampToValueAtTime(0.0, now + fade);
-          this.mixGain.gain.linearRampToValueAtTime(1.0, now + fade);
-        }
-      }
-
-      async loadCustomPair(item) {
-        if (this.bufferCache.has(item.id)) {
-          return this.bufferCache.get(item.id);
-        }
-        const [rawRes, mixRes] = await Promise.all([
-          fetch(item.rawUrl),
-          fetch(item.mixUrl)
-        ]);
-        if (!rawRes.ok || !mixRes.ok) {
-          throw new Error("Nie znaleziono pliku audio");
-        }
-        const [rawArr, mixArr] = await Promise.all([
-          rawRes.arrayBuffer(),
-          mixRes.arrayBuffer()
-        ]);
-        const [rawBuf, mixBuf] = await Promise.all([
-          this.ctx.decodeAudioData(rawArr),
-          this.ctx.decodeAudioData(mixArr)
-        ]);
-        const pair = { rawBuf, mixBuf };
-        this.bufferCache.set(item.id, pair);
-        return pair;
-      }
-
-      stopInternal() {
-        if (this.stepTimer) {
-          clearInterval(this.stepTimer);
-          this.stepTimer = null;
-        }
-        if (this.customRawNode) {
-          try { this.customRawNode.stop(); } catch (e) {}
-          this.customRawNode.disconnect();
-          this.customRawNode = null;
-        }
-        if (this.customMixNode) {
-          try { this.customMixNode.stop(); } catch (e) {}
-          this.customMixNode.disconnect();
-          this.customMixNode = null;
-        }
-        this.isPlaying = false;
-        this.isLoading = false;
-      }
-
-      async playItem(item, kind, index, mode, startOffset = null) {
-        this.ensureContext();
-        const isSameItem = this.activeId === item.id;
-        this.stopInternal();
-
-        this.activeId = item.id;
-        this.activeKind = kind;
-        this.activeItem = item;
-        this.activeIndex = index;
-        this.duration = kind === "music" ? 28 : 24;
-
-        if (startOffset !== null) {
-          this.currentTime = Math.max(0, Math.min(this.duration, startOffset));
-        } else if (!isSameItem) {
-          this.currentTime = 0;
-          this.stepIndex = 0;
-        }
-
-        this.setMode(mode);
-
-        // Jeśli użytkownik wpisał własne ścieżki rawUrl i mixUrl
-        if (item.rawUrl && item.mixUrl) {
-          this.isLoading = true;
-          syncAllCardsUI();
-          try {
-            const pair = await this.loadCustomPair(item);
-            // Sprawdzenie, czy użytkownik nie kliknął w międzyczasie innego utworu
-            if (this.activeId !== item.id) return;
-            this.isLoading = false;
-            this.usingCustomFiles = true;
-            this.duration = Math.min(pair.rawBuf.duration, pair.mixBuf.duration);
-            if (this.currentTime >= this.duration) this.currentTime = 0;
-            this.startCustomSources(pair, this.currentTime);
-            this.isPlaying = true;
-            this.lastFramePerf = performance.now();
-            syncAllCardsUI();
-            return;
-          } catch (err) {
-            this.isLoading = false;
-            showToast("Nie udało się wczytać plików MP3 - uruchomiono podgląd Web Audio");
-          }
-        }
-
-        // Tryb podglądu Fallback (Web Audio API)
-        this.usingCustomFiles = false;
-        this.isPlaying = true;
-        this.lastFramePerf = performance.now();
-
-        if (kind === "music") {
-          const preset = FALLBACK_PRESETS[index % FALLBACK_PRESETS.length];
-          const stepMs = (60 / preset.bpm / 4) * 1000;
-          this.triggerMusicStep(preset, this.stepIndex);
-          this.stepIndex++;
-          this.stepTimer = setInterval(() => {
-            if (!this.isPlaying) return;
-            this.triggerMusicStep(preset, this.stepIndex);
-            this.stepIndex++;
-          }, stepMs);
-        } else {
-          const stepMs = 250;
-          this.triggerDubbingStep(this.stepIndex);
-          this.stepIndex++;
-          this.stepTimer = setInterval(() => {
-            if (!this.isPlaying) return;
-            this.triggerDubbingStep(this.stepIndex);
-            this.stepIndex++;
-          }, stepMs);
-        }
-
-        syncAllCardsUI();
-      }
-
-      startCustomSources(pair, offset) {
-        const rawSrc = this.ctx.createBufferSource();
-        const mixSrc = this.ctx.createBufferSource();
-        rawSrc.buffer = pair.rawBuf;
-        mixSrc.buffer = pair.mixBuf;
-        rawSrc.loop = true;
-        mixSrc.loop = true;
-
-        rawSrc.connect(this.rawGain);
-        mixSrc.connect(this.mixGain);
-
-        const startAt = this.ctx.currentTime + 0.02;
-        rawSrc.start(startAt, offset);
-        mixSrc.start(startAt, offset);
-
-        this.customRawNode = rawSrc;
-        this.customMixNode = mixSrc;
-        this.customStartCtx = startAt;
-        this.customStartOffset = offset;
+        this.rawAudio.addEventListener("timeupdate", () => this.syncProgressUI());
+        this.mixAudio.addEventListener("timeupdate", () => this.syncProgressUI());
+        this.mixAudio.addEventListener("ended", () => this.stopAll());
       }
 
       stopAll() {
-        this.stopInternal();
-        syncAllCardsUI();
-      }
-
-      seek(ratio) {
-        if (!this.activeItem) return;
-        const target = Math.max(0, Math.min(this.duration, ratio * this.duration));
-        this.currentTime = target;
-
-        if (this.isPlaying) {
-          if (this.usingCustomFiles && this.bufferCache.has(this.activeId)) {
-            this.stopInternal();
-            this.startCustomSources(this.bufferCache.get(this.activeId), target);
-            this.isPlaying = true;
-          } else {
-            this.stepIndex = Math.floor(target * 4);
-          }
+        this.isPlaying = false;
+        this.rawAudio.pause();
+        this.mixAudio.pause();
+        if (this.synthTimer) {
+          clearInterval(this.synthTimer);
+          this.synthTimer = null;
         }
-      }
-
-      updateClock(nowPerf) {
-        if (!this.isPlaying) return;
-        if (this.usingCustomFiles && this.ctx) {
-          const elapsed = Math.max(0, this.ctx.currentTime - this.customStartCtx);
-          this.currentTime = (this.customStartOffset + elapsed) % this.duration;
-        } else {
-          const delta = (nowPerf - this.lastFramePerf) / 1000;
-          this.lastFramePerf = nowPerf;
-          this.currentTime += delta;
-          if (this.currentTime >= this.duration) {
-            this.currentTime = 0;
-          }
-        }
-      }
-
-      getEnergyData() {
-        if (!this.analyser || !this.isPlaying) return null;
-        this.analyser.getByteFrequencyData(this.freqData);
-        return this.freqData;
-      }
-
-      /* ------------------------------------------------------------------------
-         GENERATOR PODGLĄDU DLA 10 GATUNKÓW MUZYCZNYCH
-         ------------------------------------------------------------------------ */
-      triggerMusicStep(preset, step) {
-        const t = this.ctx.currentTime;
-        const s = step % 32;
-        const bar = Math.floor(s / 8);
-        const r = preset.root;
-        const scale = [1, 1.189, 1.335, 1.498, 1.782, 2.0]; // skala molowa
-
-        if (preset.style === "trap") {
-          if ([0, 7, 10, 16, 22, 26].includes(s)) this.playKick(t, 130, 38, 0.24, 0.75);
-          if ([4, 12, 20, 28].includes(s)) this.playSnare(t, 0.14, 0.44);
-          if (s % 2 === 0 || s === 15 || s === 31) this.playHat(t, 0.04, s % 4 === 0 ? 0.18 : 0.09);
-          if ([0, 10, 16, 24].includes(s)) this.playBass(t, r * (bar === 2 ? 0.79 : bar === 3 ? 0.89 : 1), 0.55, "sine", 0.55, 220);
-          if (s % 4 === 0) this.playTone(t, r * 8 * scale[(s / 4 + bar) % scale.length], 0.25, "triangle", 0.15, 2800);
-        } else if (preset.style === "rock" || preset.style === "punk") {
-          const fast = preset.style === "punk";
-          if ((fast ? s % 4 === 0 || s % 8 === 6 : [0, 6, 8, 16, 22, 24].includes(s))) this.playKick(t, 118, 46, 0.18, 0.68);
-          if ([4, 12, 20, 28].includes(s)) this.playSnare(t, 0.16, 0.48);
-          if (s % 2 === 0) this.playHat(t, 0.05, 0.15);
-          if (s % 2 === 0) this.playBass(t, r * [1, 1.189, 0.89, 0.79][bar], 0.17, "sawtooth", 0.26, 520);
-          if (s % 4 === 0) {
-            const base = r * 4 * [1, 1.189, 0.89, 0.79][bar];
-            [base, base * 1.498].forEach((f) => this.playTone(t, f, 0.3, "sawtooth", 0.09, 2500));
-          }
-        } else if (preset.style === "synth" || preset.style === "edm") {
-          if (s % 4 === 0) this.playKick(t, 140, 42, 0.2, 0.72);
-          if (s % 8 === 4) this.playSnare(t, 0.2, 0.46);
-          if (s % 2 === 1) this.playHat(t, 0.05, 0.14);
-          if (s % 2 === 0) this.playBass(t, r * [1, 0.79, 1.189, 0.89][bar], 0.2, "sawtooth", 0.3, 640);
-          this.playTone(t, r * 4 * scale[s % scale.length], 0.16, "sawtooth", 0.09, 3400);
-        } else if (preset.style === "hyper") {
-          if ([0, 3, 8, 11, 16, 19, 24, 28].includes(s)) this.playKick(t, 165, 44, 0.15, 0.74);
-          if ([4, 12, 20, 26].includes(s)) this.playSnare(t, 0.12, 0.46);
-          if (s % 2 === 0) this.playHat(t, 0.03, 0.17);
-          if (s % 4 === 0) this.playBass(t, r * [1, 1.12, 1.26, 0.89][bar], 0.26, "square", 0.22, 540);
-          if (s % 2 === 0) this.playTone(t, r * 8 * scale[(s / 2) % scale.length], 0.14, "square", 0.09, 4200);
-        } else if (preset.style === "acoustic" || preset.style === "lofi") {
-          if (s % 8 === 0 || (preset.style === "lofi" && s === 10)) this.playKick(t, 92, 46, 0.22, 0.46);
-          if (s % 8 === 4) this.playSnare(t, 0.12, preset.style === "lofi" ? 0.28 : 0.14);
-          if (s % 4 === 2) this.playHat(t, 0.06, 0.09);
-          if (s % 4 === 0) this.playBass(t, r * [1, 0.89, 0.79, 0.94][bar], 0.6, "sine", 0.36, 260);
-          if (s % 2 === 0) this.playTone(t, r * 4 * scale[(s / 2 + bar) % scale.length], 0.42, "triangle", 0.14, 2100);
-        } else {
-          // Indie Pop oraz R&B / Soul
-          if ([0, 6, 16, 22].includes(s)) this.playKick(t, 115, 42, 0.22, 0.62);
-          if ([4, 12, 20, 28].includes(s)) this.playSnare(t, 0.15, 0.36);
-          if (s % 2 === 0) this.playHat(t, 0.04, 0.12);
-          if (s % 4 === 0) this.playBass(t, r * [1, 1.189, 1.335, 0.89][bar], 0.42, "sine", 0.44, 340);
-          if (s % 8 === 0) {
-            [1, 1.189, 1.498].forEach((m) => this.playTone(t, r * 4 * m, 0.75, "triangle", 0.1, 2400));
-          }
-        }
-      }
-
-      playKick(t, startF, endF, dur, vol) {
-        const osc = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(startF, t);
-        osc.frequency.exponentialRampToValueAtTime(endF, t + 0.08);
-        g.gain.setValueAtTime(vol, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        osc.connect(g);
-        g.connect(this.musicSourceBus);
-        osc.start(t);
-        osc.stop(t + dur + 0.02);
-      }
-
-      playSnare(t, dur, vol) {
-        const src = this.ctx.createBufferSource();
-        src.buffer = this.noiseBuffer;
-        const bp = this.ctx.createBiquadFilter();
-        bp.type = "bandpass";
-        bp.frequency.value = 1850;
-        bp.Q.value = 0.85;
-        const g = this.ctx.createGain();
-        g.gain.setValueAtTime(vol, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        src.connect(bp);
-        bp.connect(g);
-        g.connect(this.musicSourceBus);
-        src.start(t);
-        src.stop(t + dur + 0.02);
-      }
-
-      playHat(t, dur, vol) {
-        const src = this.ctx.createBufferSource();
-        src.buffer = this.noiseBuffer;
-        const hp = this.ctx.createBiquadFilter();
-        hp.type = "highpass";
-        hp.frequency.value = 6800;
-        const g = this.ctx.createGain();
-        g.gain.setValueAtTime(vol, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        src.connect(hp);
-        hp.connect(g);
-        g.connect(this.musicSourceBus);
-        src.start(t);
-        src.stop(t + dur + 0.01);
-      }
-
-      playBass(t, freq, dur, type, vol, cutoff) {
-        const osc = this.ctx.createOscillator();
-        const lp = this.ctx.createBiquadFilter();
-        const g = this.ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, t);
-        lp.type = "lowpass";
-        lp.frequency.value = cutoff;
-        g.gain.setValueAtTime(vol, t);
-        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        osc.connect(lp);
-        lp.connect(g);
-        g.connect(this.musicSourceBus);
-        osc.start(t);
-        osc.stop(t + dur + 0.02);
-      }
-
-      playTone(t, freq, dur, type, vol, cutoff) {
-        const osc = this.ctx.createOscillator();
-        const lp = this.ctx.createBiquadFilter();
-        const g = this.ctx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, t);
-        lp.type = "lowpass";
-        lp.frequency.value = cutoff;
-        g.gain.setValueAtTime(0.001, t);
-        g.gain.linearRampToValueAtTime(vol, t + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
-        osc.connect(lp);
-        lp.connect(g);
-        g.connect(this.musicSourceBus);
-        osc.start(t);
-        osc.stop(t + dur + 0.02);
-      }
-
-      /* ------------------------------------------------------------------------
-         GENERATOR PODGLĄDU DUBBINGU (SUROWE DIALOGI vs FINALNY MIKS + SFX)
-         ------------------------------------------------------------------------ */
-      triggerDubbingStep(step) {
-        const t = this.ctx.currentTime;
-        const s = step % 16;
-        const speechPattern = [1, 1, 0, 1, 1, 1, 0, 0, 1, 0, 1, 1, 0, 1, 0, 0];
-        const speechPitches = [148, 166, 0, 152, 180, 142, 0, 0, 160, 0, 174, 150, 0, 138, 0, 0];
-
-        // Szum tła pokoju obecny tylko w surowych dialogach (RAW)
-        const roomNoise = this.ctx.createBufferSource();
-        roomNoise.buffer = this.noiseBuffer;
-        const rnFilter = this.ctx.createBiquadFilter();
-        rnFilter.type = "bandpass";
-        rnFilter.frequency.value = 1150;
-        const rnGain = this.ctx.createGain();
-        rnGain.gain.value = 0.055;
-        roomNoise.connect(rnFilter);
-        rnFilter.connect(rnGain);
-        rnGain.connect(this.dubRawBus);
-        roomNoise.start(t);
-        roomNoise.stop(t + 0.26);
-
-        // Symulacja głosu aktora
-        if (speechPattern[s]) {
-          const f = speechPitches[s];
-
-          // Surowy głos (zamulony)
-          const rawOsc = this.ctx.createOscillator();
-          const rawF = this.ctx.createBiquadFilter();
-          const rawG = this.ctx.createGain();
-          rawOsc.type = "sawtooth";
-          rawOsc.frequency.setValueAtTime(f, t);
-          rawOsc.frequency.linearRampToValueAtTime(f * 0.94, t + 0.18);
-          rawF.type = "bandpass";
-          rawF.frequency.value = 460;
-          rawF.Q.value = 2.4;
-          rawG.gain.setValueAtTime(0.001, t);
-          rawG.gain.linearRampToValueAtTime(0.24, t + 0.03);
-          rawG.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
-          rawOsc.connect(rawF);
-          rawF.connect(rawG);
-          rawG.connect(this.dubRawBus);
-          rawOsc.start(t);
-          rawOsc.stop(t + 0.22);
-
-          // Oczyszczony głos w miksie (czytelny, obecny)
-          const mixOsc = this.ctx.createOscillator();
-          const mixF = this.ctx.createBiquadFilter();
-          const mixAir = this.ctx.createBiquadFilter();
-          const mixG = this.ctx.createGain();
-          mixOsc.type = "sawtooth";
-          mixOsc.frequency.setValueAtTime(f, t);
-          mixOsc.frequency.linearRampToValueAtTime(f * 0.96, t + 0.18);
-          mixF.type = "bandpass";
-          mixF.frequency.value = 960;
-          mixF.Q.value = 1.6;
-          mixAir.type = "highshelf";
-          mixAir.frequency.value = 2400;
-          mixAir.gain.value = 6;
-          mixG.gain.setValueAtTime(0.001, t);
-          mixG.gain.linearRampToValueAtTime(0.28, t + 0.02);
-          mixG.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
-          mixOsc.connect(mixF);
-          mixF.connect(mixAir);
-          mixAir.connect(mixG);
-          mixG.connect(this.dubMixBus);
-          mixOsc.start(t);
-          mixOsc.stop(t + 0.22);
-        }
-
-        // Efekty SFX i atmosfera hangaru obecne tylko w FINALNYM MIKSIE + SFX
-        if (s === 0 || s === 8) {
-          const impact = this.ctx.createOscillator();
-          const ig = this.ctx.createGain();
-          impact.type = "sine";
-          impact.frequency.setValueAtTime(145, t);
-          impact.frequency.exponentialRampToValueAtTime(34, t + 0.36);
-          ig.gain.setValueAtTime(0.56, t);
-          ig.gain.exponentialRampToValueAtTime(0.001, t + 0.42);
-          impact.connect(ig);
-          ig.connect(this.dubMixBus);
-          impact.start(t);
-          impact.stop(t + 0.45);
-        }
-
-        if (s === 6 || s === 14) {
-          const src = this.ctx.createBufferSource();
-          src.buffer = this.noiseBuffer;
-          const bp = this.ctx.createBiquadFilter();
-          bp.type = "bandpass";
-          bp.frequency.setValueAtTime(420, t);
-          bp.frequency.exponentialRampToValueAtTime(2800, t + 0.3);
-          bp.Q.value = 1.7;
-          const wg = this.ctx.createGain();
-          wg.gain.setValueAtTime(0.001, t);
-          wg.gain.linearRampToValueAtTime(0.22, t + 0.12);
-          wg.gain.exponentialRampToValueAtTime(0.001, t + 0.32);
-          src.connect(bp);
-          bp.connect(wg);
-          wg.connect(this.dubMixBus);
-          src.start(t);
-          src.stop(t + 0.34);
-        }
-      }
-    }
-
-    const engine = new AudioABEngine();
-
-    /* ==========================================================================
-       ZARZĄDZANIE STANEM UI, RENDEROWANIE KART I WIZUALIZERÓW CANVAS
-       ========================================================================== */
-    const itemModes = new Map();
-    const waveformSeeds = new Map();
-    const canvasRegistry = new Map();
-
-    function formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
-      const rem = s % 60;
-      return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
-    }
-
-    function createSeedBars(id, count) {
-      let hash = 0;
-      for (let i = 0; i < id.length; i++) {
-        hash = (hash * 31 + id.charCodeAt(i)) % 10000;
-      }
-      const bars = [];
-      for (let i = 0; i < count; i++) {
-        const val = Math.sin(hash + i * 0.43) * 0.5 + Math.cos(i * 0.21 + hash * 0.13) * 0.5;
-        bars.push(0.24 + Math.abs(val) * 0.68);
-      }
-      waveformSeeds.set(id, bars);
-    }
-
-    let toastTimer = null;
-    function showToast(message) {
-      const el = document.getElementById("toast");
-      document.getElementById("toastText").textContent = message;
-      el.classList.add("show");
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => el.classList.remove("show"), 2500);
-    }
-
-    // Renderowanie 10 kart muzycznych
-    function renderMusicGrid() {
-      const grid = document.getElementById("musicGrid");
-      document.getElementById("musicCountBadge").textContent = String(MUSIC_DEMOS.length);
-
-      grid.innerHTML = MUSIC_DEMOS.map((track, idx) => {
-        const num = String(idx + 1).padStart(2, "0");
-        itemModes.set(track.id, "mix");
-        createSeedBars(track.id, 48);
-
-        return `
-          <article class="track-card mode-mix" id="card-${track.id}" data-id="${track.id}">
-            <div class="track-head">
-              <div class="track-title-wrap">
-                <span class="track-num">${num}</span>
-                <h2 class="track-title">${track.title}</h2>
-              </div>
-              <span class="genre-badge">${track.genre}</span>
-            </div>
-
-            <p class="track-desc">${track.desc}</p>
-
-            <div class="waveform-box" data-action="seek" data-id="${track.id}" title="Kliknij, aby przewinąć">
-              <canvas class="waveform-canvas" id="canvas-${track.id}"></canvas>
-              <span class="waveform-mode-tag" id="tag-${track.id}">PO (MIX)</span>
-            </div>
-
-            <div class="player-bar">
-              <div class="player-left">
-                <button
-                  type="button"
-                  class="play-btn"
-                  data-action="play"
-                  data-id="${track.id}"
-                  data-kind="music"
-                  data-index="${idx}"
-                  aria-label="Odtwórz lub wstrzymaj ${track.title}"
-                >
-                  <svg class="icon-play" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                  <svg class="icon-pause" style="display:none" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
-                  <span class="spinner" aria-hidden="true"></span>
-                </button>
-
-                <div class="ab-toggle" role="group" aria-label="Przełącznik przed i po miksie">
-                  <button type="button" class="ab-btn raw" data-action="ab" data-id="${track.id}" data-mode="raw">
-                    <span class="led"></span>
-                    <span>PRZED (RAW)</span>
-                  </button>
-                  <button type="button" class="ab-btn mix active" data-action="ab" data-id="${track.id}" data-mode="mix">
-                    <span class="led"></span>
-                    <span>PO (MIX)</span>
-                  </button>
-                </div>
-              </div>
-
-              <div class="time-readout">
-                <span class="curr" id="time-${track.id}">00:00</span> / <span id="dur-${track.id}">00:28</span>
-              </div>
-            </div>
-          </article>
-        `;
-      }).join("");
-
-      MUSIC_DEMOS.forEach((track) => {
-        canvasRegistry.set(track.id, {
-          canvas: document.getElementById(`canvas-${track.id}`),
-          id: track.id
+        document.querySelectorAll("[data-play-icon]").forEach(el => {
+          el.innerHTML = this.getPlaySvg();
         });
-      });
+      }
+
+      getPlaySvg() {
+        return `<svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>`;
+      }
+
+      getPauseSvg() {
+        return `<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`;
+      }
+
+      togglePlay(item) {
+        if (this.activeId === item.id && this.isPlaying) {
+          this.stopAll();
+          return;
+        }
+
+        const isSameTrack = this.activeId === item.id;
+        this.stopAll();
+        this.activeId = item.id;
+
+        if (!isSameTrack) {
+          this.mode = "mix";
+          this.updateModeButtons(item.id, "mix");
+        }
+
+        if (item.rawUrl && item.mixUrl) {
+          this.usingSynth = false;
+          if (!isSameTrack) {
+            this.rawAudio.src = item.rawUrl;
+            this.mixAudio.src = item.mixUrl;
+            this.rawAudio.currentTime = 0;
+            this.mixAudio.currentTime = 0;
+          }
+          this.applyAudioMutes();
+          this.rawAudio.play();
+          this.mixAudio.play();
+        } else {
+          this.usingSynth = true;
+          if (!isSameTrack) this.synthProgress = 0;
+          this.startSynthPreview(item.id);
+        }
+
+        this.isPlaying = true;
+        const iconEl = document.querySelector(`[data-play-icon="${item.id}"]`);
+        if (iconEl) iconEl.innerHTML = this.getPauseSvg();
+      }
+
+      setMode(id, newMode) {
+        this.mode = newMode;
+        this.updateModeButtons(id, newMode);
+        if (this.activeId === id && !this.usingSynth) {
+          this.mixAudio.currentTime = this.rawAudio.currentTime;
+          this.applyAudioMutes();
+        }
+      }
+
+      applyAudioMutes() {
+        this.rawAudio.muted = (this.mode !== "raw");
+        this.mixAudio.muted = (this.mode !== "mix");
+      }
+
+      updateModeButtons(id, mode) {
+        const rawBtn = document.querySelector(`[data-btn-raw="${id}"]`);
+        const mixBtn = document.querySelector(`[data-btn-mix="${id}"]`);
+        if (!rawBtn || !mixBtn) return;
+
+        if (mode === "raw") {
+          rawBtn.className = "px-3 py-1 rounded-md text-xs font-bold bg-zinc-200 text-zinc-950 transition cursor-pointer";
+          mixBtn.className = "px-3 py-1 rounded-md text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer";
+        } else {
+          rawBtn.className = "px-3 py-1 rounded-md text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer";
+          mixBtn.className = "px-3 py-1 rounded-md text-xs font-bold bg-orange-500 text-zinc-950 transition cursor-pointer";
+        }
+      }
+
+      seek(id, percent) {
+        if (this.activeId !== id) return;
+        if (this.usingSynth) {
+          this.synthProgress = (percent / 100) * this.synthDuration;
+          this.updateTimeLabels(id, this.synthProgress, this.synthDuration);
+        } else if (this.mixAudio.duration) {
+          const target = (percent / 100) * this.mixAudio.duration;
+          this.rawAudio.currentTime = target;
+          this.mixAudio.currentTime = target;
+        }
+      }
+
+      syncProgressUI() {
+        if (!this.activeId || this.usingSynth) return;
+        const dur = this.mixAudio.duration || 0;
+        const cur = this.mixAudio.currentTime || 0;
+        if (dur > 0) {
+          const slider = document.querySelector(`[data-slider="${this.activeId}"]`);
+          if (slider) slider.value = (cur / dur) * 100;
+          this.updateTimeLabels(this.activeId, cur, dur);
+        }
+      }
+
+      updateTimeLabels(id, cur, dur) {
+        const el = document.querySelector(`[data-time="${id}"]`);
+        if (!el) return;
+        const fmt = s => {
+          const m = Math.floor(s / 60);
+          const sec = Math.floor(s % 60).toString().padStart(2, "0");
+          return `${m}:${sec}`;
+        };
+        el.textContent = `${fmt(cur)} / ${fmt(dur)}`;
+      }
+
+      startSynthPreview(id) {
+        if (!this.ctx) {
+          this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (this.ctx.state === "suspended") this.ctx.resume();
+
+        let step = 0;
+        const playBeat = () => {
+          if (!this.isPlaying || this.activeId !== id) return;
+          const now = this.ctx.currentTime;
+          const isMix = this.mode === "mix";
+
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          const filter = this.ctx.createBiquadFilter();
+
+          const notes = [110, 110, 130.81, 146.83, 110, 164.81, 146.83, 130.81];
+          osc.type = isMix ? "sawtooth" : "triangle";
+          osc.frequency.setValueAtTime(notes[step % notes.length], now);
+
+          filter.type = "lowpass";
+          filter.frequency.setValueAtTime(isMix ? 3200 : 420, now);
+
+          gain.gain.setValueAtTime(isMix ? 0.16 : 0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(this.ctx.destination);
+
+          osc.start(now);
+          osc.stop(now + 0.23);
+
+          step++;
+          this.synthProgress += 0.25;
+          if (this.synthProgress >= this.synthDuration) this.synthProgress = 0;
+
+          const slider = document.querySelector(`[data-slider="${id}"]`);
+          if (slider) slider.value = (this.synthProgress / this.synthDuration) * 100;
+          this.updateTimeLabels(id, this.synthProgress, this.synthDuration);
+        };
+
+        playBeat();
+        this.synthTimer = setInterval(playBeat, 250);
+      }
     }
 
-    // Renderowanie 1 wyróżnionej karty dubbingowej (pełna szerokość)
-    function renderDubbingSection() {
-      const list = document.getElementById("dubbingList");
-      document.getElementById("dubbingCountBadge").textContent = String(DUBBING_PROJECTS.length);
+    const player = new ABPlayerController();
 
-      list.innerHTML = DUBBING_PROJECTS.map((proj, idx) => {
-        itemModes.set(proj.id, "mix");
-        createSeedBars(proj.id, 60);
-        const hasCustom = Boolean(proj.rawUrl && proj.mixUrl);
+    // =====================================================================
+    // RENDEROWANIE KART MUZYCZNYCH
+    // =====================================================================
+    const musicGrid = document.getElementById("music-grid");
 
-        return `
-          <article class="dub-showcase mode-mix" id="card-${proj.id}" data-id="${proj.id}">
-            <div class="dub-visual" data-action="scene" data-id="${proj.id}" role="button" tabindex="0" aria-label="Zobacz scenę YouTube: ${proj.title}">
-              <span class="dub-visual-top-badge">WYRÓŻNIONA REALIZACJA</span>
-              <svg class="dub-visual-waves" width="100%" height="100%" viewBox="0 0 640 360" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0,180 Q80,105 160,180 T320,180 T480,180 T640,180" fill="none" stroke="#ff4d2e" stroke-width="2.5" />
-                <path d="M0,192 Q80,260 160,192 T320,192 T480,192 T640,192" fill="none" stroke="#a1a1aa" stroke-width="1.5" />
-              </svg>
-              <span class="dub-play-circle">
-                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24" style="margin-left:3px;"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-              </span>
-              <span class="dub-visual-caption">Zobacz scenę (YouTube)</span>
-            </div>
+    function renderMusicCards(filter = "all") {
+      const items = filter === "all"
+        ? MUSIC_DEMOS
+        : MUSIC_DEMOS.filter(item => item.genre === filter);
 
-            <div class="dub-content">
+      musicGrid.innerHTML = items.map((item, idx) => `
+        <article class="p-5 rounded-2xl bg-studio-card border border-studio-border hover:border-zinc-700 transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-start justify-between gap-3">
               <div>
-                <p class="dub-category">${proj.category}</p>
-                <h2 class="dub-title">${proj.title}</h2>
-              </div>
-
-              <p class="dub-desc">${proj.desc}</p>
-
-              <div class="waveform-box" data-action="seek" data-id="${proj.id}" title="Kliknij, aby przewinąć">
-                <canvas class="waveform-canvas" id="canvas-${proj.id}"></canvas>
-                <span class="waveform-mode-tag" id="tag-${proj.id}">FINALNY MIKS + SFX</span>
-              </div>
-
-              <div class="player-bar">
-                <div class="player-left">
-                  <button
-                    type="button"
-                    class="play-btn"
-                    data-action="play"
-                    data-id="${proj.id}"
-                    data-kind="dubbing"
-                    data-index="${idx}"
-                    aria-label="Odtwórz próbkę audio: ${proj.title}"
-                  >
-                    <svg class="icon-play" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
-                    <svg class="icon-pause" style="display:none" fill="currentColor" viewBox="0 0 24 24"><path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z"/></svg>
-                    <span class="spinner" aria-hidden="true"></span>
-                  </button>
-
-                  <div class="ab-toggle dub-ab-toggle" role="group" aria-label="Przełącznik dialogów i miksu">
-                    <button type="button" class="ab-btn raw" data-action="ab" data-id="${proj.id}" data-mode="raw">
-                      <span class="led"></span>
-                      <span>SUROWE DIALOGI</span>
-                    </button>
-                    <button type="button" class="ab-btn mix active" data-action="ab" data-id="${proj.id}" data-mode="mix">
-                      <span class="led"></span>
-                      <span>FINALNY MIKS + SFX</span>
-                    </button>
-                  </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-mono text-zinc-500">#${String(item.id).padStart(2, "0")}</span>
+                  <span class="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300">${item.genre}</span>
+                  <span class="text-[11px] text-zinc-500">${item.bpm}</span>
                 </div>
-
-                <div class="time-readout">
-                  <span class="curr" id="time-${proj.id}">00:00</span> / <span id="dur-${proj.id}">00:24</span>
-                </div>
+                <h3 class="font-display font-bold text-lg text-white mt-1.5">${item.title}</h3>
+                <p class="text-xs text-zinc-400">${item.artist}</p>
               </div>
 
-              <div class="dub-actions">
-                <button type="button" class="yt-scene-btn" data-action="scene" data-id="${proj.id}">
-                  <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                  </svg>
-                  <span>Zobacz scenę (YouTube)</span>
+              <!-- PRZEŁĄCZNIK RAW / MIX -->
+              <div class="inline-flex p-1 rounded-lg bg-zinc-950 border border-zinc-800 shrink-0">
+                <button data-btn-raw="${item.id}" onclick="player.setMode(${item.id}, 'raw')" class="px-3 py-1 rounded-md text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer">
+                  RAW
                 </button>
-                <span class="source-note">${hasCustom ? "Własne pliki MP3" : "Podgląd Web Audio API"}</span>
+                <button data-btn-mix="${item.id}" onclick="player.setMode(${item.id}, 'mix')" class="px-3 py-1 rounded-md text-xs font-bold bg-orange-500 text-zinc-950 transition cursor-pointer">
+                  MIX
+                </button>
               </div>
             </div>
-          </article>
-        `;
-      }).join("");
 
-      DUBBING_PROJECTS.forEach((proj) => {
-        canvasRegistry.set(proj.id, {
-          canvas: document.getElementById(`canvas-${proj.id}`),
-          id: proj.id
-        });
-      });
-    }
-
-    function findItem(id) {
-      const mIdx = MUSIC_DEMOS.findIndex((t) => t.id === id);
-      if (mIdx !== -1) return { item: MUSIC_DEMOS[mIdx], kind: "music", index: mIdx };
-      const dIdx = DUBBING_PROJECTS.findIndex((p) => p.id === id);
-      if (dIdx !== -1) return { item: DUBBING_PROJECTS[dIdx], kind: "dubbing", index: dIdx };
-      return null;
-    }
-
-    function syncAllCardsUI() {
-      const all = [
-        ...MUSIC_DEMOS.map((t) => ({ id: t.id, kind: "music" })),
-        ...DUBBING_PROJECTS.map((p) => ({ id: p.id, kind: "dubbing" }))
-      ];
-
-      all.forEach(({ id, kind }) => {
-        const card = document.getElementById(`card-${id}`);
-        if (!card) return;
-
-        const mode = itemModes.get(id) || "mix";
-        const isActive = engine.activeId === id;
-        const isPlaying = isActive && engine.isPlaying;
-        const isLoading = isActive && engine.isLoading;
-
-        card.classList.toggle("is-playing", isPlaying);
-        card.classList.toggle("is-loading", isLoading);
-        card.classList.toggle("mode-mix", mode === "mix");
-        card.classList.toggle("mode-raw", mode === "raw");
-
-        const playBtn = card.querySelector('[data-action="play"]');
-        if (playBtn) {
-          playBtn.querySelector(".icon-play").style.display = isPlaying ? "none" : "block";
-          playBtn.querySelector(".icon-pause").style.display = isPlaying ? "block" : "none";
-        }
-
-        card.querySelectorAll('[data-action="ab"]').forEach((btn) => {
-          btn.classList.toggle("active", btn.dataset.mode === mode);
-        });
-
-        const tag = document.getElementById(`tag-${id}`);
-        if (tag) {
-          if (kind === "music") {
-            tag.textContent = mode === "mix" ? "PO (MIX)" : "PRZED (RAW)";
-          } else {
-            tag.textContent = mode === "mix" ? "FINALNY MIKS + SFX" : "SUROWE DIALOGI";
-          }
-        }
-
-        const timeEl = document.getElementById(`time-${id}`);
-        const durEl = document.getElementById(`dur-${id}`);
-        if (timeEl && durEl) {
-          if (isActive) {
-            timeEl.textContent = formatTime(engine.currentTime);
-            durEl.textContent = formatTime(engine.duration);
-          } else {
-            timeEl.textContent = "00:00";
-          }
-        }
-      });
-    }
-
-    // Delegacja zdarzeń kliknięcia
-    document.addEventListener("click", (e) => {
-      // 1. Przełączanie zakładek (zatrzymuje aktualnie grające audio)
-      const tabBtn = e.target.closest(".tab-btn");
-      if (tabBtn) {
-        const target = tabBtn.dataset.tab;
-        if (engine.isPlaying || engine.isLoading) {
-          engine.stopAll();
-        }
-
-        document.querySelectorAll(".tab-btn").forEach((b) => {
-          const active = b.dataset.tab === target;
-          b.classList.toggle("active", active);
-          b.setAttribute("aria-selected", String(active));
-        });
-
-        document.getElementById("panelMusic").classList.toggle("active", target === "music");
-        document.getElementById("panelDubbing").classList.toggle("active", target === "dubbing");
-
-        requestAnimationFrame(() => {
-          resizeAllCanvases();
-          drawAllWaveforms();
-        });
-        return;
-      }
-
-      // 2. Play / Pause
-      const playEl = e.target.closest('[data-action="play"]');
-      if (playEl) {
-        const id = playEl.dataset.id;
-        const found = findItem(id);
-        if (!found) return;
-
-        if (engine.isPlaying && engine.activeId === id) {
-          engine.stopAll();
-        } else {
-          const mode = itemModes.get(id) || "mix";
-          engine.playItem(found.item, found.kind, found.index, mode);
-        }
-        return;
-      }
-
-      // 3. Przełącznik A/B w czasie rzeczywistym
-      const abEl = e.target.closest('[data-action="ab"]');
-      if (abEl) {
-        const id = abEl.dataset.id;
-        const mode = abEl.dataset.mode;
-        itemModes.set(id, mode);
-
-        if (engine.activeId === id) {
-          engine.setMode(mode);
-        }
-        syncAllCardsUI();
-        return;
-      }
-
-      // 4. Kliknięcie w falę dźwiękową (przewijanie)
-      const seekEl = e.target.closest('[data-action="seek"]');
-      if (seekEl) {
-        const id = seekEl.dataset.id;
-        const rect = seekEl.getBoundingClientRect();
-        const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-        const found = findItem(id);
-        if (!found) return;
-
-        if (engine.activeId === id) {
-          engine.seek(ratio);
-          syncAllCardsUI();
-        } else {
-          const mode = itemModes.get(id) || "mix";
-          const estDur = found.kind === "music" ? 28 : 24;
-          engine.playItem(found.item, found.kind, found.index, mode, ratio * estDur);
-        }
-        return;
-      }
-
-      // 5. Otwarcie modala YouTube
-      const sceneEl = e.target.closest('[data-action="scene"]');
-      if (sceneEl) {
-        const id = sceneEl.dataset.id;
-        const proj = DUBBING_PROJECTS.find((p) => p.id === id);
-        if (proj) openSceneModal(proj);
-      }
-    });
-
-    /* ==========================================================================
-       RYSOWANIE WIZUALIZERÓW CANVAS (RESPONSYWNE, KOLOR I DYNAMIKA RAW vs MIX)
-       ========================================================================== */
-    function resizeAllCanvases() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvasRegistry.forEach(({ canvas }) => {
-        if (!canvas || !canvas.parentElement) return;
-        const rect = canvas.parentElement.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-        canvas.width = Math.floor(rect.width * dpr);
-        canvas.height = Math.floor(rect.height * dpr);
-        const ctx = canvas.getContext("2d");
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      });
-    }
-
-    function drawAllWaveforms() {
-      const freq = engine.getEnergyData();
-
-      canvasRegistry.forEach(({ canvas, id }) => {
-        if (!canvas || !canvas.parentElement) return;
-        const rect = canvas.parentElement.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-
-        const ctx = canvas.getContext("2d");
-        const w = rect.width;
-        const h = rect.height;
-        ctx.clearRect(0, 0, w, h);
-
-        const bars = waveformSeeds.get(id) || [];
-        const count = bars.length;
-        const mode = itemModes.get(id) || "mix";
-        const isActive = engine.activeId === id;
-        const isPlaying = isActive && engine.isPlaying;
-        const progress = isActive && engine.duration > 0 ? engine.currentTime / engine.duration : 0;
-
-        const activeColor = mode === "mix" ? "#ff4d2e" : "#64748b";
-        const inactiveColor = mode === "mix" ? "rgba(255, 77, 46, 0.22)" : "rgba(100, 116, 139, 0.22)";
-        const dynScale = mode === "mix" ? 1.0 : 0.6;
-
-        const gap = 3;
-        const barW = Math.max(2, (w - gap * (count - 1)) / count);
-
-        for (let i = 0; i < count; i++) {
-          const x = i * (barW + gap);
-          const ratio = i / count;
-
-          let amp = bars[i] * (mode === "mix" ? 0.85 : 0.56);
-          if (isPlaying && freq) {
-            const bin = Math.min(freq.length - 1, Math.floor((i / count) * (freq.length * 0.72)));
-            const live = freq[bin] / 255;
-            amp = Math.min(0.96, amp * 0.42 + live * 0.88 * dynScale);
-          }
-
-          const barH = Math.max(4, amp * (h - 14));
-          const y = (h - barH) / 2;
-
-          ctx.fillStyle = ratio <= progress ? activeColor : inactiveColor;
-          ctx.beginPath();
-          ctx.roundRect(x, y, barW, barH, 3);
-          ctx.fill();
-        }
-
-        if (isActive && progress > 0) {
-          const px = progress * w;
-          ctx.fillStyle = mode === "mix" ? "#ffffff" : "#cbd5e1";
-          ctx.fillRect(px - 1, 0, 2, h);
-        }
-      });
-    }
-
-    function renderLoop(nowPerf) {
-      if (engine.isPlaying) {
-        engine.updateClock(nowPerf);
-        const timeEl = document.getElementById(`time-${engine.activeId}`);
-        if (timeEl) {
-          timeEl.textContent = formatTime(engine.currentTime);
-        }
-      }
-      drawAllWaveforms();
-      requestAnimationFrame(renderLoop);
-    }
-
-    /* ==========================================================================
-       MODALE: KONTAKT ORAZ YOUTUBE
-       ========================================================================== */
-    const contactModal = document.getElementById("contactModal");
-    const sceneModal = document.getElementById("sceneModal");
-
-    function initContactModal() {
-      document.getElementById("contactEmailText").textContent = SITE_CONFIG.email;
-      document.getElementById("socialGrid").innerHTML = SITE_CONFIG.socials.map((s) => `
-        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="social-card">
-          <span>${s.name}</span>
-          <span class="social-handle">${s.handle}</span>
-        </a>
-      `).join("");
-
-      document.getElementById("openContactBtn").addEventListener("click", () => {
-        contactModal.classList.add("open");
-      });
-
-      document.getElementById("closeContactBtn").addEventListener("click", () => {
-        contactModal.classList.remove("open");
-      });
-
-      contactModal.addEventListener("click", (e) => {
-        if (e.target === contactModal) contactModal.classList.remove("open");
-      });
-
-      document.getElementById("copyEmailBtn").addEventListener("click", () => {
-        try {
-          const ta = document.createElement("textarea");
-          ta.value = SITE_CONFIG.email;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "absolute";
-          ta.style.left = "-9999px";
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand("copy");
-          document.body.removeChild(ta);
-
-          const label = document.getElementById("copyEmailLabel");
-          label.textContent = "Skopiowano!";
-          showToast("Skopiowano adres e-mail!");
-          setTimeout(() => { label.textContent = "Kopiuj"; }, 2200);
-        } catch (err) {
-          showToast("Skopiuj adres e-mail ręcznie");
-        }
-      });
-    }
-
-    function openSceneModal(proj) {
-      if (engine.isPlaying) engine.stopAll();
-
-      document.getElementById("sceneModalCategory").textContent = proj.category;
-      document.getElementById("sceneModalTitle").textContent = proj.title;
-      document.getElementById("sceneModalDesc").textContent = proj.desc;
-
-      const wrap = document.getElementById("sceneVideoWrap");
-      if (proj.youtubeEmbedUrl) {
-        wrap.innerHTML = `
-          <iframe
-            src="${proj.youtubeEmbedUrl}"
-            title="${proj.title}"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
-        `;
-      } else {
-        wrap.innerHTML = `
-          <div class="video-empty">
-            <p style="font-family: var(--font-display); font-weight: 600; font-size: 1rem; margin-bottom: 8px;">
-              Odtwarzacz YouTube (16:9)
-            </p>
-            <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6;">
-              Aby osadzić swoją scenę, znajdź ten projekt w obiekcie <code>DUBBING_PROJECTS</code> na górze skryptu i wklej link embed w polu <code>youtubeEmbedUrl</code>, np. <code>https://www.youtube.com/embed/ID_FILMU</code>.
-            </p>
+            <p class="text-xs text-zinc-400 mt-3 leading-relaxed">${item.notes}</p>
           </div>
-        `;
-      }
 
-      sceneModal.classList.add("open");
+          <!-- PASEK ODTWARZACZA -->
+          <div class="mt-5 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+            <button onclick='player.togglePlay(${JSON.stringify(item)})' class="w-10 h-10 rounded-full bg-orange-500 hover:bg-orange-600 text-zinc-950 flex items-center justify-center shrink-0 transition cursor-pointer" aria-label="Odtwórz lub wstrzymaj">
+              <span data-play-icon="${item.id}">
+                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+              </span>
+            </button>
+
+            <div class="flex-1">
+              <input data-slider="${item.id}" type="range" min="0" max="100" value="0" oninput="player.seek(${item.id}, this.value)" class="w-full accent-orange-500 bg-zinc-800 rounded-lg h-1.5" />
+            </div>
+
+            <span data-time="${item.id}" class="text-[11px] font-mono text-zinc-400 w-20 text-right shrink-0">0:00 / 0:24</span>
+          </div>
+        </article>
+      `).join("");
     }
 
-    function closeSceneModal() {
-      sceneModal.classList.remove("open");
-      setTimeout(() => {
-        if (!sceneModal.classList.contains("open")) {
-          document.getElementById("sceneVideoWrap").innerHTML = "";
-        }
-      }, 220);
+    renderMusicCards();
+
+    // Obsługa przycisków filtrowania
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.className = "filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800 transition cursor-pointer";
+        });
+        btn.className = "filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-orange-500 text-zinc-950 transition cursor-pointer";
+        player.stopAll();
+        renderMusicCards(btn.dataset.filter);
+      });
+    });
+
+    // =====================================================================
+    // RENDEROWANIE SEKCJI DUBBINGOWEJ
+    // =====================================================================
+    const dubbingContainer = document.getElementById("dubbing-container");
+
+    dubbingContainer.innerHTML = DUBBING_PROJECTS.map(dub => `
+      <div class="p-6 sm:p-8 rounded-2xl bg-studio-card border border-zinc-800 glow-cyan">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          <!-- LEWA KOLUMNA: WIDEO -->
+          <div class="lg:col-span-7">
+            <div class="aspect-video rounded-xl overflow-hidden bg-zinc-950 border border-zinc-800 flex items-center justify-center relative">
+              ${
+                dub.youtubeEmbedUrl
+                  ? `<iframe class="w-full h-full" src="${dub.youtubeEmbedUrl}" title="${dub.title}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+                  : `<div class="text-center p-6">
+                      <div class="w-14 h-14 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 flex items-center justify-center mx-auto mb-3">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                      </div>
+                      <p class="font-display font-bold text-white text-sm">Slot Wideo — Fragment Serialu Animowanego</p>
+                      <p class="text-xs text-zinc-500 mt-1 max-w-sm mx-auto">Wklej link osadzania YouTube w polu <code class="text-cyan-400">youtubeEmbedUrl</code> w kodzie, aby wyświetlić gotowy klip z dubbingiem.</p>
+                    </div>`
+              }
+            </div>
+          </div>
+
+          <!-- PRAWA KOLUMNA: OPIS + ODSŁUCH DIALOGÓW -->
+          <div class="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2.5 py-1 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 text-xs font-semibold">
+                Dubbing & Postprodukcja
+              </span>
+              <h3 class="font-display text-2xl font-bold text-white mt-3">${dub.title}</h3>
+              <p class="text-xs font-medium text-zinc-300 mt-1">${dub.role}</p>
+              <p class="text-sm text-zinc-400 mt-4 leading-relaxed">${dub.description}</p>
+            </div>
+
+            <!-- MINI ODTWARZACZ DIALOGÓW RAW vs MIX -->
+            <div class="mt-6 p-4 rounded-xl bg-zinc-950 border border-zinc-800">
+              <div class="flex items-center justify-between mb-3">
+                <span class="text-xs font-semibold text-zinc-300">Porównaj samą ścieżkę głosową:</span>
+                <div class="inline-flex p-1 rounded-lg bg-zinc-900 border border-zinc-800">
+                  <button data-btn-raw="'${dub.id}'" onclick="player.setMode('${dub.id}', 'raw')" class="px-2.5 py-1 rounded text-[11px] font-bold text-zinc-400 hover:text-white transition cursor-pointer">RAW</button>
+                  <button data-btn-mix="'${dub.id}'" onclick="player.setMode('${dub.id}', 'mix')" class="px-2.5 py-1 rounded text-[11px] font-bold bg-orange-500 text-zinc-950 transition cursor-pointer">MIX</button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <button onclick='player.togglePlay(${JSON.stringify(dub)})' class="w-9 h-9 rounded-full bg-cyan-500 hover:bg-cyan-400 text-zinc-950 flex items-center justify-center shrink-0 transition cursor-pointer">
+                  <span data-play-icon="${dub.id}">
+                    <svg class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </span>
+                </button>
+                <input data-slider="${dub.id}" type="range" min="0" max="100" value="0" oninput="player.seek('${dub.id}', this.value)" class="w-full accent-cyan-400 bg-zinc-800 rounded-lg h-1.5" />
+                <span data-time="${dub.id}" class="text-[11px] font-mono text-zinc-400 w-16 text-right shrink-0">0:00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    `).join("");
+
+    // =====================================================================
+    // OBSŁUGA MODALA KONTAKTOWEGO
+    // =====================================================================
+    function openContactModal() {
+      const modal = document.getElementById("contact-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
 
-    document.getElementById("closeSceneBtn").addEventListener("click", closeSceneModal);
-    sceneModal.addEventListener("click", (e) => {
-      if (e.target === sceneModal) closeSceneModal();
-    });
+    function closeContactModal() {
+      const modal = document.getElementById("contact-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
 
-    document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") {
-        contactModal.classList.remove("open");
-        closeSceneModal();
-      }
-    });
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      const service = document.getElementById("service-type").value;
+      const contact = document.getElementById("client-contact").value;
+      const msg = document.getElementById("client-message").value;
 
-    window.addEventListener("resize", () => {
-      resizeAllCanvases();
-      drawAllWaveforms();
-    });
-
-    /* ==========================================================================
-       INICJALIZACJA APLIKACJI
-       ========================================================================== */
-    window.onload = function () {
-      renderMusicGrid();
-      renderDubbingSection();
-      initContactModal();
-      resizeAllCanvases();
-      syncAllCardsUI();
-      requestAnimationFrame(renderLoop);
-    };
+      const subject = encodeURIComponent(`[Portfolio BIAŁY OG] Zapytanie: ${service}`);
+      const body = encodeURIComponent(`Usługa: ${service}\nKontakt zwrotny: ${contact}\n\nSzczegóły projektu:\n${msg}`);
+      window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
+      closeContactModal();
+    }
   </script>
 </body>
 </html>
