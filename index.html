@@ -65,6 +65,61 @@
       margin-top: -4px;
       box-shadow: 0 0 10px rgba(0,0,0,0.6);
     }
+
+    /* ANIMACJE SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* HOVER NA KAFELKACH */
+    .card-interactive {
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+    .card-interactive:hover {
+      transform: translateY(-4px);
+      border-color: rgba(249, 115, 22, 0.45);
+      box-shadow: 0 14px 34px -12px rgba(249, 115, 22, 0.22), 0 4px 16px -4px rgba(0, 0, 0, 0.6);
+    }
+
+    .stat-interactive {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, background-color 0.28s ease;
+    }
+    .stat-interactive:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.18);
+      background-color: rgba(24, 24, 30, 0.92);
+    }
+
+    /* SUBTELNY RUCH MIKROFONÓW W TLE */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .animate-float-slow {
+        animation: none;
+      }
+      .card-interactive:hover,
+      .stat-interactive:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500/30 selection:text-orange-200">
@@ -86,56 +141,67 @@
       </nav>
 
       <div class="flex items-center gap-3">
-        <button onclick="openContactModal()" class="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-zinc-950 font-semibold text-sm transition cursor-pointer">
+        <button onclick="openContactModal()" class="px-4 py-2 rounded-lg bg-orange-500 hover:bg-orange-600 text-zinc-950 font-semibold text-sm transition hover:scale-[1.02] active:scale-[0.98] cursor-pointer">
           Wyceń projekt
         </button>
       </div>
     </div>
   </header>
 
-  <!-- HERO -->
+  <!-- HERO Z KLIMATYCZNYMI MIKROFONAMI PO BOKACH -->
   <section class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden">
     <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[620px] h-[320px] bg-orange-500/15 blur-[130px] rounded-full pointer-events-none"></div>
     <div class="absolute top-48 right-10 w-[340px] h-[260px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
 
+    <!-- Warstwa z mikrofonami PNG w dymie po bokach -->
+    <div class="hidden md:flex items-center justify-center absolute inset-x-0 top-12 pointer-events-none select-none z-0 animate-float-slow">
+      <img
+        src="hero_mics.png"
+        alt="Mikrofony studyjne w dymie"
+        onerror="this.style.display='none'"
+        class="w-full max-w-[1420px] h-auto object-contain opacity-90"
+        style="-webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 80%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 80%, transparent 100%);"
+      />
+    </div>
+
     <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10 text-center">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6">
+      <div class="reveal inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-medium text-zinc-300 mb-6 backdrop-blur-sm">
         <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
         Przyjmuję zlecenia na mix/mastering i postprodukcję audio
       </div>
 
-      <h1 class="font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.08]">
+      <h1 class="reveal font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-3xl mx-auto leading-[1.08] drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]" style="transition-delay: 80ms;">
         Brzmienie, które wynosi <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500">muzykę i obraz</span> na poziom studyjny.
       </h1>
 
-      <p class="mt-6 text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-        Nazywam się <strong class="text-zinc-200">BIAŁY OG</strong>. Zajmuję się kompleksowym miksem wielośladowym (multitrack) oraz obróbką wokali i masteringiem utworów muzycznych, a także postprodukcją dubbingu do seriali animowanych. Przełączaj tryb <strong class="text-orange-400">RAW / MIX</strong> w czasie rzeczywistym i usłysz różnicę bez cięć.
+      <p class="reveal mt-6 text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]" style="transition-delay: 160ms;">
+        Nazywam się <strong class="text-white">BIAŁY OG</strong>. Zajmuję się kompleksowym miksem wielośladowym (multitrack) oraz obróbką wokali i masteringiem utworów muzycznych, a także postprodukcją dubbingu do seriali animowanych. Przełączaj tryb <strong class="text-orange-400">RAW / MIX</strong> w czasie rzeczywistym i usłysz różnicę bez cięć.
       </p>
 
-      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
-        <a href="#muzyka" class="px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-zinc-950 font-bold text-sm transition glow-orange">
+      <div class="reveal mt-9 flex flex-wrap items-center justify-center gap-4" style="transition-delay: 240ms;">
+        <a href="#muzyka" class="px-6 py-3.5 rounded-xl bg-orange-500 hover:bg-orange-600 text-zinc-950 font-bold text-sm transition hover:scale-[1.02] active:scale-[0.98] glow-orange">
           Posłuchaj porównań A/B (Muzyka)
         </a>
-        <a href="#dubbing" class="px-6 py-3.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold text-sm transition">
+        <a href="#dubbing" class="px-6 py-3.5 rounded-xl bg-zinc-900/90 hover:bg-zinc-800 border border-zinc-700 text-white font-semibold text-sm transition hover:scale-[1.02] active:scale-[0.98] backdrop-blur-sm">
           Zobacz realizacje dubbingowe
         </a>
       </div>
 
       <!-- STATYSTYKI / KOMPETENCJE -->
       <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+        <div class="reveal stat-interactive p-4 rounded-xl bg-zinc-900/80 backdrop-blur-sm border border-zinc-800/80" style="transition-delay: 100ms;">
           <div class="font-display text-2xl font-bold text-white">A/B Sync</div>
           <div class="text-xs text-zinc-400 mt-1">Natychmiastowy odsłuch RAW vs MIX</div>
         </div>
-        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+        <div class="reveal stat-interactive p-4 rounded-xl bg-zinc-900/80 backdrop-blur-sm border border-zinc-800/80" style="transition-delay: 180ms;">
           <div class="font-display text-2xl font-bold text-orange-400">Multitrack</div>
           <div class="text-xs text-zinc-400 mt-1">Pełny miks perkusji, instrumentów i wokalu</div>
         </div>
-        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+        <div class="reveal stat-interactive p-4 rounded-xl bg-zinc-900/80 backdrop-blur-sm border border-zinc-800/80" style="transition-delay: 260ms;">
           <div class="font-display text-2xl font-bold text-cyan-400">Dubbing</div>
           <div class="text-xs text-zinc-400 mt-1">Synchronizacja ust, Foley & mix 2.0</div>
         </div>
-        <div class="p-4 rounded-xl bg-zinc-900/60 border border-zinc-800/80">
+        <div class="reveal stat-interactive p-4 rounded-xl bg-zinc-900/80 backdrop-blur-sm border border-zinc-800/80" style="transition-delay: 340ms;">
           <div class="font-display text-2xl font-bold text-white">-14 / -9 LUFS</div>
           <div class="text-xs text-zinc-400 mt-1">Gotowe pod Spotify, YouTube i emisję</div>
         </div>
@@ -146,7 +212,7 @@
   <!-- SEKCJA 1: MUZYKA (6 SLOTÓW A/B) -->
   <section id="muzyka" class="py-20 border-t border-zinc-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="mb-10">
+      <div class="reveal mb-10">
         <span class="text-orange-500 font-semibold text-xs uppercase tracking-widest">Portfolio Muzyczne</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Mix & Mastering - Porównanie A/B</h2>
         <p class="text-zinc-400 text-sm mt-2 max-w-2xl">
@@ -162,7 +228,7 @@
   <!-- SEKCJA 2: DUBBING & POSTPRODUKCJA ANIMACJI -->
   <section id="dubbing" class="py-20 border-t border-zinc-900 bg-zinc-950/60">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="mb-10">
+      <div class="reveal mb-10">
         <span class="text-cyan-400 font-semibold text-xs uppercase tracking-widest">Postprodukcja Głosu & Obrazu</span>
         <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-1">Dubbing do seriali animowanych</h2>
         <p class="text-zinc-400 text-sm mt-2 max-w-2xl">
@@ -178,13 +244,13 @@
   <!-- SEKCJA 3: PROCES WSPÓŁPRACY -->
   <section id="proces" class="py-20 border-t border-zinc-900">
     <div class="max-w-6xl mx-auto px-4 sm:px-6">
-      <div class="text-center max-w-2xl mx-auto mb-14">
+      <div class="reveal text-center max-w-2xl mx-auto mb-14">
         <span class="text-orange-500 font-semibold text-xs uppercase tracking-widest">Workflow</span>
         <h2 class="font-display text-3xl font-bold text-white mt-1">Jak wygląda współpraca?</h2>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-studio-card border border-studio-border">
+        <div class="reveal card-interactive p-6 rounded-2xl bg-studio-card border border-studio-border" style="transition-delay: 80ms;">
           <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 font-display font-bold flex items-center justify-center mb-4">01</div>
           <h3 class="font-display font-bold text-lg text-white">Wysyłka śladów (Stems / Multitrack)</h3>
           <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
@@ -192,7 +258,7 @@
           </p>
         </div>
 
-        <div class="p-6 rounded-2xl bg-studio-card border border-studio-border">
+        <div class="reveal card-interactive p-6 rounded-2xl bg-studio-card border border-studio-border" style="transition-delay: 180ms;">
           <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 font-display font-bold flex items-center justify-center mb-4">02</div>
           <h3 class="font-display font-bold text-lg text-white">Mix, edycja i poprawki</h3>
           <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
@@ -200,7 +266,7 @@
           </p>
         </div>
 
-        <div class="p-6 rounded-2xl bg-studio-card border border-studio-border">
+        <div class="reveal card-interactive p-6 rounded-2xl bg-studio-card border border-studio-border" style="transition-delay: 280ms;">
           <div class="w-10 h-10 rounded-xl bg-orange-500/10 border border-orange-500/30 text-orange-400 font-display font-bold flex items-center justify-center mb-4">03</div>
           <h3 class="font-display font-bold text-lg text-white">Gotowe pliki emisyjne</h3>
           <p class="text-sm text-zinc-400 mt-2 leading-relaxed">
@@ -278,46 +344,41 @@
     const MUSIC_DEMOS = [
       {
         id: 1,
-        title: "Jarek",
-        artist: "Multitrack Mix & Mastering",
-        genre: "Rock / Alt",
-        bpm: "74 BPM",
-        notes: "Pełny miks wielośladowy (multitrack) od zera: indywidualna obróbka każdego elementu zestawu perkusyjnego (stopa, werbel, tomy, blachy), basu oraz ściany przesterowanych gitar. Kontrola ekspresyjnego wokalu w wysokich rejestrach (saturacja lampowa i wielopasmowa kompresja).",
-        rawUrl: "jarek_raw.mp3",
-        mixUrl: "jarek_mix.mp3"
-      },
-      {
-        id: 2,
-        title: "Enola",
-        artist: "Multitrack Mix & Mastering",
-        genre: "Rock / Alt",
-        bpm: "138 BPM",
-        notes: "Zaawansowany miks wielośladowy (multitrack) złożonej aranżacji: szczegółowa obróbka całej perkusji z osobna (spójność fazowa, bramkowanie i punch), separacja solówek gitarowych oraz wielościeżkowych chórków. Kontrola agresywnych częstotliwości w krzyczanym wokalu (2-4 kHz).",
-        rawUrl: "enola_raw.mp3",
-        mixUrl: "enola_mix.mp3"
-      },
-      {
-        id: 3,
         title: "Legendy (Legends Never Die cover)",
         artist: "Vocal Mix & Mastering",
-        genre: "Pop / Electronic",
+        genre: "Pop / Cinematic",
         bpm: "122 BPM",
+        coverUrl: "lol_2.png",
+        coverType: "logo",
         notes: "Wyrównanie dużej dynamiki między intymną zwrotką a potężnym, stadionowym refrenem. Przestrzenna obróbka głównego wokalu żeńskiego wzbogaconego o męskie partie dodające objętości i pełnego dołu pasma, sidechain na syntezatorach oraz długie pogłosy i delaye typu ping-pong.",
         rawUrl: "Legendy_raw.mp3",
         mixUrl: "Legendy_mix.mp3"
       },
       {
-        id: 4,
+        id: 2,
         title: "Czy ja śnię",
         artist: "Produkcja Synth & Vocal Mix",
-        genre: "House",
+        genre: "Pop / House",
         bpm: "116 BPM",
         notes: "Połączenie wokalu męskiego i damskiego osadzone na autorskich partiach syntezatorowych. Szeroka scena stereo, zbalansowany sub-bas oraz klejąca kompresja na sumie, budująca spójny, klubowy puls bez maskowania dialogu głosów.",
         rawUrl: "CZY_JA_%C5%9ANIE_raw.mp3",
         mixUrl: "CZY_JA_%C5%9ANIE_mix.mp3"
       },
       {
-        id: 5,
+        id: 3,
+        title: "Enola",
+        artist: "Multitrack Mix & Mastering",
+        genre: "Rock / Alt",
+        bpm: "138 BPM",
+        coverUrl: "enola.png",
+        coverType: "square",
+        spotifyUrl: "https://open.spotify.com/intl-pl/track/1mH2NHBr422JsFDX6EV3sl?si=2fd9937c57204689",
+        notes: "Zaawansowany miks wielośladowy (multitrack) złożonej aranżacji: szczegółowa obróbka całej perkusji z osobna (spójność fazowa, bramkowanie i punch), separacja solówek gitarowych oraz wielościeżkowych chórków. Kontrola agresywnych częstotliwości w krzyczanym wokalu (2-4 kHz).",
+        rawUrl: "enola_raw.mp3",
+        mixUrl: "enola_mix.mp3"
+      },
+      {
+        id: 4,
         title: "Rockefeller",
         artist: "Vocal Mix & Mastering",
         genre: "House / R&B",
@@ -327,7 +388,7 @@
         mixUrl: "rockeffeler_mix.mp3"
       },
       {
-        id: 6,
+        id: 5,
         title: "Marek Aureliusz",
         artist: "Vocal Mix & Mastering",
         genre: "Soul Rap / Hip-Hop",
@@ -335,6 +396,16 @@
         notes: "Rozbudowana sesja wielościeżkowa z dużą liczbą nakładających się partii wokalnych, skomponowanych chórków oraz wokaliz rozłożonych w szerokiej panoramie stereo. Wyeksponowanie dynamicznej artykulacji zwrotek i zbalansowany mastering pod streaming.",
         rawUrl: "aureliusz_raw.mp3",
         mixUrl: "aureliusz_mix.mp3"
+      },
+      {
+        id: 6,
+        title: "Jarek",
+        artist: "Multitrack Mix & Mastering",
+        genre: "Rock / Alt",
+        bpm: "74 BPM",
+        notes: "Pełny miks wielośladowy (multitrack) od zera: indywidualna obróbka każdego elementu zestawu perkusyjnego (stopa, werbel, tomy, blachy), basu oraz ściany przesterowanych gitar. Kontrola ekspresyjnego wokalu w wysokich rejestrach (saturacja lampowa i wielopasmowa kompresja).",
+        rawUrl: "jarek_raw.mp3",
+        mixUrl: "jarek_mix.mp3"
       }
     ];
 
@@ -486,50 +557,73 @@
     const musicGrid = document.getElementById("music-grid");
 
     function renderMusicCards() {
-      musicGrid.innerHTML = MUSIC_DEMOS.map(item => `
-        <article class="p-5 rounded-2xl bg-studio-card border border-studio-border hover:border-zinc-700 transition flex flex-col justify-between">
-          <div>
-            <div class="flex items-start justify-between gap-3">
-              <div>
-                <div class="flex items-center gap-2">
-                  <span class="text-xs font-mono text-zinc-500">#${String(item.id).padStart(2, "0")}</span>
-                  <span class="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300">${item.genre}</span>
-                  <span class="text-[11px] text-zinc-500">${item.bpm}</span>
+      musicGrid.innerHTML = MUSIC_DEMOS.map((item, idx) => {
+        const coverHtml = item.coverUrl
+          ? item.coverType === "logo"
+            ? `<div class="w-24 h-14 rounded-xl bg-gradient-to-br from-zinc-900 via-zinc-950 to-amber-950/30 border border-amber-500/30 p-1.5 flex items-center justify-center shrink-0 shadow-[0_0_20px_-6px_rgba(245,158,11,0.35)] overflow-hidden">
+                 <img src="${item.coverUrl}" alt="${item.title}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+               </div>`
+            : `<div class="w-14 h-14 rounded-xl overflow-hidden border border-zinc-800 shrink-0">
+                 <img src="${item.coverUrl}" alt="${item.title}" onerror="this.parentElement.style.display='none'" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+               </div>`
+          : "";
+
+        const spotifyBadgeHtml = item.spotifyUrl
+          ? `<a href="${item.spotifyUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-[11px] font-medium text-emerald-400 transition">
+               <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+               Spotify
+             </a>`
+          : "";
+
+        return `
+          <article class="reveal card-interactive group p-5 rounded-2xl bg-studio-card border border-studio-border flex flex-col justify-between" style="transition-delay: ${(idx % 2) * 100}ms;">
+            <div>
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3.5 min-w-0">
+                  ${coverHtml}
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-mono text-zinc-500">#${String(item.id).padStart(2, "0")}</span>
+                      <span class="px-2 py-0.5 rounded bg-zinc-900 border border-zinc-800 text-[11px] font-medium text-zinc-300">${item.genre}</span>
+                      <span class="text-[11px] text-zinc-500">${item.bpm}</span>
+                      ${spotifyBadgeHtml}
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white mt-1.5 leading-snug group-hover:text-orange-100 transition-colors">${item.title}</h3>
+                    <p class="text-xs text-zinc-400">${item.artist}</p>
+                  </div>
                 </div>
-                <h3 class="font-display font-bold text-lg text-white mt-1.5">${item.title}</h3>
-                <p class="text-xs text-zinc-400">${item.artist}</p>
+
+                <!-- PRZEŁĄCZNIK RAW / MIX -->
+                <div class="inline-flex p-1 rounded-lg bg-zinc-950 border border-zinc-800 shrink-0">
+                  <button data-btn-raw="${item.id}" onclick="player.setMode(${item.id}, 'raw')" class="px-3 py-1 rounded-md text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer">
+                    RAW
+                  </button>
+                  <button data-btn-mix="${item.id}" onclick="player.setMode(${item.id}, 'mix')" class="px-3 py-1 rounded-md text-xs font-bold bg-orange-500 text-zinc-950 transition cursor-pointer">
+                    MIX
+                  </button>
+                </div>
               </div>
 
-              <!-- PRZEŁĄCZNIK RAW / MIX -->
-              <div class="inline-flex p-1 rounded-lg bg-zinc-950 border border-zinc-800 shrink-0">
-                <button data-btn-raw="${item.id}" onclick="player.setMode(${item.id}, 'raw')" class="px-3 py-1 rounded-md text-xs font-bold text-zinc-400 hover:text-white transition cursor-pointer">
-                  RAW
-                </button>
-                <button data-btn-mix="${item.id}" onclick="player.setMode(${item.id}, 'mix')" class="px-3 py-1 rounded-md text-xs font-bold bg-orange-500 text-zinc-950 transition cursor-pointer">
-                  MIX
-                </button>
+              <p class="text-xs text-zinc-400 mt-3 leading-relaxed">${item.notes}</p>
+            </div>
+
+            <!-- PASEK ODTWARZACZA -->
+            <div class="mt-5 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
+              <button onclick='player.togglePlay(${JSON.stringify(item)})' class="w-10 h-10 rounded-full bg-orange-500 hover:bg-orange-600 text-zinc-950 flex items-center justify-center shrink-0 transition hover:scale-105 active:scale-95 cursor-pointer" aria-label="Odtwórz lub wstrzymaj">
+                <span data-play-icon="${item.id}">
+                  <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                </span>
+              </button>
+
+              <div class="flex-1">
+                <input data-slider="${item.id}" type="range" min="0" max="100" value="0" oninput="player.seek(${item.id}, this.value)" class="w-full accent-orange-500 bg-zinc-800 rounded-lg h-1.5" />
               </div>
+
+              <span data-time="${item.id}" class="text-[11px] font-mono text-zinc-400 w-20 text-right shrink-0">0:00 / 0:00</span>
             </div>
-
-            <p class="text-xs text-zinc-400 mt-3 leading-relaxed">${item.notes}</p>
-          </div>
-
-          <!-- PASEK ODTWARZACZA -->
-          <div class="mt-5 pt-4 border-t border-zinc-800/80 flex items-center gap-3">
-            <button onclick='player.togglePlay(${JSON.stringify(item)})' class="w-10 h-10 rounded-full bg-orange-500 hover:bg-orange-600 text-zinc-950 flex items-center justify-center shrink-0 transition cursor-pointer" aria-label="Odtwórz lub wstrzymaj">
-              <span data-play-icon="${item.id}">
-                <svg class="w-5 h-5 ml-0.5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              </span>
-            </button>
-
-            <div class="flex-1">
-              <input data-slider="${item.id}" type="range" min="0" max="100" value="0" oninput="player.seek(${item.id}, this.value)" class="w-full accent-orange-500 bg-zinc-800 rounded-lg h-1.5" />
-            </div>
-
-            <span data-time="${item.id}" class="text-[11px] font-mono text-zinc-400 w-20 text-right shrink-0">0:00 / 0:00</span>
-          </div>
-        </article>
-      `).join("");
+          </article>
+        `;
+      }).join("");
     }
 
     renderMusicCards();
@@ -540,7 +634,7 @@
     const dubbingContainer = document.getElementById("dubbing-container");
 
     dubbingContainer.innerHTML = DUBBING_PROJECTS.map(dub => `
-      <div class="p-6 sm:p-8 rounded-2xl bg-studio-card border border-zinc-800 glow-cyan">
+      <div class="reveal p-6 sm:p-8 rounded-2xl bg-studio-card border border-zinc-800 glow-cyan transition hover:border-cyan-500/40">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <!-- LEWA KOLUMNA: WIDEO YOUTUBE -->
           <div class="lg:col-span-7">
@@ -563,7 +657,7 @@
               <p class="text-sm text-zinc-400 mt-4 leading-relaxed">${dub.description}</p>
 
               <div class="mt-6 pt-5 border-t border-zinc-800/80">
-                <a href="${dub.studioUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 font-semibold text-xs transition">
+                <a href="${dub.studioUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/30 text-cyan-300 font-semibold text-xs transition hover:translate-x-0.5">
                   <span>Odwiedź studio ${dub.studioName}</span>
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
                 </a>
@@ -573,6 +667,23 @@
         </div>
       </div>
     `).join("");
+
+    // =====================================================================
+    // OBSERWATOR SCROLLOWANIA (PŁYNNE WYNURZANIE ELEMENTÓW)
+    // =====================================================================
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12,
+      rootMargin: "0px 0px -30px 0px"
+    });
+
+    document.querySelectorAll(".reveal").forEach(el => revealObserver.observe(el));
 
     // =====================================================================
     // OBSŁUGA MODALA KONTAKTOWEGO
