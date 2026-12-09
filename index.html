@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BIAŁY OG | Mix, Mastering & Dubbing Studio</title>
-  <meta name="description" content="Profesjonalny mix i mastering muzyki oraz postprodukcja dubbingu do seriali animowanych. Porównaj brzmienie RAW vs MIX w czasie rzeczywistym." />
+  <meta name="description" content="Czysty dźwięk i spójna przestrzeń dla Twoich utworów oraz animacji. Mix multitrack, obróbka wokalu, mastering oraz postprodukcja dubbingu." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,21 +105,6 @@
     .animate-float-slow {
       animation: floatSlow 7s ease-in-out infinite;
     }
-
-    @media (prefers-reduced-motion: reduce) {
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-      }
-      .animate-float-slow {
-        animation: none;
-      }
-      .card-interactive:hover,
-      .stat-interactive:hover {
-        transform: none;
-      }
-    }
   </style>
 </head>
 <body class="antialiased selection:bg-orange-500/30 selection:text-orange-200">
@@ -153,11 +138,11 @@
     <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[620px] h-[320px] bg-orange-500/15 blur-[130px] rounded-full pointer-events-none"></div>
     <div class="absolute top-48 right-10 w-[340px] h-[260px] bg-cyan-500/10 blur-[120px] rounded-full pointer-events-none"></div>
 
-    <!-- Warstwa z mikrofonami PNG w dymie po bokach -->
+    <!-- Warstwa z mikrofonami PNG po bokach -->
     <div class="hidden md:flex items-center justify-center absolute inset-x-0 top-12 pointer-events-none select-none z-0 animate-float-slow">
       <img
         src="hero_mics.png"
-        alt="Mikrofony studyjne w dymie"
+        alt="Mikrofony studyjne"
         onerror="this.style.display='none'"
         class="w-full max-w-[1420px] h-auto object-contain opacity-90"
         style="-webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 80%, transparent 100%); mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 80%, transparent 100%);"
@@ -171,11 +156,11 @@
       </div>
 
       <h1 class="reveal font-display text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white max-w-3xl mx-auto leading-[1.08] drop-shadow-[0_4px_24px_rgba(0,0,0,0.9)]" style="transition-delay: 80ms;">
-        Brzmienie, które wynosi <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500">muzykę i obraz</span> na poziom studyjny.
+        Czysty dźwięk i <span class="text-transparent bg-clip-text bg-gradient-to-r from-orange-400 via-amber-400 to-orange-500">spójna przestrzeń</span> dla Twoich utworów oraz animacji.
       </h1>
 
       <p class="reveal mt-6 text-zinc-300 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed drop-shadow-[0_2px_14px_rgba(0,0,0,0.95)]" style="transition-delay: 160ms;">
-        Nazywam się <strong class="text-white">BIAŁY OG</strong>. Zajmuję się kompleksowym miksem wielośladowym (multitrack) oraz obróbką wokali i masteringiem utworów muzycznych, a także postprodukcją dubbingu do seriali animowanych. Przełączaj tryb <strong class="text-orange-400">RAW / MIX</strong> w czasie rzeczywistym i usłysz różnicę bez cięć.
+        Nazywam się <strong class="text-white">Bartek</strong>, działam również pod pseudonimem <strong class="text-white">Johnny</strong>. Od 2022 roku łączę realizację dźwięku w muzyce (mix multitrack, wokal, mastering) z postprodukcją dubbingu do seriali animowanych. Włącz dowolny utwór poniżej i przełączaj tryb <strong class="text-orange-400">RAW / MIX</strong>, aby usłyszeć różnicę w detalach i dynamice.
       </p>
 
       <div class="reveal mt-9 flex flex-wrap items-center justify-center gap-4" style="transition-delay: 240ms;">
