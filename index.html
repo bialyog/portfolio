@@ -5,46 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LRStudio | Lyrical Redemption Studio - Mix, Mastering & Dubbing</title>
   <meta name="description" content="LRStudio (Lyrical Redemption Studio). Czysty dźwięk i spójna przestrzeń dla Twoich utworów oraz animacji. Mix multitrack, obróbka wokalu, mastering oraz postprodukcja dubbingu." />
-  <meta name="theme-color" content="#0c0c0b" />
+  <meta name="theme-color" content="#0a0912" />
+  <link rel="canonical" href="https://mixanddub.com/" />
 
   <!-- OPEN GRAPH / PODGLĄD LINKU -->
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pl_PL" />
-  <meta property="og:url" content="https://bialyog.github.io/portfolio/" />
+  <meta property="og:url" content="https://mixanddub.com/" />
   <meta property="og:title" content="LRStudio | Lyrical Redemption Studio - Mix, Mastering & Dubbing" />
   <meta property="og:description" content="Porównaj brzmienie RAW vs MIX w czasie rzeczywistym. Mix wielośladowy, obróbka wokali, mastering oraz postprodukcja dubbingu." />
-  <meta property="og:image" content="https://bialyog.github.io/portfolio/hero_mics.png" />
+  <meta property="og:image" content="https://mixanddub.com/hero_mics.png" />
 
   <!-- TWITTER / DISCORD CARD -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="LRStudio | Lyrical Redemption Studio - Mix, Mastering & Dubbing" />
   <meta name="twitter:description" content="Porównaj brzmienie RAW vs MIX w czasie rzeczywistym. Mix wielośladowy, mastering i dubbing." />
-  <meta name="twitter:image" content="https://bialyog.github.io/portfolio/hero_mics.png" />
+  <meta name="twitter:image" content="https://mixanddub.com/hero_mics.png" />
 
   <!-- FAVICON -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230c0c0b'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23ecebe5' stroke-width='3'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='24' fill='%23ecebe5'%3ELR%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23161028'/%3E%3Cstop offset='100%25' stop-color='%230a0912'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' fill='url(%23g)'/%3E%3Crect x='6' y='6' width='52' height='52' fill='none' stroke='%23e94a2e' stroke-width='3'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='24' fill='%23f0eee9'%3ELR%3C/text%3E%3C/svg%3E" />
 
   <script>document.documentElement.classList.add("js");</script>
 
-  <!-- 2 RODZINY: ARCHIVO (OŚ WDTH: CONDENSED DISPLAY + TEKST) / JETBRAINS MONO -->
+  <!-- 2 RODZINY: ARCHIVO (OŚ WDTH: DISPLAY + TEKST) / JETBRAINS MONO -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 
   <style>
     /* =========================================================
-       TOKENY
+       TOKENY: FUZJA STUDIO CONSOLE + ATMOSFERYCZNY WEKTOR
        ========================================================= */
     :root {
-      --ink: #0c0c0b;
-      --ink-2: #131312;
-      --ink-3: #1b1b19;
-      --line: #2a2a27;
-      --line-2: #4a4944;
-      --paper: #ecebe5;
-      --paper-2: #b8b6ad;
-      --muted: #8c8a81;
-      --signal: #e4462a;
+      --ink: #0a0912;
+      --ink-2: #110f1e;
+      --ink-3: #19152b;
+      --surface: rgba(16, 13, 28, .76);
+      --surface-hover: rgba(24, 19, 42, .88);
+
+      --line: rgba(166, 146, 224, .14);
+      --line-2: rgba(186, 168, 240, .24);
+      --paper: #f0eee9;
+      --paper-2: #bdb8cc;
+      --muted: #847e99;
+
+      --signal: #e94a2e;
+      --amber: #f59e0b;
+      --violet: #7c3aed;
+      --violet-bright: #a855f7;
+      --magenta: #c026d3;
 
       --f-sans: "Archivo", "Arial Narrow", Arial, sans-serif;
       --f-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -54,14 +63,14 @@
 
       --wrap: 1280px;
       --gut: clamp(16px, 4vw, 40px);
-      --hdr: 60px;
+      --hdr: 62px;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: calc(var(--hdr) + 12px);
+      scroll-padding-top: calc(var(--hdr) + 14px);
       -webkit-text-size-adjust: 100%;
       background: var(--ink);
     }
@@ -78,15 +87,26 @@
       hanging-punctuation: first last;
     }
 
-    /* ZIARNO TAŚMY - STATYCZNE, BEZ BLEND MODE */
+    /* DELIKATNE ZIARNO TAŚMY */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
       z-index: 90;
       pointer-events: none;
-      opacity: .07;
+      opacity: .028;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* WARSTWA PARTICLES (GWIEZDNY PYŁ REAGUJĄCY NA SCROLL) */
+    .particles {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      display: block;
     }
 
     img { display: block; max-width: 100%; }
@@ -158,74 +178,162 @@
     .rule {
       display: block;
       height: 1px;
-      background: var(--line-2);
+      background: linear-gradient(90deg, var(--line-2), rgba(168, 85, 247, .35), var(--line));
       transform-origin: left center;
       transition: transform 1.3s var(--ease-io);
       transition-delay: var(--d, 0ms);
     }
     .js [data-reveal]:not(.is-in) .rule { transform: scaleX(0); }
 
-    [data-parallax] { will-change: transform; }
+    [data-scroll] { will-change: transform; }
+
+    /* DELIKATNY AMBIENTOWY RUCH KSZTAŁTÓW (ODZIELONY OD TRANSFORMU SCROLLA) */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(0, -14px, 0); }
+    }
+    @keyframes floatAlt {
+      0%, 100% { transform: translate3d(0, 0, 0); }
+      50% { transform: translate3d(8px, 11px, 0); }
+    }
+    @keyframes pulseGlow {
+      0%, 100% { opacity: .72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.04); }
+    }
+    .flt-a { animation: floatSlow 9s ease-in-out infinite; }
+    .flt-b { animation: floatAlt 12s ease-in-out infinite; }
+    .flt-c { animation: floatSlow 14s ease-in-out -4s infinite; }
 
     /* =========================================================
-       NAGŁÓWEK
+       NAGŁÓWEK + PRZEŁĄCZNIK PL / EN
        ========================================================= */
     .hdr {
       position: fixed; top: 0; left: 0; right: 0; z-index: 50;
       height: var(--hdr);
-      background: var(--ink);
-      border-bottom: 1px solid var(--line-2);
+      background: rgba(10, 9, 18, .78);
+      -webkit-backdrop-filter: blur(14px);
+              backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
     }
-    .hdr__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .hdr__in { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
     .hdr__prog {
       position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
-      background: var(--signal);
+      background: linear-gradient(90deg, var(--violet-bright), var(--signal), var(--amber));
       transform: scaleX(0); transform-origin: left center;
     }
 
-    .brand { display: inline-flex; align-items: center; gap: 12px; white-space: nowrap; }
+    .hdr__left {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      min-width: 0;
+    }
+
+    .lang {
+      display: inline-flex;
+      align-items: stretch;
+      height: 32px;
+      border: 1px solid var(--line-2);
+      background: rgba(17, 15, 30, .85);
+      flex: none;
+    }
+    .lang__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 9px;
+      font: 700 11px/1 var(--f-mono);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: var(--paper-2);
+      transition: background-color .2s var(--ease), color .2s var(--ease);
+    }
+    .lang__btn + .lang__btn { border-left: 1px solid var(--line-2); }
+    .lang__btn:hover { color: var(--paper); background: var(--ink-3); }
+    .lang__btn[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+    .lang__flag {
+      width: 20px; height: 13px; display: block; flex: none;
+      box-shadow: 0 0 0 1px rgba(10, 9, 18, .45);
+    }
+
+    .hdr__left .brand {
+      padding-left: 16px;
+      border-left: 1px solid var(--line-2);
+    }
+
+    .brand { display: inline-flex; align-items: center; gap: 11px; white-space: nowrap; }
     .brand__mark {
       width: 32px; height: 32px; display: grid; place-items: center;
-      background: var(--paper); color: var(--ink);
+      background: linear-gradient(135deg, var(--paper) 0%, #dcd7ea 100%);
+      color: var(--ink);
       font: 700 12px/1 var(--f-mono); letter-spacing: -.02em;
+      clip-path: polygon(18% 0, 100% 0, 100% 82%, 82% 100%, 0 100%, 0 18%);
       transition: transform .6s var(--ease);
     }
     .brand:hover .brand__mark { transform: rotate(-90deg); }
-    .brand__name { font-weight: 800; font-stretch: 72%; font-size: 21px; letter-spacing: .02em; text-transform: uppercase; line-height: 1; }
+    .brand__name { font-weight: 800; font-stretch: 82%; font-size: 20px; letter-spacing: 0; text-transform: none; line-height: 1; }
     .brand__name b { color: var(--signal); font-weight: 800; }
 
-    .nav { display: none; align-items: center; gap: 30px; }
-    @media (min-width: 900px) { .nav { display: flex; } }
+    .nav { display: none; align-items: center; gap: 28px; }
+    @media (min-width: 960px) { .nav { display: flex; } }
     .nav a {
       position: relative; display: inline-flex; gap: 8px; padding: 8px 0;
       font: 500 11px/1 var(--f-mono); text-transform: uppercase; letter-spacing: .12em;
       color: var(--paper-2); white-space: nowrap;
+      transition: color .25s var(--ease);
     }
     .nav a span { color: var(--muted); }
     .nav a:hover, .nav a.is-current { color: var(--paper); }
     .nav a::after {
       content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
-      background: var(--signal);
+      background: linear-gradient(90deg, var(--violet-bright), var(--signal));
       transform: scaleX(0); transform-origin: right center;
       transition: transform .45s var(--ease);
     }
     .nav a:hover::after, .nav a.is-current::after { transform: scaleX(1); transform-origin: left center; }
+
+    @media (max-width: 600px) {
+      .hdr__in { gap: 10px; }
+      .hdr__left { gap: 10px; }
+      .hdr__left .brand { padding-left: 10px; gap: 8px; }
+      .brand__mark { display: none; }
+      .brand__name { font-size: 17px; }
+      .lang__btn { padding: 0 7px; gap: 5px; font-size: 10px; }
+      .lang__flag { width: 17px; height: 11px; }
+      .hdr .btn--sm { padding: 0 11px; height: 34px; font-size: 10px; }
+    }
 
     /* =========================================================
        PRZYCISKI / LINKI
        ========================================================= */
     .btn {
       position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 14px;
-      height: 52px; padding: 0 22px;
+      height: 50px; padding: 0 22px;
       font: 700 12px/1 var(--f-mono); letter-spacing: .1em; text-transform: uppercase;
-      border: 1px solid var(--paper); color: var(--paper);
+      border: 1px solid var(--line-2); color: var(--paper);
+      background: rgba(17, 15, 30, .55);
       white-space: nowrap;
-      transition: transform .2s var(--ease);
+      transition: transform .2s var(--ease), border-color .3s var(--ease), box-shadow .35s var(--ease);
     }
+    .btn:hover { border-color: var(--paper); }
     .btn:active { transform: scale(.97); }
-    .btn--signal { background: var(--signal); border-color: var(--signal); color: var(--ink); }
-    .btn--paper { background: var(--paper); color: var(--ink); }
-    .btn--sm { height: 40px; padding: 0 16px; font-size: 11px; }
+    .btn--signal {
+      background: linear-gradient(135deg, var(--signal) 0%, #c8326a 100%);
+      border-color: rgba(255, 170, 140, .45);
+      color: var(--paper);
+      box-shadow: 0 10px 30px -10px rgba(233, 74, 46, .62), 0 0 0 1px rgba(233, 74, 46, .25);
+    }
+    .btn--signal:hover {
+      border-color: rgba(255, 210, 190, .85);
+      box-shadow: 0 14px 36px -8px rgba(233, 74, 46, .78), 0 0 24px -4px rgba(168, 85, 247, .45);
+    }
+    .btn--paper {
+      background: var(--paper); border-color: var(--paper); color: var(--ink);
+    }
+    .btn--paper:hover {
+      box-shadow: 0 0 24px -6px rgba(168, 85, 247, .55);
+    }
+    .btn--sm { height: 38px; padding: 0 16px; font-size: 11px; }
     .btn svg { width: 16px; height: 16px; flex: none; transition: transform .45s var(--ease); }
     .btn:hover svg, .btn:focus-visible svg { transform: translateX(5px); }
 
@@ -252,121 +360,232 @@
       display: inline-block; padding: 1px 6px; margin-inline: 1px;
       font: 700 .74em/1.5 var(--f-mono); letter-spacing: .08em;
       border: 1px solid var(--line-2); color: var(--paper);
+      background: rgba(17, 15, 30, .6);
       vertical-align: .08em;
     }
     .tag--mix { background: var(--signal); border-color: var(--signal); color: var(--ink); }
 
-    .lamp { display: inline-block; width: 8px; height: 8px; background: var(--signal); flex: none; }
+    .lamp { display: inline-block; width: 8px; height: 8px; background: var(--signal); flex: none; box-shadow: 0 0 10px var(--signal); }
     .lamp--blink { animation: blink 1.6s steps(2, jump-none) infinite; }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .2; } }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 
     /* =========================================================
-       HERO
+       HERO: KOSMICZNY HORYZONT + WEKTOROWE KSZTAŁTY
        ========================================================= */
     .hero {
-      position: relative; overflow: hidden;
-      min-height: 100svh;
+      position: relative; z-index: 1; overflow: hidden;
+      min-height: clamp(640px, 92svh, 920px);
       display: flex; flex-direction: column; justify-content: flex-end;
-      padding: calc(var(--hdr) + 48px) 0 40px;
+      padding: calc(var(--hdr) + 64px) 0 clamp(76px, 9vw, 120px);
+      background:
+        radial-gradient(68% 58% at 50% 104%, rgba(245, 158, 11, .34) 0%, rgba(233, 74, 46, .26) 24%, rgba(124, 58, 237, .24) 52%, rgba(10, 9, 18, 0) 78%),
+        radial-gradient(54% 46% at 84% 18%, rgba(124, 58, 237, .22) 0%, rgba(10, 9, 18, 0) 72%),
+        linear-gradient(180deg, #090714 0%, #110b26 52%, #180c2c 100%);
     }
-    .hero__bg { position: absolute; inset: 0; pointer-events: none; user-select: none; }
-    .hero__grid {
-      position: absolute; top: -12%; bottom: -12%; left: 0; right: 0;
-      max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gut);
-      background-image: linear-gradient(90deg, rgba(236, 235, 229, .07) 1px, transparent 1px);
-      background-size: calc(100% / 6) 100%;
-      background-origin: content-box; background-clip: content-box;
+
+    .hero__bg { position: absolute; inset: 0; pointer-events: none; user-select: none; overflow: hidden; }
+
+    /* Delikatny horyzontalny blask słońca/źródła światła jak na inspiracji */
+    .hero__sun {
+      position: absolute;
+      left: 50%; bottom: -110px;
+      width: min(640px, 92vw);
+      height: 240px;
+      margin-left: calc(min(640px, 92vw) / -2);
+      border-radius: 50%;
+      background: radial-gradient(ellipse at 50% 60%, rgba(253, 224, 150, .55) 0%, rgba(233, 74, 46, .35) 35%, rgba(168, 85, 247, .12) 65%, transparent 78%);
+      filter: blur(18px);
+      animation: pulseGlow 8s ease-in-out infinite;
     }
+
     .hero__mics {
-      position: absolute; left: 0; right: 0; top: 6%;
+      position: absolute; left: 0; right: 0; top: 4%;
       display: none; justify-content: center;
     }
     @media (min-width: 768px) { .hero__mics { display: flex; } }
     .hero__mics img {
-      width: min(1420px, 130%); max-width: none; height: auto;
-      opacity: .2; filter: grayscale(1) contrast(1.2);
-      -webkit-mask-image: linear-gradient(to bottom, #000 40%, transparent 92%);
-              mask-image: linear-gradient(to bottom, #000 40%, transparent 92%);
+      width: min(1320px, 122%); max-width: none; height: auto;
+      opacity: .11; filter: grayscale(1) contrast(1.25);
+      mix-blend-mode: screen;
+      -webkit-mask-image: linear-gradient(to bottom, #000 32%, transparent 86%);
+              mask-image: linear-gradient(to bottom, #000 32%, transparent 86%);
     }
 
-    .hero__in { position: relative; z-index: 1; width: 100%; }
+    /* Wektorowe kształty geometryczne i planety/kule w Hero */
+    .v-shape {
+      position: absolute;
+      pointer-events: none;
+      user-select: none;
+    }
+    .v-shape svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+    .hero__orb-lg {
+      right: clamp(2%, 7vw, 10%);
+      top: clamp(14%, 18vh, 24%);
+      width: clamp(92px, 11vw, 152px);
+      height: clamp(92px, 11vw, 152px);
+    }
+    .hero__orb-sm {
+      left: clamp(2%, 5vw, 7%);
+      top: clamp(28%, 34vh, 42%);
+      width: clamp(36px, 4.2vw, 56px);
+      height: clamp(36px, 4.2vw, 56px);
+    }
+    .hero__ring-arc {
+      right: clamp(-60px, -2vw, 24px);
+      top: clamp(4%, 8vh, 12%);
+      width: clamp(240px, 30vw, 440px);
+      height: clamp(240px, 30vw, 440px);
+      opacity: .55;
+    }
+    .hero__ring-sm {
+      left: clamp(6%, 14vw, 18%);
+      bottom: clamp(16%, 22vh, 28%);
+      width: clamp(42px, 4.5vw, 64px);
+      height: clamp(42px, 4.5vw, 64px);
+      opacity: .75;
+    }
+
+    /* Wektorowe pasma górsko-akustyczne u dołu Hero (fuzja inspiracji + widmo) */
+    .hero__ridges {
+      position: absolute;
+      left: -2%; right: -2%; bottom: -2px;
+      height: clamp(110px, 18vw, 230px);
+    }
+    .hero__ridges svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+    .hero__ridge-back { opacity: .78; }
+    .hero__ridge-front { opacity: 1; }
+
+    @media (max-width: 767px) {
+      .hero__orb-lg { width: 74px; height: 74px; top: 86px; right: 14px; opacity: .82; }
+      .hero__orb-sm { display: none; }
+      .hero__ring-arc { width: 200px; height: 200px; top: 54px; right: -44px; opacity: .38; }
+      .hero__ring-sm { left: 14px; bottom: 72px; width: 34px; height: 34px; }
+    }
+
+    .hero__in { position: relative; z-index: 2; width: 100%; }
 
     .hero__status {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0 0 clamp(28px, 5vw, 48px);
+      display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px 14px;
+      margin: 0 0 clamp(22px, 3.8vw, 34px);
+      padding: 8px 14px;
+      border: 1px solid var(--line-2);
+      background: rgba(12, 10, 24, .65);
+      -webkit-backdrop-filter: blur(8px);
+              backdrop-filter: blur(8px);
       font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--paper-2);
     }
     .hero__status i { font-style: normal; color: var(--muted); }
 
     .hero__title {
       margin: 0;
-      font-weight: 800; font-stretch: 64%;
-      font-size: clamp(2.75rem, 9.4vw, 8.4rem);
-      line-height: .86; letter-spacing: -.012em;
+      font-weight: 800; font-stretch: 86%;
+      font-size: clamp(2.2rem, 5.2vw, 4.7rem);
+      line-height: 1.04; letter-spacing: -.02em;
       text-transform: uppercase;
+      text-shadow: 0 12px 40px rgba(10, 9, 18, .65);
     }
-    .hero__title em { font-style: normal; color: var(--signal); }
+    .hero__title em {
+      font-style: normal;
+      background: linear-gradient(95deg, #ff7b54 0%, var(--signal) 42%, #e879f9 100%);
+      -webkit-background-clip: text;
+              background-clip: text;
+      color: transparent;
+    }
     .ln--lead > span { display: flex; align-items: center; gap: .28em; }
     .lead {
-      flex: 1; min-width: .8em; height: .07em; background: var(--paper);
+      flex: 1; min-width: .8em; height: 2px;
+      background: linear-gradient(90deg, var(--paper) 0%, rgba(168, 85, 247, .5) 65%, transparent 100%);
       transform-origin: left center;
       transition: transform 1.3s var(--ease-io) .75s;
     }
     .js [data-reveal]:not(.is-in) .lead { transform: scaleX(0); }
 
     .hero__row {
-      display: grid; gap: 40px;
-      margin-top: clamp(36px, 6vw, 72px);
+      display: grid; gap: 36px;
+      margin-top: clamp(32px, 5vw, 56px);
       padding-top: 28px;
       border-top: 1px solid var(--line-2);
     }
     @media (min-width: 960px) {
-      .hero__row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 64px; }
+      .hero__row { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; }
     }
-    .hero__copy p { margin: 0; max-width: 56ch; font-size: clamp(16px, 1.35vw, 18px); color: var(--paper-2); line-height: 1.6; }
+    .hero__copy p { margin: 0; max-width: 56ch; font-size: clamp(16px, 1.3vw, 18px); color: var(--paper-2); line-height: 1.62; }
     .hero__copy strong { color: var(--paper); font-weight: 600; }
-    .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+    .hero__cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 
-    .spec { margin: 0; border-top: 1px solid var(--paper); }
-    .spec__row { padding: 14px 0 16px; border-bottom: 1px solid var(--line-2); }
-    .spec__row dt { display: grid; grid-template-columns: 54px 1fr; align-items: baseline; }
-    .spec__ch { font-size: 10px; letter-spacing: .12em; color: var(--muted); }
-    .spec__k { font-weight: 800; font-stretch: 70%; font-size: 24px; line-height: 1; text-transform: uppercase; }
-    .spec__k.mono { font-family: var(--f-mono); font-weight: 700; font-size: 19px; color: var(--signal); letter-spacing: -.02em; }
-    .spec__row dd { margin: 6px 0 0 54px; font-size: 13px; color: var(--paper-2); line-height: 1.45; }
-
-    .ruler {
-      margin-top: clamp(40px, 6vw, 64px);
-      display: flex; justify-content: space-between; padding-top: 14px;
+    .spec {
+      margin: 0;
       border-top: 1px solid var(--paper);
-      background-image:
-        linear-gradient(90deg, var(--paper) 1px, transparent 1px),
-        linear-gradient(90deg, var(--line-2) 1px, transparent 1px);
-      background-size: 20% 10px, 2% 5px;
-      background-repeat: repeat-x;
-      font-size: 10px; letter-spacing: .1em; color: var(--muted);
+      background: rgba(10, 9, 18, .48);
+      -webkit-backdrop-filter: blur(8px);
+              backdrop-filter: blur(8px);
+      padding: 0 18px;
     }
-    .ruler span:nth-child(n+4) { display: none; }
-    @media (min-width: 640px) { .ruler span:nth-child(n+4) { display: inline; } }
+    .spec__row { padding: 13px 0 14px; border-bottom: 1px solid var(--line); }
+    .spec__row:last-child { border-bottom: 0; }
+    .spec__row dt { display: grid; grid-template-columns: 52px 1fr; align-items: baseline; }
+    .spec__ch { font-size: 10px; letter-spacing: .12em; color: var(--violet-bright); }
+    .spec__k { font-weight: 800; font-stretch: 82%; font-size: 21px; line-height: 1.05; text-transform: uppercase; }
+    .spec__k.mono { font-family: var(--f-mono); font-weight: 700; font-size: 17px; color: var(--signal); letter-spacing: -.02em; }
+    .spec__row dd { margin: 5px 0 0 52px; font-size: 13px; color: var(--paper-2); line-height: 1.45; }
 
     /* =========================================================
-       SEKCJE
+       SEKCJE OGÓLNE + WARSTWY WEKTOROWE
        ========================================================= */
-    .sec { position: relative; padding-block: clamp(80px, 11vw, 150px); border-top: 1px solid var(--line-2); }
+    .sec {
+      position: relative; z-index: 1;
+      overflow: hidden;
+      padding-block: clamp(68px, 8.5vw, 118px);
+      border-top: 1px solid var(--line);
+    }
+    .sec__art {
+      position: absolute; inset: 0; z-index: 0;
+      pointer-events: none; user-select: none; overflow: hidden;
+    }
+    .sec > .wrap { position: relative; z-index: 2; }
 
-    .shead { display: grid; gap: 24px; margin-bottom: clamp(40px, 6vw, 72px); }
+    /* Subtelna aura w sekcji Muzyka */
+    .sec--music {
+      background:
+        radial-gradient(46% 36% at 10% 18%, rgba(124, 58, 237, .12) 0%, transparent 72%),
+        radial-gradient(44% 38% at 92% 78%, rgba(233, 74, 46, .09) 0%, transparent 72%);
+    }
+    .music__ring-l {
+      left: clamp(-110px, -6vw, -40px);
+      top: 10%;
+      width: clamp(220px, 24vw, 340px);
+      height: clamp(220px, 24vw, 340px);
+      opacity: .34;
+    }
+    .music__orb-r {
+      right: clamp(-24px, 2vw, 36px);
+      bottom: 8%;
+      width: clamp(64px, 7vw, 96px);
+      height: clamp(64px, 7vw, 96px);
+      opacity: .72;
+    }
+    .music__wave {
+      left: 0; right: 0; top: 44%;
+      height: 180px; opacity: .16;
+    }
+
+    .shead { display: grid; gap: 22px; margin-bottom: clamp(36px, 5vw, 60px); }
     .shead__bar {
       display: flex; align-items: center; gap: 14px;
       font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
     }
     .shead__bar b { color: var(--signal); font-weight: 700; }
     .shead__bar .rule { flex: 1; }
-    .shead__row { display: grid; gap: 24px; align-items: end; }
-    @media (min-width: 960px) { .shead__row { grid-template-columns: minmax(0, 1fr) minmax(0, 430px); gap: 48px; } }
+    .shead__row { display: grid; gap: 22px; align-items: end; }
+    @media (min-width: 960px) { .shead__row { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 48px; } }
     .shead__title {
       margin: 0;
-      font-weight: 800; font-stretch: 64%;
-      font-size: clamp(2.75rem, 7.6vw, 7rem);
-      line-height: .87; letter-spacing: -.01em; text-transform: uppercase;
+      font-weight: 800; font-stretch: 88%;
+      font-size: clamp(1.9rem, 4vw, 3.4rem);
+      line-height: 1.06; letter-spacing: -.015em; text-transform: uppercase;
     }
     .shead__lead { margin: 0; font-size: 15px; line-height: 1.65; color: var(--paper-2); }
     .shead__lead strong { color: var(--paper); font-weight: 600; }
@@ -377,24 +596,30 @@
     .tracks {
       display: grid; grid-template-columns: 1fr;
       border-top: 1px solid var(--line-2); border-left: 1px solid var(--line-2);
+      background: var(--surface);
+      -webkit-backdrop-filter: blur(8px);
+              backdrop-filter: blur(8px);
     }
     @media (min-width: 1000px) { .tracks { grid-template-columns: 1fr 1fr; } }
 
     .track {
       position: relative; isolation: isolate; min-width: 0;
-      display: flex; flex-direction: column; gap: 22px;
+      display: flex; flex-direction: column; gap: 20px;
       padding: clamp(18px, 2.4vw, 30px);
       border-right: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2);
     }
     .track::before {
       content: ""; position: absolute; inset: 0; z-index: -1;
-      background: var(--ink-2); opacity: 0;
+      background:
+        radial-gradient(60% 60% at 0% 0%, rgba(124, 58, 237, .14), transparent 70%),
+        var(--surface-hover);
+      opacity: 0;
       transition: opacity .4s var(--ease);
     }
     .track:hover::before, .track.is-active::before { opacity: 1; }
     .track__bar {
       position: absolute; left: -1px; top: -1px; bottom: -1px; width: 4px;
-      background: var(--signal);
+      background: linear-gradient(180deg, var(--signal) 0%, var(--violet-bright) 100%);
       transform: scaleY(0); transform-origin: top center;
       transition: transform .65s var(--ease-io);
     }
@@ -404,22 +629,22 @@
 
     .sleeve { position: relative; overflow: hidden; border: 1px solid var(--line-2); background: var(--ink-3); flex: none; }
     .sleeve img { transition: transform .8s var(--ease); }
-    .sleeve--square { width: clamp(84px, 9vw, 112px); aspect-ratio: 1 / 1; }
+    .sleeve--square { width: clamp(82px, 8.5vw, 108px); aspect-ratio: 1 / 1; }
     .sleeve--square img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform-origin: 0 0; }
     .sleeve--logo {
-      width: clamp(116px, 13vw, 164px); aspect-ratio: 2 / 1;
-      background: var(--paper); border-color: var(--paper);
-      padding: 8px 12px;
+      width: clamp(110px, 12vw, 150px); aspect-ratio: 2 / 1;
+      background: transparent; border: 0; padding: 0;
     }
     .sleeve--logo img { width: 100%; height: 100%; object-fit: contain; }
     .track:hover .sleeve img { transform: scale(1.04); }
 
     .sleeve--blank {
-      width: clamp(84px, 9vw, 112px); aspect-ratio: 1 / 1;
+      width: clamp(82px, 8.5vw, 108px); aspect-ratio: 1 / 1;
       display: flex; flex-direction: column; justify-content: space-between;
       padding: 9px;
+      background: linear-gradient(145deg, rgba(28, 22, 50, .9), rgba(12, 10, 22, .95));
     }
-    .sleeve--blank .no { font: 500 clamp(26px, 3vw, 34px)/1 var(--f-mono); letter-spacing: -.04em; color: var(--paper); }
+    .sleeve--blank .no { font: 500 clamp(24px, 2.8vw, 32px)/1 var(--f-mono); letter-spacing: -.04em; color: var(--paper); }
     .reels { display: flex; gap: 6px; }
     .reels i {
       position: relative; width: 22px; height: 22px;
@@ -428,12 +653,12 @@
     .reels i::before {
       content: ""; position: absolute; left: 50%; top: 2px; bottom: 50%; width: 1px; background: var(--paper-2);
     }
-    .track.is-playing .reels i { animation: spin 2.4s linear infinite; }
-    .track.is-playing .reels i + i { animation-duration: 1.7s; }
+    .track.is-playing .reels i { animation: spin 2.4s linear infinite; border-color: var(--signal); }
+    .track.is-playing .reels i + i { animation-duration: 1.7s; border-color: var(--violet-bright); }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     .track__tags {
-      display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px;
+      display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px;
       font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted);
     }
     .track__tags .idx { color: var(--paper); }
@@ -443,19 +668,19 @@
     .track__tags .link svg { width: 12px; height: 12px; }
 
     .state { display: inline-flex; align-items: center; gap: 7px; }
-    .state .lamp { background: var(--line-2); }
+    .state .lamp { background: var(--line-2); box-shadow: none; }
     .track.is-active .state { color: var(--paper); }
-    .track.is-active .state .lamp { background: var(--signal); }
+    .track.is-active .state .lamp { background: var(--signal); box-shadow: 0 0 10px var(--signal); }
     .track.is-playing .state .lamp { animation: blink 1.1s steps(2, jump-none) infinite; }
 
     .track__title {
       margin: 10px 0 0;
-      font-weight: 800; font-stretch: 66%;
-      font-size: clamp(28px, 3vw, 40px); line-height: .9; text-transform: uppercase;
+      font-weight: 800; font-stretch: 92%;
+      font-size: clamp(21px, 2vw, 26px); line-height: 1.15; text-transform: uppercase;
       overflow-wrap: anywhere;
     }
-    .track__sub { display: block; margin-top: 6px; font: 500 11px/1.3 var(--f-mono); letter-spacing: .08em; color: var(--paper-2); text-transform: uppercase; }
-    .track__role { margin: 8px 0 0; font-size: 13px; color: var(--paper-2); }
+    .track__sub { display: block; margin-top: 5px; font: 500 11px/1.3 var(--f-mono); letter-spacing: .08em; color: var(--paper-2); text-transform: uppercase; }
+    .track__role { margin: 7px 0 0; font-size: 13px; color: var(--paper-2); }
     .track__notes { margin: 0; font-size: 14px; line-height: 1.62; color: var(--paper-2); max-width: 64ch; }
 
     /* DECK: PLAY / RAW-MIX / TAŚMA / CZAS */
@@ -478,13 +703,14 @@
       transition: transform .2s var(--ease);
     }
     .play::before {
-      content: ""; position: absolute; inset: 0; z-index: -1; background: var(--signal);
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(135deg, var(--signal), #c8326a);
       clip-path: inset(100% 0 0 0);
       transition: clip-path .5s var(--ease-io);
     }
     .play:active { transform: scale(.92); }
     .play svg { grid-area: 1 / 1; width: 18px; height: 18px; fill: currentColor; transition: opacity .25s var(--ease), transform .4s var(--ease); }
-    .play .i-pause { opacity: 0; transform: scale(.4); }
+    .play .i-pause { opacity: 0; transform: scale(.4); color: var(--paper); }
     .play:hover .i-play { transform: translateX(2px); }
     .track.is-playing .play::before { clip-path: inset(0 0 0 0); }
     .track.is-playing .play .i-play { opacity: 0; transform: scale(.4); }
@@ -520,7 +746,10 @@
       border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2);
       background: linear-gradient(90deg, var(--line-2) 1px, transparent 1px) 0 0 / 10px 100% repeat-x;
     }
-    .rail__fill { background: var(--signal); transform: scaleX(0); transform-origin: left center; }
+    .rail__fill {
+      background: linear-gradient(90deg, var(--violet-bright), var(--signal));
+      transform: scaleX(0); transform-origin: left center;
+    }
     .range {
       position: relative; display: block; width: 100%; height: 48px; margin: 0;
       -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer;
@@ -537,81 +766,164 @@
     .time { grid-area: time; min-width: 11.5ch; text-align: right; font-size: 12px; color: var(--paper-2); white-space: nowrap; }
 
     /* =========================================================
-       DUBBING - SEKCJA PAPIEROWA (TWARDE ODWRÓCENIE)
+       DUBBING - SEKCJA PAPIEROWA Z WEKTOROWĄ GEOMETRIĄ
        ========================================================= */
-    .sec--paper { background: var(--paper); color: var(--ink); border-top: 0; overflow: hidden; }
-    .sec--paper .shead__bar { color: #55544f; }
-    .sec--paper .shead__bar b { color: var(--ink); }
-    .sec--paper .rule { background: var(--ink); }
-    .sec--paper .shead__lead { color: #3d3c38; }
+    .sec--paper {
+      position: relative; z-index: 2;
+      background: var(--paper);
+      color: var(--ink);
+      border-top: 0;
+    }
+    .sec--paper .shead__bar { color: #545063; }
+    .sec--paper .shead__bar b { color: var(--signal); }
+    .sec--paper .rule { background: linear-gradient(90deg, var(--ink), rgba(10, 9, 18, .22)); }
+    .sec--paper .shead__lead { color: #363342; }
     .sec--paper :focus-visible { outline-color: var(--ink); }
     .sec--paper ::selection { background: var(--ink); color: var(--paper); }
 
-    .dub-bg {
-      position: absolute; top: -20%; bottom: -20%; right: 0; width: min(46%, 620px);
-      pointer-events: none;
-      background: linear-gradient(0deg, rgba(12, 12, 11, .09) 1px, transparent 1px) 0 0 / 100% 14px;
+    .dub__orbit {
+      right: clamp(-120px, -5vw, -30px);
+      top: clamp(-40px, 4%, 40px);
+      width: clamp(260px, 34vw, 480px);
+      height: clamp(260px, 34vw, 480px);
+      opacity: .22;
     }
-    .sec--paper .wrap { position: relative; }
+    .dub__prism {
+      left: clamp(-40px, 2vw, 30px);
+      bottom: clamp(-30px, 2%, 20px);
+      width: clamp(120px, 14vw, 200px);
+      height: clamp(120px, 14vw, 200px);
+      opacity: .18;
+    }
+    .dub__dot {
+      right: 12%;
+      bottom: 12%;
+      width: 54px; height: 54px;
+      opacity: .5;
+    }
 
     .dub { display: grid; gap: clamp(32px, 5vw, 64px); }
     @media (min-width: 1024px) { .dub { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: start; } }
 
-    .dub__frame { position: relative; aspect-ratio: 16 / 9; background: var(--ink); border: 1px solid var(--ink); }
+    .dub__frame {
+      position: relative; aspect-ratio: 16 / 9; background: var(--ink);
+      border: 1px solid var(--ink);
+      box-shadow: 0 24px 50px -28px rgba(10, 9, 18, .45);
+    }
     .dub__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
     .dub__cap {
       display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;
       border-bottom: 1px solid var(--ink);
       font-size: 10px; letter-spacing: .14em; text-transform: uppercase;
     }
-    .dub__tip { margin: 14px 0 0; font-size: 13px; line-height: 1.6; color: #4a4944; max-width: 70ch; }
+    .dub__tip { margin: 14px 0 0; font-size: 13px; line-height: 1.6; color: #464254; max-width: 70ch; }
     .dub__tip strong { color: var(--ink); }
 
     .dub__kicker { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; display: flex; align-items: center; gap: 10px; }
-    .dub__kicker .lamp { background: var(--ink); }
-    .dub__title { margin: 16px 0 0; font-weight: 800; font-stretch: 66%; font-size: clamp(32px, 3.6vw, 48px); line-height: .92; text-transform: uppercase; }
-    .roles { list-style: none; margin: 26px 0 0; padding: 0; border-top: 1px solid var(--ink); }
-    .roles li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(12, 12, 11, .25); font-size: 14px; font-weight: 600; }
-    .roles li span { font-size: 11px; color: #55544f; padding-top: 2px; }
-    .dub__desc { margin: 22px 0 0; font-size: 15px; line-height: 1.65; color: #2e2d2a; }
-    .dub__body .link { margin-top: 22px; }
+    .dub__kicker .lamp { background: var(--signal); box-shadow: none; }
+    .dub__title { margin: 14px 0 0; font-weight: 800; font-stretch: 90%; font-size: clamp(24px, 2.5vw, 32px); line-height: 1.1; text-transform: uppercase; }
+    .roles { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--ink); }
+    .roles li { display: grid; grid-template-columns: 44px 1fr; gap: 10px; padding: 11px 0; border-bottom: 1px solid rgba(10, 9, 18, .22); font-size: 14px; font-weight: 600; }
+    .roles li span { font-size: 11px; color: #545063; padding-top: 2px; }
+    .dub__desc { margin: 20px 0 0; font-size: 15px; line-height: 1.65; color: #2b2836; }
+    .dub__body .link { margin-top: 20px; }
 
     /* =========================================================
-       PROCES 01-03
+       PROCES 01-03 + KSZTAŁTY WEKTOROWE
        ========================================================= */
-    .steps { list-style: none; margin: 0; padding: 0; display: grid; border-top: 1px solid var(--paper); }
-    @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .step { position: relative; padding: 30px 0 40px; border-bottom: 1px solid var(--line-2); }
-    @media (min-width: 900px) {
-      .step { padding: 32px 28px 48px; border-bottom: 0; border-left: 1px solid var(--line-2); }
-      .step:first-child { border-left: 0; padding-left: 0; }
+    .sec--proces {
+      background:
+        radial-gradient(50% 44% at 82% 20%, rgba(124, 58, 237, .14) 0%, transparent 72%),
+        radial-gradient(40% 34% at 12% 85%, rgba(233, 74, 46, .09) 0%, transparent 70%);
     }
-    .step__no { display: block; font-size: clamp(76px, 10vw, 148px); font-weight: 500; line-height: .8; letter-spacing: -.06em; }
+    .proc__diamond {
+      right: clamp(2%, 5vw, 8%);
+      top: 10%;
+      width: clamp(90px, 11vw, 150px);
+      height: clamp(90px, 11vw, 150px);
+      opacity: .42;
+    }
+    .proc__orb {
+      left: clamp(1%, 4vw, 6%);
+      bottom: 10%;
+      width: clamp(44px, 5vw, 68px);
+      height: clamp(44px, 5vw, 68px);
+      opacity: .68;
+    }
+
+    .steps {
+      list-style: none; margin: 0; padding: 0; display: grid;
+      border-top: 1px solid var(--line-2);
+      background: var(--surface);
+      -webkit-backdrop-filter: blur(8px);
+              backdrop-filter: blur(8px);
+    }
+    @media (min-width: 900px) { .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .step { position: relative; padding: 28px 22px 36px; border-bottom: 1px solid var(--line-2); }
+    @media (min-width: 900px) {
+      .step { padding: 32px 28px 42px; border-bottom: 0; border-left: 1px solid var(--line-2); }
+      .step:first-child { border-left: 0; }
+    }
+    .step__no {
+      display: block; font-size: clamp(44px, 5vw, 68px); font-weight: 500; line-height: 1; letter-spacing: -.05em;
+      transition: color .35s var(--ease);
+    }
     .step:hover .step__no { color: var(--signal); }
-    .step .rule { margin: 28px 0 20px; background: var(--line-2); }
-    .step__io { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
-    .step h3 { margin: 12px 0 0; font-weight: 800; font-stretch: 68%; font-size: clamp(26px, 2.4vw, 32px); line-height: .95; text-transform: uppercase; }
+    .step .rule { margin: 22px 0 18px; }
+    .step__io { margin: 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--violet-bright); }
+    .step h3 { margin: 12px 0 0; font-weight: 800; font-stretch: 86%; font-size: clamp(20px, 2vw, 25px); line-height: 1.15; text-transform: uppercase; }
     .step p.txt { margin: 14px 0 0; font-size: 14px; line-height: 1.65; color: var(--paper-2); max-width: 46ch; }
 
     /* =========================================================
-       KONTAKT / STOPKA
+       KONTAKT / STOPKA - KLAMRA HORYZONTU
        ========================================================= */
-    .foot { position: relative; border-top: 1px solid var(--line-2); padding: clamp(80px, 11vw, 150px) 0 28px; }
+    .foot {
+      position: relative; z-index: 1; overflow: hidden;
+      border-top: 1px solid var(--line);
+      padding: clamp(72px, 9.5vw, 130px) 0 28px;
+      background:
+        radial-gradient(64% 58% at 50% 108%, rgba(233, 74, 46, .24) 0%, rgba(124, 58, 237, .2) 38%, rgba(10, 9, 18, 0) 76%);
+    }
+    .foot > .wrap { position: relative; z-index: 2; }
+
+    .foot__orb {
+      right: clamp(4%, 9vw, 14%);
+      top: 18%;
+      width: clamp(60px, 7vw, 98px);
+      height: clamp(60px, 7vw, 98px);
+    }
+    .foot__ring {
+      left: clamp(2%, 5vw, 8%);
+      top: 24%;
+      width: clamp(110px, 14vw, 190px);
+      height: clamp(110px, 14vw, 190px);
+      opacity: .3;
+    }
+    .foot__ridges {
+      position: absolute; left: -2%; right: -2%; bottom: 0;
+      height: clamp(90px, 14vw, 180px);
+      opacity: .65;
+    }
+    .foot__ridges svg { width: 100%; height: 100%; display: block; }
+
     .mail {
-      position: relative; display: inline-block; margin-top: clamp(28px, 4vw, 48px);
-      font-weight: 700; font-stretch: 70%;
-      font-size: clamp(28px, 6.4vw, 88px); line-height: 1.02; letter-spacing: -.01em;
+      position: relative; display: inline-block; margin-top: clamp(24px, 3.6vw, 40px);
+      font-weight: 700; font-stretch: 88%;
+      font-size: clamp(22px, 3.8vw, 48px); line-height: 1.08; letter-spacing: -.01em;
       overflow-wrap: anywhere; padding-bottom: .14em;
     }
     .mail::before, .mail::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; }
     .mail::before { background: var(--line-2); }
-    .mail::after { background: var(--signal); transform: scaleX(0); transform-origin: left center; transition: transform .7s var(--ease-io); }
+    .mail::after {
+      background: linear-gradient(90deg, var(--violet-bright), var(--signal), var(--amber));
+      transform: scaleX(0); transform-origin: left center; transition: transform .7s var(--ease-io);
+    }
     .mail:hover::after, .mail:focus-visible::after { transform: scaleX(1); }
 
-    .foot__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-top: 36px; }
+    .foot__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; margin-top: 32px; }
     .foot__base {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px;
-      margin-top: clamp(64px, 9vw, 120px); padding-top: 20px; border-top: 1px solid var(--line-2);
+      margin-top: clamp(56px, 8vw, 100px); padding-top: 20px; border-top: 1px solid var(--line-2);
       font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
     }
     .foot__base b { color: var(--paper); font-weight: 700; }
@@ -624,14 +936,15 @@
       max-height: calc(100svh - 24px);
       margin: auto; padding: 0;
       background: var(--ink-2); color: var(--paper);
-      border: 1px solid var(--paper);
+      border: 1px solid var(--line-2);
+      box-shadow: 0 30px 90px -20px rgba(0, 0, 0, .85), 0 0 0 1px rgba(168, 85, 247, .2);
       overflow: auto; overscroll-behavior: contain;
       opacity: 0; clip-path: inset(0 0 100% 0);
       transition: opacity .35s var(--ease), clip-path .55s var(--ease-io);
     }
     .modal.is-open { opacity: 1; clip-path: inset(0 0 0 0); }
     .modal.is-closing { opacity: 0; clip-path: inset(100% 0 0 0); }
-    .modal::backdrop { background: rgba(6, 6, 5, .86); opacity: 0; transition: opacity .35s var(--ease); }
+    .modal::backdrop { background: rgba(6, 5, 14, .84); opacity: 0; transition: opacity .35s var(--ease); }
     .modal.is-open::backdrop { opacity: 1; }
 
     .modal__in { padding: 0 clamp(18px, 4vw, 32px) clamp(22px, 4vw, 32px); }
@@ -653,10 +966,10 @@
     .modal__x:hover svg { transform: rotate(90deg); }
     .modal__x:focus-visible { outline-offset: -4px; }
 
-    .modal__title { margin: 26px 0 0; font-weight: 800; font-stretch: 64%; font-size: clamp(38px, 7vw, 54px); line-height: .9; text-transform: uppercase; }
+    .modal__title { margin: 24px 0 0; font-weight: 800; font-stretch: 86%; font-size: clamp(30px, 5vw, 42px); line-height: 1; text-transform: uppercase; }
     .modal__lead { margin: 10px 0 0; font-size: 14px; color: var(--paper-2); }
 
-    .form { display: grid; gap: 18px; margin-top: 26px; }
+    .form { display: grid; gap: 18px; margin-top: 24px; }
     .field { display: grid; gap: 8px; }
     .field label { font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--paper-2); }
     .input {
@@ -670,7 +983,7 @@
     .input:focus-visible { outline: 2px solid var(--signal); outline-offset: 0; border-color: var(--signal); }
     select.input {
       -webkit-appearance: none; appearance: none; padding-right: 42px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ecebe5' stroke-width='1.6'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23f0eee9' stroke-width='1.6'/%3E%3C/svg%3E");
       background-repeat: no-repeat; background-position: right 15px center; background-size: 12px 8px;
     }
     textarea.input { resize: vertical; min-height: 112px; }
@@ -687,85 +1000,57 @@
         transition-duration: .01ms !important;
         transition-delay: 0ms !important;
       }
-      [data-parallax] { transform: none !important; }
+      [data-scroll] { transform: none !important; }
     }
-    /* === KOREKTA: CZYTELNOŚĆ, MINIMALIZM I LOGO PNG === */
-:root {
-  --line: #1f1f1d;
-  --line-2: #2e2e2b;
-}
-
-/* Delikatniejsze ziarno i mniej wizualnego szumu */
-body::after { opacity: .03; }
-.hero { min-height: auto; padding: calc(var(--hdr) + 72px) 0 56px; }
-.hero__grid, .ruler { display: none; }
-.sec { padding-block: clamp(64px, 8vw, 110px); }
-
-/* Mniejsze, bardziej czytelne nagłówki (szerszy krój, lepsza interlinia) */
-.hero__title {
-  font-size: clamp(2.2rem, 5.2vw, 4.6rem);
-  font-stretch: 88%;
-  line-height: 1.04;
-  letter-spacing: -.02em;
-}
-.shead__title {
-  font-size: clamp(1.9rem, 4vw, 3.4rem);
-  font-stretch: 88%;
-  line-height: 1.06;
-  letter-spacing: -.015em;
-}
-.track__title {
-  font-size: clamp(21px, 2vw, 26px);
-  font-stretch: 92%;
-  line-height: 1.15;
-}
-.dub__title {
-  font-size: clamp(24px, 2.5vw, 32px);
-  font-stretch: 90%;
-  line-height: 1.1;
-}
-.step__no {
-  font-size: clamp(44px, 5vw, 68px);
-  line-height: 1;
-}
-.mail {
-  font-size: clamp(22px, 3.8vw, 48px);
-  font-stretch: 88%;
-}
-
-/* Dokładna wielkość liter w nazwie LRStudio */
-.brand__name { text-transform: none; letter-spacing: 0; }
-
-/* Logo lol_2.png bez białego prostokąta */
-.sleeve--logo {
-  background: transparent;
-  border: 0;
-  padding: 0;
-  width: clamp(110px, 12vw, 150px);
-}
-
   </style>
 </head>
 <body>
-  <a class="skip" href="#muzyka">Przejdź do treści</a>
+  <canvas id="bg-particles" class="particles" aria-hidden="true"></canvas>
+  <a class="skip" href="#muzyka" data-i18n="skip">Przejdź do treści</a>
 
   <!-- NAWIGACJA -->
   <header class="hdr">
     <div class="wrap hdr__in">
-      <a href="#" class="brand" aria-label="LRStudio (Lyrical Redemption Studio) - początek strony">
-        <span class="brand__mark" aria-hidden="true">LR</span>
-        <span class="brand__name">LR<b>Studio</b></span>
-      </a>
+      <div class="hdr__left">
+        <div class="lang" role="group" aria-label="Wybór języka / Language">
+          <button type="button" class="lang__btn" data-lang-set="pl" aria-pressed="true" title="Polski" aria-label="Polski">
+            <svg class="lang__flag" viewBox="0 0 18 12" aria-hidden="true">
+              <rect width="18" height="6" fill="#f0eee9"/>
+              <rect y="6" width="18" height="6" fill="#dc143c"/>
+            </svg>
+            <span>PL</span>
+          </button>
+          <button type="button" class="lang__btn" data-lang-set="en" aria-pressed="false" title="English" aria-label="English (UK)">
+            <svg class="lang__flag" viewBox="0 0 60 30" aria-hidden="true">
+              <clipPath id="uk-s"><path d="M0,0 v30 h60 v-30 z"/></clipPath>
+              <clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath>
+              <g clip-path="url(#uk-s)">
+                <path d="M0,0 v30 h60 v-30 z" fill="#012169"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/>
+                <path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/>
+                <path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/>
+                <path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/>
+              </g>
+            </svg>
+            <span>EN</span>
+          </button>
+        </div>
 
-      <nav class="nav" aria-label="Sekcje">
-        <a href="#muzyka" data-nav="muzyka"><span>01</span>Mix & Mastering</a>
-        <a href="#dubbing" data-nav="dubbing"><span>02</span>Dubbing & Animacja</a>
-        <a href="#proces" data-nav="proces"><span>03</span>Jak pracuję</a>
-        <a href="#kontakt" data-nav="kontakt"><span>04</span>Kontakt</a>
+        <a href="#" class="brand" data-i18n-aria="brandAria" aria-label="LRStudio (Lyrical Redemption Studio) - początek strony">
+          <span class="brand__mark" aria-hidden="true">LR</span>
+          <span class="brand__name">LR<b>Studio</b></span>
+        </a>
+      </div>
+
+      <nav class="nav" data-i18n-aria="navAria" aria-label="Sekcje">
+        <a href="#muzyka" data-nav="muzyka"><span>01</span><em style="font-style:normal" data-i18n="nav1">Mix & Mastering</em></a>
+        <a href="#dubbing" data-nav="dubbing"><span>02</span><em style="font-style:normal" data-i18n="nav2">Dubbing & Animacja</em></a>
+        <a href="#proces" data-nav="proces"><span>03</span><em style="font-style:normal" data-i18n="nav3">Jak pracuję</em></a>
+        <a href="#kontakt" data-nav="kontakt"><span>04</span><em style="font-style:normal" data-i18n="nav4">Kontakt</em></a>
       </nav>
 
       <button type="button" class="btn btn--paper btn--sm" data-open-modal aria-haspopup="dialog">
-        <span class="roll"><span>Wyceń projekt</span><span aria-hidden="true">Wyceń projekt</span></span>
+        <span class="roll" data-i18n-roll="ctaQuote"><span>Wyceń projekt</span><span aria-hidden="true">Wyceń projekt</span></span>
       </button>
     </div>
     <span class="hdr__prog" aria-hidden="true"></span>
@@ -775,41 +1060,136 @@ body::after { opacity: .03; }
     <!-- HERO -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero__bg" aria-hidden="true">
-        <div class="hero__grid" data-parallax="0.06"></div>
-        <div class="hero__mics" data-parallax="0.2">
+        <div class="hero__sun" data-scroll data-scroll-y="0.16" data-scroll-scale="0.12"></div>
+
+        <div class="hero__mics" data-scroll data-scroll-y="0.14">
           <img src="hero_mics.png" alt="" onerror="this.parentElement.style.display='none'" />
+        </div>
+
+        <!-- Duża wektorowa orbita akustyczna (obraca się przy przewijaniu) -->
+        <div class="v-shape hero__ring-arc" data-scroll data-scroll-y="-0.18" data-scroll-rot="38">
+          <svg viewBox="0 0 400 400" fill="none">
+            <defs>
+              <linearGradient id="ring-g1" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#a855f7" stop-opacity=".75"/>
+                <stop offset="55%" stop-color="#e94a2e" stop-opacity=".55"/>
+                <stop offset="100%" stop-color="#f59e0b" stop-opacity=".1"/>
+              </linearGradient>
+            </defs>
+            <circle cx="200" cy="200" r="184" stroke="url(#ring-g1)" stroke-width="1" stroke-dasharray="6 10"/>
+            <circle cx="200" cy="200" r="138" stroke="url(#ring-g1)" stroke-width="1.2" stroke-opacity=".55"/>
+            <path d="M200 16 A184 184 0 0 1 384 200" stroke="#e94a2e" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="200" cy="16" r="4" fill="#f59e0b"/>
+            <circle cx="384" cy="200" r="3.5" fill="#a855f7"/>
+            <path d="M192 200 h16 M200 192 v16" stroke="#f0eee9" stroke-opacity=".35" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <!-- Główna cieniowana kula wektorowa z poświatą krawędziową (jak na inspiracji) -->
+        <div class="v-shape hero__orb-lg" data-scroll data-scroll-y="-0.28" data-scroll-x="0.06" data-scroll-scale="-0.14">
+          <div class="flt-a" style="width:100%;height:100%">
+            <svg viewBox="0 0 200 200" fill="none">
+              <defs>
+                <radialGradient id="orb-halo-1" cx="50%" cy="50%" r="50%">
+                  <stop offset="55%" stop-color="#c026d3" stop-opacity=".34"/>
+                  <stop offset="80%" stop-color="#e94a2e" stop-opacity=".16"/>
+                  <stop offset="100%" stop-color="#0a0912" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="orb-core-1" cx="32%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#f0abfc"/>
+                  <stop offset="30%" stop-color="#9333ea"/>
+                  <stop offset="68%" stop-color="#2e1065"/>
+                  <stop offset="100%" stop-color="#0d071c"/>
+                </radialGradient>
+                <linearGradient id="orb-rim-1" x1="15%" y1="15%" x2="88%" y2="88%">
+                  <stop offset="0%" stop-color="#fde68a" stop-opacity=".95"/>
+                  <stop offset="45%" stop-color="#e94a2e" stop-opacity=".75"/>
+                  <stop offset="100%" stop-color="#7c3aed" stop-opacity=".2"/>
+                </linearGradient>
+              </defs>
+              <circle cx="100" cy="100" r="98" fill="url(#orb-halo-1)"/>
+              <circle cx="100" cy="100" r="64" fill="url(#orb-core-1)" stroke="url(#orb-rim-1)" stroke-width="2.2"/>
+              <ellipse cx="100" cy="100" rx="84" ry="22" transform="rotate(-22 100 100)" stroke="#fde68a" stroke-opacity=".38" stroke-width="1"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Mniejsza kula po lewej stronie -->
+        <div class="v-shape hero__orb-sm" data-scroll data-scroll-y="0.24" data-scroll-x="-0.05">
+          <div class="flt-b" style="width:100%;height:100%">
+            <svg viewBox="0 0 100 100" fill="none">
+              <defs>
+                <radialGradient id="orb-core-2" cx="35%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#fdba74"/>
+                  <stop offset="35%" stop-color="#e94a2e"/>
+                  <stop offset="78%" stop-color="#4c1d95"/>
+                  <stop offset="100%" stop-color="#140924"/>
+                </radialGradient>
+              </defs>
+              <circle cx="50" cy="50" r="46" fill="#e94a2e" fill-opacity=".14"/>
+              <circle cx="50" cy="50" r="28" fill="url(#orb-core-2)" stroke="#fde68a" stroke-opacity=".65" stroke-width="1.4"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Cienki pierścień geometryczny w lewym dolnym obszarze -->
+        <div class="v-shape hero__ring-sm" data-scroll data-scroll-y="-0.22" data-scroll-rot="-55">
+          <div class="flt-c" style="width:100%;height:100%">
+            <svg viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="28" stroke="#fde68a" stroke-opacity=".75" stroke-width="1.4"/>
+              <rect x="35" y="6" width="10" height="10" transform="rotate(45 40 11)" fill="#e94a2e"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Wektorowe fasetowane pasma u dołu Hero (2 warstwy paralaksy) -->
+        <div class="hero__ridges">
+          <svg class="hero__ridge-back" viewBox="0 0 1440 220" preserveAspectRatio="none" data-scroll data-scroll-y="0.14">
+            <defs>
+              <linearGradient id="ridge-g1" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3b1668" stop-opacity=".75"/>
+                <stop offset="100%" stop-color="#0a0912" stop-opacity=".95"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,220 L0,70 L95,104 L180,58 L285,134 L415,168 L540,192 L720,204 L915,188 L1045,146 L1165,78 L1265,112 L1355,46 L1440,86 L1440,220 Z" fill="url(#ridge-g1)"/>
+            <path d="M0,70 L95,104 L180,58 L285,134 L415,168 L540,192 L720,204 L915,188 L1045,146 L1165,78 L1265,112 L1355,46 L1440,86" stroke="#a855f7" stroke-opacity=".35" stroke-width="1.2" fill="none"/>
+          </svg>
+          <svg class="hero__ridge-front" viewBox="0 0 1440 220" preserveAspectRatio="none" data-scroll data-scroll-y="0.06">
+            <path d="M0,220 L0,118 L72,142 L152,102 L248,166 L362,190 L495,212 L945,212 L1085,182 L1195,130 L1292,154 L1375,98 L1440,132 L1440,220 Z" fill="#0a0912"/>
+            <path d="M0,118 L72,142 L152,102 L248,166 L362,190 L495,212 L945,212 L1085,182 L1195,130 L1292,154 L1375,98 L1440,132" stroke="#e94a2e" stroke-opacity=".42" stroke-width="1.2" fill="none"/>
+          </svg>
         </div>
       </div>
 
       <div class="wrap hero__in">
         <p class="hero__status mono" data-reveal="up">
           <span class="lamp lamp--blink" aria-hidden="true"></span>
-          <span>Otwarte terminy na zlecenia</span>
+          <span data-i18n="status1">Otwarte terminy na zlecenia</span>
           <i aria-hidden="true">/</i>
-          <span>Czas realizacji: 3-5 dni</span>
+          <span data-i18n="status2">Czas realizacji: 3-5 dni</span>
           <i aria-hidden="true">/</i>
-          <span>Od 2022</span>
+          <span data-i18n="status3">Od 2022</span>
         </p>
 
         <h1 id="hero-title" class="hero__title" data-reveal="mask">
-          <span class="ln" style="--i:0"><span>Czysty dźwięk</span></span>
-          <span class="ln" style="--i:1"><span>i <em>spójna przestrzeń</em></span></span>
-          <span class="ln" style="--i:2"><span>dla Twoich utworów</span></span>
-          <span class="ln ln--lead" style="--i:3"><span>oraz animacji.<i class="lead" aria-hidden="true"></i></span></span>
+          <span class="ln" style="--i:0"><span data-i18n="heroL1">Czysty dźwięk</span></span>
+          <span class="ln" style="--i:1"><span data-i18n-html="heroL2">i <em>spójna przestrzeń</em></span></span>
+          <span class="ln" style="--i:2"><span data-i18n="heroL3">dla Twoich utworów</span></span>
+          <span class="ln ln--lead" style="--i:3"><span><span data-i18n="heroL4">oraz animacji.</span><i class="lead" aria-hidden="true"></i></span></span>
         </h1>
 
         <div class="hero__row">
           <div class="hero__copy" data-reveal="inner" style="--d:420ms">
-            <p class="rv">
+            <p class="rv" data-i18n-html="heroCopy">
               <strong>LRStudio</strong> (Lyrical Redemption Studio) - nazywam się <strong>Bartek</strong>, działam również pod pseudonimem <strong>Johnny</strong>. Od 2022 roku łączę realizację dźwięku w muzyce (mix multitrack, wokal, mastering) z postprodukcją dubbingu do seriali animowanych. Włącz dowolny utwór poniżej i przełączaj tryb <span class="tag">RAW</span>/<span class="tag tag--mix">MIX</span>, aby usłyszeć różnicę w detalach i dynamice.
             </p>
             <div class="hero__cta rv" style="--i:1">
               <a href="#muzyka" class="btn btn--signal">
-                <span class="roll"><span>Posłuchaj porównań A/B</span><span aria-hidden="true">Posłuchaj porównań A/B</span></span>
+                <span class="roll" data-i18n-roll="heroCta1"><span>Posłuchaj porównań A/B</span><span aria-hidden="true">Posłuchaj porównań A/B</span></span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
               </a>
               <a href="#dubbing" class="btn">
-                <span class="roll"><span>Realizacje dubbingowe</span><span aria-hidden="true">Realizacje dubbingowe</span></span>
+                <span class="roll" data-i18n-roll="heroCta2"><span>Realizacje dubbingowe</span><span aria-hidden="true">Realizacje dubbingowe</span></span>
               </a>
             </div>
           </div>
@@ -817,42 +1197,78 @@ body::after { opacity: .03; }
           <dl class="spec" data-reveal="inner" style="--d:560ms">
             <div class="spec__row rv" style="--i:0">
               <dt><span class="spec__ch mono">CH.1</span><span class="spec__k">A/B Sync</span></dt>
-              <dd>Natychmiastowy odsłuch RAW vs MIX</dd>
+              <dd data-i18n="spec1">Natychmiastowy odsłuch RAW vs MIX</dd>
             </div>
             <div class="spec__row rv" style="--i:1">
               <dt><span class="spec__ch mono">CH.2</span><span class="spec__k">Multitrack</span></dt>
-              <dd>Pełny miks perkusji, instrumentów i wokalu</dd>
+              <dd data-i18n="spec2">Pełny miks perkusji, instrumentów i wokalu</dd>
             </div>
             <div class="spec__row rv" style="--i:2">
               <dt><span class="spec__ch mono">CH.3</span><span class="spec__k">Dubbing</span></dt>
-              <dd>Synchronizacja ust, Foley & mix 2.0</dd>
+              <dd data-i18n="spec3">Synchronizacja ust, Foley & mix 2.0</dd>
             </div>
             <div class="spec__row rv" style="--i:3">
               <dt><span class="spec__ch mono">CH.4</span><span class="spec__k mono">−14 / −9 LUFS</span></dt>
-              <dd>Gotowe pod Spotify, YouTube i emisję</dd>
+              <dd data-i18n="spec4">Gotowe pod Spotify, YouTube i emisję</dd>
             </div>
           </dl>
-        </div>
-
-        <div class="ruler mono" data-reveal="wipe" style="--d:300ms" aria-hidden="true">
-          <span>00:00:00</span><span>00:00:15</span><span>00:00:30</span><span>00:00:45</span><span>00:01:00</span><span>00:01:15</span>
         </div>
       </div>
     </section>
 
     <!-- SEKCJA 1: MUZYKA (A/B) -->
-    <section id="muzyka" class="sec" data-section aria-labelledby="muzyka-title">
+    <section id="muzyka" class="sec sec--music" data-section aria-labelledby="muzyka-title">
+      <div class="sec__art" aria-hidden="true">
+        <!-- Wektorowy pierścień polarny po lewej -->
+        <div class="v-shape music__ring-l" data-scroll data-scroll-y="0.16" data-scroll-rot="64">
+          <svg viewBox="0 0 320 320" fill="none">
+            <circle cx="160" cy="160" r="144" stroke="#a855f7" stroke-opacity=".55" stroke-width="1" stroke-dasharray="3 9"/>
+            <circle cx="160" cy="160" r="98" stroke="#e94a2e" stroke-opacity=".5" stroke-width="1"/>
+            <polygon points="160,36 268,222 52,222" stroke="#f0eee9" stroke-opacity=".22" stroke-width="1" fill="none"/>
+            <circle cx="160" cy="36" r="3.5" fill="#e94a2e"/>
+            <circle cx="268" cy="222" r="3" fill="#a855f7"/>
+            <circle cx="52" cy="222" r="3" fill="#fde68a"/>
+          </svg>
+        </div>
+
+        <!-- Subtelna geometryczna fala akustyczna w tle -->
+        <div class="v-shape music__wave" data-scroll data-scroll-y="-0.1">
+          <svg viewBox="0 0 1440 180" preserveAspectRatio="none" fill="none">
+            <path d="M0,90 L160,90 L220,42 L285,134 L340,68 L410,114 L490,90 L880,90 L945,34 L1005,146 L1065,58 L1130,116 L1210,90 L1440,90" stroke="#a855f7" stroke-width="1.2"/>
+            <path d="M0,104 L185,104 L245,62 L305,144 L365,84 L435,120 L515,104 L910,104 L975,52 L1035,152 L1095,74 L1160,122 L1240,104 L1440,104" stroke="#e94a2e" stroke-opacity=".7" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <!-- Kula z pierścieniem w prawym dolnym rogu sekcji -->
+        <div class="v-shape music__orb-r" data-scroll data-scroll-y="-0.22" data-scroll-rot="-32">
+          <div class="flt-b" style="width:100%;height:100%">
+            <svg viewBox="0 0 120 120" fill="none">
+              <defs>
+                <radialGradient id="orb-core-3" cx="34%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#e9d5ff"/>
+                  <stop offset="35%" stop-color="#7c3aed"/>
+                  <stop offset="80%" stop-color="#1e1b4b"/>
+                  <stop offset="100%" stop-color="#0a0912"/>
+                </radialGradient>
+              </defs>
+              <circle cx="60" cy="60" r="52" stroke="#a855f7" stroke-opacity=".42" stroke-width="1" stroke-dasharray="4 6"/>
+              <circle cx="60" cy="60" r="30" fill="url(#orb-core-3)" stroke="#e94a2e" stroke-opacity=".7" stroke-width="1.5"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
       <div class="wrap">
         <header class="shead">
           <div class="shead__bar mono" data-reveal="inner">
-            <b class="rv">SEK. 01</b><span class="rule"></span><span class="rv" style="--i:1">Portfolio muzyczne</span>
+            <b class="rv" data-i18n="sec1No">SEK. 01</b><span class="rule"></span><span class="rv" style="--i:1" data-i18n="sec1Label">Portfolio muzyczne</span>
           </div>
           <div class="shead__row">
             <h2 id="muzyka-title" class="shead__title" data-reveal="mask">
-              <span class="ln" style="--i:0"><span>Mix & Mastering</span></span>
-              <span class="ln" style="--i:1"><span>Porównanie A/B</span></span>
+              <span class="ln" style="--i:0"><span data-i18n="sec1H1">Mix & Mastering</span></span>
+              <span class="ln" style="--i:1"><span data-i18n="sec1H2">Porównanie A/B</span></span>
             </h2>
-            <p class="shead__lead" data-reveal="up" style="--d:200ms">
+            <p class="shead__lead" data-reveal="up" style="--d:200ms" data-i18n-html="sec1Lead">
               Kliknij <strong>Play</strong> na dowolnym utworze, a następnie przełączaj <span class="tag">RAW</span> i <span class="tag tag--mix">MIX</span> w trakcie odtwarzania, aby ocenić czystość wokalu, selektywność instrumentów i dynamikę.
             </p>
           </div>
@@ -862,20 +1278,49 @@ body::after { opacity: .03; }
       </div>
     </section>
 
-    <!-- SEKCJA 2: DUBBING & M&E -->
+    <!-- SEKCJA 2: DUBBING & M&E (PAPIEROWY KONTRAST + WEKTOR) -->
     <section id="dubbing" class="sec sec--paper" data-section aria-labelledby="dubbing-title">
-      <div class="dub-bg" data-parallax="0.12" aria-hidden="true"></div>
+      <div class="sec__art" aria-hidden="true">
+        <div class="v-shape dub__orbit" data-scroll data-scroll-y="0.14" data-scroll-rot="-44">
+          <svg viewBox="0 0 440 440" fill="none">
+            <circle cx="220" cy="220" r="204" stroke="#0a0912" stroke-width="1.2" stroke-dasharray="5 9"/>
+            <circle cx="220" cy="220" r="146" stroke="#0a0912" stroke-width="1"/>
+            <circle cx="220" cy="220" r="88" stroke="#e94a2e" stroke-width="1.5"/>
+            <path d="M220 16 V424 M16 220 H424" stroke="#0a0912" stroke-opacity=".35" stroke-width="1"/>
+            <circle cx="220" cy="74" r="6" fill="#e94a2e"/>
+            <circle cx="366" cy="220" r="5" fill="#0a0912"/>
+          </svg>
+        </div>
+
+        <div class="v-shape dub__prism" data-scroll data-scroll-y="-0.16" data-scroll-rot="30">
+          <svg viewBox="0 0 180 180" fill="none">
+            <polygon points="90,10 168,55 168,125 90,170 12,125 12,55" stroke="#0a0912" stroke-width="1.4" fill="none"/>
+            <polygon points="90,34 146,67 146,113 90,146 34,113 34,67" stroke="#e94a2e" stroke-width="1.2" fill="none"/>
+            <path d="M90,10 L90,170 M12,55 L168,125 M168,55 L12,125" stroke="#0a0912" stroke-opacity=".35" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <div class="v-shape dub__dot" data-scroll data-scroll-y="-0.2" data-scroll-x="0.06">
+          <div class="flt-a" style="width:100%;height:100%">
+            <svg viewBox="0 0 60 60" fill="none">
+              <circle cx="30" cy="30" r="24" stroke="#e94a2e" stroke-width="1.5"/>
+              <circle cx="30" cy="30" r="7" fill="#0a0912"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
       <div class="wrap">
         <header class="shead">
           <div class="shead__bar mono" data-reveal="inner">
-            <b class="rv">SEK. 02</b><span class="rule"></span><span class="rv" style="--i:1">Postprodukcja głosu & obrazu</span>
+            <b class="rv" data-i18n="sec2No">SEK. 02</b><span class="rule"></span><span class="rv" style="--i:1" data-i18n="sec2Label">Postprodukcja głosu & obrazu</span>
           </div>
           <div class="shead__row">
             <h2 id="dubbing-title" class="shead__title" data-reveal="mask">
-              <span class="ln" style="--i:0"><span>Dubbing do</span></span>
-              <span class="ln" style="--i:1"><span>seriali animowanych</span></span>
+              <span class="ln" style="--i:0"><span data-i18n="sec2H1">Dubbing do</span></span>
+              <span class="ln" style="--i:1"><span data-i18n="sec2H2">seriali animowanych</span></span>
             </h2>
-            <p class="shead__lead" data-reveal="up" style="--d:200ms">
+            <p class="shead__lead" data-reveal="up" style="--d:200ms" data-i18n="sec2Lead">
               Kompleksowa obróbka ścieżek dialogowych (czyszczenie, korekcja barwy, dopasowanie pogłosu pomieszczenia do sceny), odbudowa tła M&E (Music & Effects) oraz finalny mix pod emisję wideo.
             </p>
           </div>
@@ -886,15 +1331,41 @@ body::after { opacity: .03; }
     </section>
 
     <!-- SEKCJA 3: PROCES 01-03 -->
-    <section id="proces" class="sec" data-section aria-labelledby="proces-title">
+    <section id="proces" class="sec sec--proces" data-section aria-labelledby="proces-title">
+      <div class="sec__art" aria-hidden="true">
+        <div class="v-shape proc__diamond" data-scroll data-scroll-y="0.18" data-scroll-rot="75">
+          <svg viewBox="0 0 160 160" fill="none">
+            <rect x="28" y="28" width="104" height="104" transform="rotate(45 80 80)" stroke="#a855f7" stroke-width="1.2"/>
+            <rect x="46" y="46" width="68" height="68" transform="rotate(45 80 80)" stroke="#e94a2e" stroke-width="1.2"/>
+            <circle cx="80" cy="80" r="6" fill="#fde68a"/>
+          </svg>
+        </div>
+
+        <div class="v-shape proc__orb" data-scroll data-scroll-y="-0.2" data-scroll-x="0.05">
+          <div class="flt-c" style="width:100%;height:100%">
+            <svg viewBox="0 0 80 80" fill="none">
+              <defs>
+                <radialGradient id="orb-core-4" cx="32%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#fde68a"/>
+                  <stop offset="35%" stop-color="#e94a2e"/>
+                  <stop offset="80%" stop-color="#3b0764"/>
+                  <stop offset="100%" stop-color="#0a0912"/>
+                </radialGradient>
+              </defs>
+              <circle cx="40" cy="40" r="24" fill="url(#orb-core-4)" stroke="#fde68a" stroke-opacity=".55" stroke-width="1.2"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
       <div class="wrap">
         <header class="shead">
           <div class="shead__bar mono" data-reveal="inner">
-            <b class="rv">SEK. 03</b><span class="rule"></span><span class="rv" style="--i:1">Workflow</span>
+            <b class="rv" data-i18n="sec3No">SEK. 03</b><span class="rule"></span><span class="rv" style="--i:1" data-i18n="sec3Label">Workflow</span>
           </div>
           <h2 id="proces-title" class="shead__title" data-reveal="mask">
-            <span class="ln" style="--i:0"><span>Jak wygląda</span></span>
-            <span class="ln" style="--i:1"><span>współpraca?</span></span>
+            <span class="ln" style="--i:0"><span data-i18n="sec3H1">Jak wygląda</span></span>
+            <span class="ln" style="--i:1"><span data-i18n="sec3H2">współpraca?</span></span>
           </h2>
         </header>
 
@@ -903,22 +1374,22 @@ body::after { opacity: .03; }
             <span class="step__no mono" data-reveal="rise" aria-hidden="true">01</span>
             <span class="rule"></span>
             <p class="step__io mono rv">IN → WAV 24-bit / Stems</p>
-            <h3 class="rv" style="--i:1">Wysyłka śladów (Stems / Multitrack)</h3>
-            <p class="txt rv" style="--i:2">Przesyłasz surowe ścieżki WAV (24-bit) wszystkich instrumentów i wokali lub gotowy podkład 2-track ze śladami głosowymi oraz utworem referencyjnym.</p>
+            <h3 class="rv" style="--i:1" data-i18n="step1Title">Wysyłka śladów (Stems / Multitrack)</h3>
+            <p class="txt rv" style="--i:2" data-i18n="step1Txt">Przesyłasz surowe ścieżki WAV (24-bit) wszystkich instrumentów i wokali lub gotowy podkład 2-track ze śladami głosowymi oraz utworem referencyjnym.</p>
           </li>
           <li class="step" data-reveal="inner" style="--d:140ms">
             <span class="step__no mono" data-reveal="rise" style="--d:140ms" aria-hidden="true">02</span>
             <span class="rule"></span>
             <p class="step__io mono rv">EDIT → MIX → REV.</p>
-            <h3 class="rv" style="--i:1">Mix, edycja i poprawki</h3>
-            <p class="txt rv" style="--i:2">Wyrównuję dynamikę, stroję i czyszczę wokale, buduję przestrzeń oraz spójność pasmową. W cenie otrzymujesz pakiet darmowych poprawek.</p>
+            <h3 class="rv" style="--i:1" data-i18n="step2Title">Mix, edycja i poprawki</h3>
+            <p class="txt rv" style="--i:2" data-i18n="step2Txt">Wyrównuję dynamikę, stroję i czyszczę wokale, buduję przestrzeń oraz spójność pasmową. W cenie otrzymujesz pakiet darmowych poprawek.</p>
           </li>
           <li class="step" data-reveal="inner" style="--d:280ms">
             <span class="step__no mono" data-reveal="rise" style="--d:280ms" aria-hidden="true">03</span>
             <span class="rule"></span>
             <p class="step__io mono rv">OUT → WAV 24/48 · MP3 320</p>
-            <h3 class="rv" style="--i:1">Gotowe pliki emisyjne</h3>
-            <p class="txt rv" style="--i:2">Otrzymujesz zmasterowany plik WAV 24-bit/48kHz, wersję MP3 320kbps oraz (na życzenie) wersję instrumentalną i acapella.</p>
+            <h3 class="rv" style="--i:1" data-i18n="step3Title">Gotowe pliki emisyjne</h3>
+            <p class="txt rv" style="--i:2" data-i18n="step3Txt">Otrzymujesz zmasterowany plik WAV 24-bit/48kHz, wersję MP3 320kbps oraz (na życzenie) wersję instrumentalną i acapella.</p>
           </li>
         </ol>
       </div>
@@ -927,14 +1398,53 @@ body::after { opacity: .03; }
 
   <!-- STOPKA / KONTAKT -->
   <footer id="kontakt" class="foot" data-section aria-labelledby="kontakt-title">
-    <div class="wrap">
-      <div class="shead__bar mono" data-reveal="inner">
-        <b class="rv">SEK. 04</b><span class="rule"></span><span class="rv" style="--i:1">Kontakt</span>
+    <div class="sec__art" aria-hidden="true">
+      <div class="v-shape foot__ring" data-scroll data-scroll-y="0.14" data-scroll-rot="-48">
+        <svg viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="88" stroke="#a855f7" stroke-width="1" stroke-dasharray="4 8"/>
+          <circle cx="100" cy="100" r="52" stroke="#e94a2e" stroke-opacity=".7" stroke-width="1.2"/>
+        </svg>
       </div>
 
-      <h2 id="kontakt-title" class="shead__title" data-reveal="mask" style="margin-top:28px">
-        <span class="ln" style="--i:0"><span>Masz gotowe ślady?</span></span>
-        <span class="ln" style="--i:1"><span>Wyślij zapytanie.</span></span>
+      <div class="v-shape foot__orb" data-scroll data-scroll-y="-0.22" data-scroll-scale="0.1">
+        <div class="flt-a" style="width:100%;height:100%">
+          <svg viewBox="0 0 120 120" fill="none">
+            <defs>
+              <radialGradient id="orb-core-5" cx="30%" cy="28%" r="72%">
+                <stop offset="0%" stop-color="#f5d0fe"/>
+                <stop offset="32%" stop-color="#a855f7"/>
+                <stop offset="72%" stop-color="#3b0764"/>
+                <stop offset="100%" stop-color="#0a0912"/>
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="#c026d3" fill-opacity=".16"/>
+            <circle cx="60" cy="60" r="34" fill="url(#orb-core-5)" stroke="#fde68a" stroke-opacity=".7" stroke-width="1.6"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="foot__ridges">
+        <svg viewBox="0 0 1440 180" preserveAspectRatio="none" data-scroll data-scroll-y="0.08">
+          <defs>
+            <linearGradient id="foot-ridge-g" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#2e1065" stop-opacity=".75"/>
+              <stop offset="100%" stop-color="#0a0912" stop-opacity=".95"/>
+            </linearGradient>
+          </defs>
+          <path d="M0,180 L0,76 L110,110 L215,62 L355,134 L520,168 L920,168 L1085,130 L1225,58 L1335,104 L1440,68 L1440,180 Z" fill="url(#foot-ridge-g)"/>
+          <path d="M0,76 L110,110 L215,62 L355,134 L520,168 L920,168 L1085,130 L1225,58 L1335,104 L1440,68" stroke="#e94a2e" stroke-opacity=".35" stroke-width="1.2" fill="none"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="shead__bar mono" data-reveal="inner">
+        <b class="rv" data-i18n="sec4No">SEK. 04</b><span class="rule"></span><span class="rv" style="--i:1" data-i18n="sec4Label">Kontakt</span>
+      </div>
+
+      <h2 id="kontakt-title" class="shead__title" data-reveal="mask" style="margin-top:24px">
+        <span class="ln" style="--i:0"><span data-i18n="footH1">Masz gotowe ślady?</span></span>
+        <span class="ln" style="--i:1"><span data-i18n="footH2">Wyślij zapytanie.</span></span>
       </h2>
 
       <div data-reveal="up" style="--d:240ms">
@@ -943,7 +1453,7 @@ body::after { opacity: .03; }
 
       <div class="foot__actions" data-reveal="up" style="--d:340ms">
         <button type="button" class="btn btn--signal" data-open-modal aria-haspopup="dialog">
-          <span class="roll"><span>Wyceń projekt</span><span aria-hidden="true">Wyceń projekt</span></span>
+          <span class="roll" data-i18n-roll="ctaQuote"><span>Wyceń projekt</span><span aria-hidden="true">Wyceń projekt</span></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
         </button>
         <a id="footer-ig" class="link" href="https://instagram.com" target="_blank" rel="noopener">
@@ -957,7 +1467,7 @@ body::after { opacity: .03; }
       </div>
 
       <div class="foot__base mono">
-        <span><b>LRStudio</b> (Lyrical Redemption Studio) - Mix & Mastering • Postprodukcja Dubbingu • Sound Design</span>
+        <span data-i18n-html="footBase"><b>LRStudio</b> (Lyrical Redemption Studio) - Mix & Mastering • Postprodukcja Dubbingu • Sound Design</span>
         <span>Master: −14 LUFS int. / −1 dBTP</span>
       </div>
     </div>
@@ -967,17 +1477,17 @@ body::after { opacity: .03; }
   <dialog id="contact-modal" class="modal" aria-labelledby="modal-title">
     <div class="modal__in">
       <div class="modal__bar mono">
-        <span>Formularz / Wycena</span>
-        <button type="button" class="modal__x" data-close-modal aria-label="Zamknij okno kontaktowe">
+        <span data-i18n="modalBar">Formularz / Wycena</span>
+        <button type="button" class="modal__x" data-close-modal data-i18n-aria="modalCloseAria" aria-label="Zamknij okno kontaktowe">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg>
         </button>
       </div>
-      <h3 id="modal-title" class="modal__title">Wyślij zapytanie</h3>
-      <p class="modal__lead">Opisz krótko projekt (liczba utworów lub długość odcinka dubbingu).</p>
+      <h3 id="modal-title" class="modal__title" data-i18n="modalTitle">Wyślij zapytanie</h3>
+      <p class="modal__lead" data-i18n="modalLead">Opisz krótko projekt (liczba utworów lub długość odcinka dubbingu).</p>
 
       <form id="contact-form" class="form">
         <div class="field">
-          <label for="service-type">Rodzaj usługi</label>
+          <label for="service-type" data-i18n="formServiceLabel">Rodzaj usługi</label>
           <select id="service-type" class="input">
             <option value="Pełny Mix Multitrack + Mastering">Pełny Mix Multitrack + Mastering</option>
             <option value="Mix wokalu z podkładem 2-track + Mastering">Mix wokalu z podkładem 2-track + Mastering</option>
@@ -986,15 +1496,15 @@ body::after { opacity: .03; }
           </select>
         </div>
         <div class="field">
-          <label for="client-contact">Twój e-mail lub Discord/IG</label>
-          <input id="client-contact" class="input" type="text" required placeholder="np. artysta@gmail.com lub @nick" autocomplete="email" />
+          <label for="client-contact" data-i18n="formContactLabel">Twój e-mail lub Discord/IG</label>
+          <input id="client-contact" class="input" type="text" required data-i18n-placeholder="formContactPh" placeholder="np. artysta@gmail.com lub @nick" autocomplete="email" />
         </div>
         <div class="field">
-          <label for="client-message">Szczegóły projektu</label>
-          <textarea id="client-message" class="input" rows="4" required placeholder="Link do dema, liczba ścieżek, termin..."></textarea>
+          <label for="client-message" data-i18n="formMsgLabel">Szczegóły projektu</label>
+          <textarea id="client-message" class="input" rows="4" required data-i18n-placeholder="formMsgPh" placeholder="Link do dema, liczba ścieżek, termin..."></textarea>
         </div>
         <button type="submit" class="btn btn--signal">
-          <span class="roll"><span>Otwórz wiadomość e-mail</span><span aria-hidden="true">Otwórz wiadomość e-mail</span></span>
+          <span class="roll" data-i18n-roll="formSubmit"><span>Otwórz wiadomość e-mail</span><span aria-hidden="true">Otwórz wiadomość e-mail</span></span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
         </button>
       </form>
@@ -1002,7 +1512,7 @@ body::after { opacity: .03; }
   </dialog>
 
   <!-- ===================================================================== -->
-  <!-- KONFIGURACJA DANYCH PORTFOLIO                                         -->
+  <!-- KONFIGURACJA DANYCH PORTFOLIO + I18N (PL / EN)                        -->
   <!-- ===================================================================== -->
   <script>
     const SITE_CONFIG = {
@@ -1011,85 +1521,312 @@ body::after { opacity: .03; }
       youtube: "https://youtube.com"
     };
 
+    const I18N = {
+      "pl": {
+        "metaTitle": "LRStudio | Lyrical Redemption Studio - Mix, Mastering & Dubbing",
+        "metaDesc": "LRStudio (Lyrical Redemption Studio). Czysty dźwięk i spójna przestrzeń dla Twoich utworów oraz animacji. Mix multitrack, obróbka wokalu, mastering oraz postprodukcja dubbingu.",
+        "ogLocale": "pl_PL",
+        "ogDesc": "Porównaj brzmienie RAW vs MIX w czasie rzeczywistym. Mix wielośladowy, obróbka wokali, mastering oraz postprodukcja dubbingu.",
+        "twDesc": "Porównaj brzmienie RAW vs MIX w czasie rzeczywistym. Mix wielośladowy, mastering i dubbing.",
+        "skip": "Przejdź do treści",
+        "brandAria": "LRStudio (Lyrical Redemption Studio) - początek strony",
+        "navAria": "Sekcje",
+        "nav1": "Mix & Mastering",
+        "nav2": "Dubbing & Animacja",
+        "nav3": "Jak pracuję",
+        "nav4": "Kontakt",
+        "ctaQuote": "Wyceń projekt",
+        "status1": "Otwarte terminy na zlecenia",
+        "status2": "Czas realizacji: 3-5 dni",
+        "status3": "Od 2022",
+        "heroL1": "Czysty dźwięk",
+        "heroL2": "i <em>spójna przestrzeń</em>",
+        "heroL3": "dla Twoich utworów",
+        "heroL4": "oraz animacji.",
+        "heroCopy": "<strong>LRStudio</strong> (Lyrical Redemption Studio) - nazywam się <strong>Bartek</strong>, działam również pod pseudonimem <strong>Johnny</strong>. Od 2022 roku łączę realizację dźwięku w muzyce (mix multitrack, wokal, mastering) z postprodukcją dubbingu do seriali animowanych. Włącz dowolny utwór poniżej i przełączaj tryb <span class=\"tag\">RAW</span>/<span class=\"tag tag--mix\">MIX</span>, aby usłyszeć różnicę w detalach i dynamice.",
+        "heroCta1": "Posłuchaj porównań A/B",
+        "heroCta2": "Realizacje dubbingowe",
+        "spec1": "Natychmiastowy odsłuch RAW vs MIX",
+        "spec2": "Pełny miks perkusji, instrumentów i wokalu",
+        "spec3": "Synchronizacja ust, Foley & mix 2.0",
+        "spec4": "Gotowe pod Spotify, YouTube i emisję",
+        "sec1No": "SEK. 01",
+        "sec1Label": "Portfolio muzyczne",
+        "sec1H1": "Mix & Mastering",
+        "sec1H2": "Porównanie A/B",
+        "sec1Lead": "Kliknij <strong>Play</strong> na dowolnym utworze, a następnie przełączaj <span class=\"tag\">RAW</span> i <span class=\"tag tag--mix\">MIX</span> w trakcie odtwarzania, aby ocenić czystość wokalu, selektywność instrumentów i dynamikę.",
+        "sec2No": "SEK. 02",
+        "sec2Label": "Postprodukcja głosu & obrazu",
+        "sec2H1": "Dubbing do",
+        "sec2H2": "seriali animowanych",
+        "sec2Lead": "Kompleksowa obróbka ścieżek dialogowych (czyszczenie, korekcja barwy, dopasowanie pogłosu pomieszczenia do sceny), odbudowa tła M&E (Music & Effects) oraz finalny mix pod emisję wideo.",
+        "sec3No": "SEK. 03",
+        "sec3Label": "Workflow",
+        "sec3H1": "Jak wygląda",
+        "sec3H2": "współpraca?",
+        "step1Title": "Wysyłka śladów (Stems / Multitrack)",
+        "step1Txt": "Przesyłasz surowe ścieżki WAV (24-bit) wszystkich instrumentów i wokali lub gotowy podkład 2-track ze śladami głosowymi oraz utworem referencyjnym.",
+        "step2Title": "Mix, edycja i poprawki",
+        "step2Txt": "Wyrównuję dynamikę, stroję i czyszczę wokale, buduję przestrzeń oraz spójność pasmową. W cenie otrzymujesz pakiet darmowych poprawek.",
+        "step3Title": "Gotowe pliki emisyjne",
+        "step3Txt": "Otrzymujesz zmasterowany plik WAV 24-bit/48kHz, wersję MP3 320kbps oraz (na życzenie) wersję instrumentalną i acapella.",
+        "sec4No": "SEK. 04",
+        "sec4Label": "Kontakt",
+        "footH1": "Masz gotowe ślady?",
+        "footH2": "Wyślij zapytanie.",
+        "footBase": "<b>LRStudio</b> (Lyrical Redemption Studio) - Mix & Mastering • Postprodukcja Dubbingu • Sound Design",
+        "modalBar": "Formularz / Wycena",
+        "modalCloseAria": "Zamknij okno kontaktowe",
+        "modalTitle": "Wyślij zapytanie",
+        "modalLead": "Opisz krótko projekt (liczba utworów lub długość odcinka dubbingu).",
+        "formServiceLabel": "Rodzaj usługi",
+        "serviceOptions": [
+          "Pełny Mix Multitrack + Mastering",
+          "Mix wokalu z podkładem 2-track + Mastering",
+          "Sam Mastering",
+          "Postprodukcja / Mix Dubbingu"
+        ],
+        "formContactLabel": "Twój e-mail lub Discord/IG",
+        "formContactPh": "np. artysta@gmail.com lub @nick",
+        "formMsgLabel": "Szczegóły projektu",
+        "formMsgPh": "Link do dema, liczba ścieżek, termin...",
+        "formSubmit": "Otwórz wiadomość e-mail",
+        "mailSubjectPrefix": "[LRStudio] Zapytanie:",
+        "mailBodyService": "Usługa",
+        "mailBodyContact": "Kontakt zwrotny",
+        "mailBodyDetails": "Szczegóły projektu",
+        "statePlay": "Play",
+        "statePause": "Pauza",
+        "stateStby": "Stby",
+        "stateErr": "Błąd odczytu",
+        "altLogo": "logo",
+        "altCover": "okładka",
+        "ariaPlay": "Odtwórz lub wstrzymaj",
+        "ariaMode": "Tryb odsłuchu",
+        "ariaProgress": "Postęp utworu",
+        "dubCapLeft": "Podgląd / YouTube",
+        "dubCapRight": "16:9 · Ścieżka PL",
+        "dubTip": "Wskazówka: jeśli odtwarzacz uruchomi domyślną ścieżkę językową wideo, wybierz język <strong>Polski</strong> w ikonie koła zębatego (Ustawienia → Ścieżka dźwiękowa) na pasku YouTube.",
+        "dubKicker": "Dubbing & Postprodukcja",
+        "dubVisit": "Odwiedź studio"
+      },
+      "en": {
+        "metaTitle": "LRStudio | Lyrical Redemption Studio - Mixing, Mastering & Dubbing",
+        "metaDesc": "LRStudio (Lyrical Redemption Studio). Clean sound and cohesive space for your tracks and animations. Multitrack mixing, vocal production, mastering, and dubbing post-production.",
+        "ogLocale": "en_GB",
+        "ogDesc": "Compare RAW vs MIX in real time. Multitrack mixing, vocal production, mastering, and dubbing post-production.",
+        "twDesc": "Compare RAW vs MIX in real time. Multitrack mixing, mastering, and dubbing post-production.",
+        "skip": "Skip to content",
+        "brandAria": "LRStudio (Lyrical Redemption Studio) - back to top",
+        "navAria": "Sections",
+        "nav1": "Mix & Mastering",
+        "nav2": "Dubbing & Animation",
+        "nav3": "Workflow",
+        "nav4": "Contact",
+        "ctaQuote": "Get a quote",
+        "status1": "Open for bookings",
+        "status2": "Turnaround: 3-5 days",
+        "status3": "Since 2022",
+        "heroL1": "Clean sound",
+        "heroL2": "and <em>cohesive space</em>",
+        "heroL3": "for your tracks",
+        "heroL4": "and animations.",
+        "heroCopy": "<strong>LRStudio</strong> (Lyrical Redemption Studio) - I'm <strong>Bartek</strong>, also working under the name <strong>Johnny</strong>. Since 2022, I've combined music audio engineering (multitrack mixing, vocal production, mastering) with dubbing post-production for animated series. Play any track below and toggle <span class=\"tag\">RAW</span>/<span class=\"tag tag--mix\">MIX</span> to hear the difference in clarity and dynamics.",
+        "heroCta1": "Listen to A/B demos",
+        "heroCta2": "Dubbing work",
+        "spec1": "Instant RAW vs MIX playback",
+        "spec2": "Full mix of drums, instruments, and vocals",
+        "spec3": "Lip-sync, Foley & 2.0 stereo mix",
+        "spec4": "Ready for Spotify, YouTube, and broadcast",
+        "sec1No": "SEC. 01",
+        "sec1Label": "Music Portfolio",
+        "sec1H1": "Mix & Mastering",
+        "sec1H2": "A/B Comparison",
+        "sec1Lead": "Hit <strong>Play</strong> on any track, then switch between <span class=\"tag\">RAW</span> and <span class=\"tag tag--mix\">MIX</span> in real time to hear the vocal clarity, instrument separation, and dynamics.",
+        "sec2No": "SEC. 02",
+        "sec2Label": "Voice & Picture Post-Production",
+        "sec2H1": "Dubbing for",
+        "sec2H2": "animated series",
+        "sec2Lead": "Full dialogue post-production (cleanup, tonal matching, room reverb matched to each scene), M&E (Music & Effects) reconstruction, and final video-ready stereo mixing.",
+        "sec3No": "SEC. 03",
+        "sec3Label": "Workflow",
+        "sec3H1": "How we",
+        "sec3H2": "work together",
+        "step1Title": "Send your files (Stems / Multitrack)",
+        "step1Txt": "Send raw 24-bit WAV multitracks for all instruments and vocals, or a 2-track instrumental with vocal tracks, plus a reference track.",
+        "step2Title": "Mixing, editing & revisions",
+        "step2Txt": "I tighten dynamics, tune and clean up vocals, and build depth and tonal balance across the mix. Free revisions are included in the price.",
+        "step3Title": "Release-ready masters",
+        "step3Txt": "You receive a mastered 24-bit/48kHz WAV, a 320kbps MP3, plus instrumental and acapella versions on request.",
+        "sec4No": "SEC. 04",
+        "sec4Label": "Contact",
+        "footH1": "Tracks ready?",
+        "footH2": "Send an inquiry.",
+        "footBase": "<b>LRStudio</b> (Lyrical Redemption Studio) - Mixing & Mastering • Dubbing Post-Production • Sound Design",
+        "modalBar": "Form / Quote",
+        "modalCloseAria": "Close contact window",
+        "modalTitle": "Request a quote",
+        "modalLead": "Briefly describe your project (number of tracks or dubbing episode length).",
+        "formServiceLabel": "Service type",
+        "serviceOptions": [
+          "Full Multitrack Mix + Mastering",
+          "Vocal Mix with 2-Track Beat + Mastering",
+          "Mastering Only",
+          "Dubbing Post-Production / Mix"
+        ],
+        "formContactLabel": "Your email or Discord/IG",
+        "formContactPh": "e.g. artist@gmail.com or @handle",
+        "formMsgLabel": "Project details",
+        "formMsgPh": "Demo link, track count, deadline...",
+        "formSubmit": "Open email draft",
+        "mailSubjectPrefix": "[LRStudio] Inquiry:",
+        "mailBodyService": "Service",
+        "mailBodyContact": "Contact",
+        "mailBodyDetails": "Project details",
+        "statePlay": "Play",
+        "statePause": "Paused",
+        "stateStby": "Stby",
+        "stateErr": "Load error",
+        "altLogo": "logo",
+        "altCover": "cover",
+        "ariaPlay": "Play or pause",
+        "ariaMode": "Monitoring mode",
+        "ariaProgress": "Track progress",
+        "dubCapLeft": "Preview / YouTube",
+        "dubCapRight": "16:9 · Polish Track",
+        "dubTip": "Tip: if the player defaults to another language, click the gear icon (Settings → Audio track) on the YouTube bar and select <strong>Polish</strong> to hear my dubbing mix.",
+        "dubKicker": "Dubbing & Post-Production",
+        "dubVisit": "Visit"
+      }
+    };
+
     const MUSIC_DEMOS = [
       {
-        id: 1,
-        title: "Legendy (Legends Never Die cover)",
-        artist: "Vocal Mix & Mastering",
-        genre: "Pop / Cinematic",
-        bpm: "122 BPM",
-        coverUrl: "lol_2.png",
-        coverType: "logo",
-        notes: "Wyrównanie różnicy głośności między cichą zwrotką a głośnym refrenem. Wokal żeński podbity partiami męskimi, do tego sidechain na syntezatorach, pogłos i delay ping-pong.",
-        rawUrl: "Legendy_raw.mp3",
-        mixUrl: "Legendy_mix.mp3"
+        "id": 1,
+        "title": "Legendy (Legends Never Die cover)",
+        "artist": {
+          "pl": "Vocal Mix & Mastering",
+          "en": "Vocal Mix & Mastering"
+        },
+        "genre": "Pop / Cinematic",
+        "bpm": "122 BPM",
+        "coverUrl": "lol_2.png",
+        "coverType": "logo",
+        "notes": {
+          "pl": "Wyrównanie różnicy głośności między cichą zwrotką a głośnym refrenem. Wokal żeński podbity partiami męskimi, do tego sidechain na syntezatorach, pogłos i delay ping-pong.",
+          "en": "Leveling the dynamic jump between the quiet verse and loud chorus. Lead female vocal backed by male layers for weight, plus synth sidechaining, reverb, and ping-pong delay."
+        },
+        "rawUrl": "Legendy_raw.mp3",
+        "mixUrl": "Legendy_mix.mp3"
       },
       {
-        id: 2,
-        title: "Czy ja śnię",
-        artist: "Produkcja Synth & Vocal Mix",
-        genre: "Pop / House",
-        bpm: "116 BPM",
-        notes: "Wokal męski i damski na autorskich syntezatorach. Szeroka panorama, równy sub-bas i lekka kompresja na sumie, żeby głosy nie ginęły w podkładzie.",
-        rawUrl: "CZY_JA_%C5%9ANIE_raw.mp3",
-        mixUrl: "CZY_JA_%C5%9ANIE_mix.mp3"
+        "id": 2,
+        "title": "Czy ja śnię",
+        "artist": {
+          "pl": "Produkcja Synth & Vocal Mix",
+          "en": "Synth Production & Vocal Mix"
+        },
+        "genre": "Pop / House",
+        "bpm": "116 BPM",
+        "notes": {
+          "pl": "Wokal męski i damski na autorskich syntezatorach. Szeroka panorama, równy sub-bas i lekka kompresja na sumie, żeby głosy nie ginęły w podkładzie.",
+          "en": "Male and female vocals over custom synth parts. Wide stereo image, tight sub-bass, and subtle mix-bus glue so both voices stay clear against the instrumental."
+        },
+        "rawUrl": "CZY_JA_%C5%9ANIE_raw.mp3",
+        "mixUrl": "CZY_JA_%C5%9ANIE_mix.mp3"
       },
       {
-        id: 3,
-        title: "Enola",
-        artist: "Multitrack Mix & Mastering",
-        genre: "Rock / Alt",
-        bpm: "138 BPM",
-        coverUrl: "enola.png",
-        coverType: "square",
-        spotifyUrl: "https://open.spotify.com/intl-pl/track/1mH2NHBr422JsFDX6EV3sl?si=2fd9937c57204689",
-        notes: "Miks wielośladowy z osobną obróbką każdego bębna (faza, bramkowanie, punch), czytelne rozdzielenie gitar i chórków oraz przycięcie ostrych częstotliwości w krzyku (2-4 kHz).",
-        rawUrl: "enola_raw.mp3",
-        mixUrl: "enola_mix.mp3"
+        "id": 3,
+        "title": "Enola",
+        "artist": {
+          "pl": "Multitrack Mix & Mastering",
+          "en": "Multitrack Mix & Mastering"
+        },
+        "genre": "Rock / Alt",
+        "bpm": "138 BPM",
+        "coverUrl": "enola.png",
+        "coverType": "square",
+        "spotifyUrl": "https://open.spotify.com/intl-pl/track/1mH2NHBr422JsFDX6EV3sl?si=2fd9937c57204689",
+        "notes": {
+          "pl": "Miks wielośladowy z osobną obróbką każdego bębna (faza, bramkowanie, punch), czytelne rozdzielenie gitar i chórków oraz przycięcie ostrych częstotliwości w krzyku (2-4 kHz).",
+          "en": "Full multitrack mix with individual drum processing (phase alignment, gating, punch), clear separation of guitars and backing vocals, and taming harsh 2-4 kHz frequencies in the screamed vocals."
+        },
+        "rawUrl": "enola_raw.mp3",
+        "mixUrl": "enola_mix.mp3"
       },
       {
-        id: 4,
-        title: "Rockefeller",
-        artist: "Vocal Mix & Mastering",
-        genre: "House / R&B",
-        bpm: "124 BPM",
-        notes: "Ręczna poprawa stroju i timingu w Melodyne, poukładane chórki i wokalizy w tle. Do tego opanowane sybilanty, wyraźna stopa i czysty, kontrolowany dół.",
-        rawUrl: "rockeffeler_raw.mp3",
-        mixUrl: "rockeffeler_mix.mp3"
+        "id": 4,
+        "title": "Rockefeller",
+        "artist": {
+          "pl": "Vocal Mix & Mastering",
+          "en": "Vocal Mix & Mastering"
+        },
+        "genre": "House / R&B",
+        "bpm": "124 BPM",
+        "notes": {
+          "pl": "Ręczna poprawa stroju i timingu w Melodyne, poukładane chórki i wokalizy w tle. Do tego opanowane sybilanty, wyraźna stopa i czysty, kontrolowany dół.",
+          "en": "Manual pitch and timing editing in Melodyne, layered backing vocals and ad-libs tucked into the pocket. Controlled sibilance, punchy kick, and a clean, tight low end."
+        },
+        "rawUrl": "rockeffeler_raw.mp3",
+        "mixUrl": "rockeffeler_mix.mp3"
       },
       {
-        id: 5,
-        title: "Marek Aureliusz",
-        artist: "Vocal Mix & Mastering",
-        genre: "Soul Rap / Hip-Hop",
-        bpm: "92 BPM",
-        notes: "Dużo nakładających się wokali, chórków i wokaliz rozłożonych w stereo. Wyraźna dykcja w zwrotkach i zbalansowany mastering pod streaming.",
-        rawUrl: "aureliusz_raw.mp3",
-        mixUrl: "aureliusz_mix.mp3"
+        "id": 5,
+        "title": "Marek Aureliusz",
+        "artist": {
+          "pl": "Vocal Mix & Mastering",
+          "en": "Vocal Mix & Mastering"
+        },
+        "genre": "Soul Rap / Hip-Hop",
+        "bpm": "92 BPM",
+        "notes": {
+          "pl": "Dużo nakładających się wokali, chórków i wokaliz rozłożonych w stereo. Wyraźna dykcja w zwrotkach i zbalansowany mastering pod streaming.",
+          "en": "Dense session with overlapping vocal takes, harmonies, and ad-libs panned wide across the stereo field. Crisp verse articulation and balanced mastering for streaming."
+        },
+        "rawUrl": "aureliusz_raw.mp3",
+        "mixUrl": "aureliusz_mix.mp3"
       },
       {
-        id: 6,
-        title: "Jarek",
-        artist: "Multitrack Mix & Mastering",
-        genre: "Rock / Alt",
-        bpm: "74 BPM",
-        notes: "Pełny miks multitrack od zera: osobno ustawione bębny (stopa, werbel, tomy, blachy), bas i przesterowane gitary. Góra wokalu opanowana saturacją lampową i kompresją wielopasmową.",
-        rawUrl: "jarek_raw.mp3",
-        mixUrl: "jarek_mix.mp3"
+        "id": 6,
+        "title": "Jarek",
+        "artist": {
+          "pl": "Multitrack Mix & Mastering",
+          "en": "Multitrack Mix & Mastering"
+        },
+        "genre": "Rock / Alt",
+        "bpm": "74 BPM",
+        "notes": {
+          "pl": "Pełny miks multitrack od zera: osobno ustawione bębny (stopa, werbel, tomy, blachy), bas i przesterowane gitary. Góra wokalu opanowana saturacją lampową i kompresją wielopasmową.",
+          "en": "Ground-up multitrack mix: individual drum processing (kick, snare, toms, overheads), bass, and distorted guitars. High vocal registers controlled with tube saturation and multiband compression."
+        },
+        "rawUrl": "jarek_raw.mp3",
+        "mixUrl": "jarek_mix.mp3"
       }
     ];
 
     const DUBBING_PROJECTS = [
       {
-        id: "dub-1",
-        title: "Realizacja dubbingowa dla studia Dub Record",
-        role: "Obróbka głosów (Dialogue Edit) • Odbudowa SFX / M&E • Final Mix 2.0",
-        studioName: "Dub Record",
-        studioUrl: "https://dubrecord.pl/",
-        description: "Kompleksowa postprodukcja dźwięku do materiału dubbingowego zrealizowana dla studia Dub Record. Surowe nagrania aktorów głosowych zostały wyrównane barwowo, oczyszczone z zakłóceń i precyzyjnie osadzone w przestrzeni sceny wraz z efektami dźwiękowymi oraz muzyką.",
-        youtubeEmbedUrl: "https://www.youtube.com/embed/nI_mD5-1I0I?hl=pl&cc_lang_pref=pl"
+        "id": "dub-1",
+        "title": {
+          "pl": "Realizacja dubbingowa dla studia Dub Record",
+          "en": "Dubbing Post-Production for Dub Record"
+        },
+        "role": {
+          "pl": "Obróbka głosów (Dialogue Edit) • Odbudowa SFX / M&E • Final Mix 2.0",
+          "en": "Dialogue Editing & Cleanup • SFX / M&E Reconstruction • Final 2.0 Mix"
+        },
+        "studioName": "Dub Record",
+        "studioUrl": "https://dubrecord.pl/",
+        "description": {
+          "pl": "Kompleksowa postprodukcja dźwięku do materiału dubbingowego zrealizowana dla studia Dub Record. Surowe nagrania aktorów głosowych zostały wyrównane barwowo, oczyszczone z zakłóceń i precyzyjnie osadzone w przestrzeni sceny wraz z efektami dźwiękowymi oraz muzyką.",
+          "en": "End-to-end audio post-production for an animated dubbing project created for Dub Record. Raw voice-actor recordings were cleaned up, tone-matched, and placed naturally in each scene's acoustic space alongside sound effects and music."
+        },
+        "youtubeEmbedUrl": "https://www.youtube.com/embed/nI_mD5-1I0I?hl=pl&cc_lang_pref=pl"
       }
     ];
+
+    let currentLang = "pl";
+    const t = key => (I18N[currentLang] && I18N[currentLang][key]) || I18N.pl[key] || "";
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -1101,8 +1838,7 @@ body::after { opacity: .03; }
     // =====================================================================
     // SILNIK AUDIO A/B
     // Oba pliki grają równolegle; przełączenie zmienia tylko mute.
-    // Korekta dryfu dotyczy WYŁĄCZNIE niesłyszalnej ścieżki,
-    // więc słyszalny playback nigdy nie jest przerywany seekiem.
+    // Korekta dryfu dotyczy WYŁĄCZNIE niesłyszalnej ścieżki.
     // =====================================================================
     class ABPlayerController {
       constructor() {
@@ -1135,8 +1871,8 @@ body::after { opacity: .03; }
         if (!this.isPlaying) return;
         const a = this.audible(), s = this.silent();
         if (s.seeking || !s.duration) return;
-        const t = a.currentTime;
-        if (t < s.duration && Math.abs(t - s.currentTime) > 0.12) s.currentTime = t;
+        const curT = a.currentTime;
+        if (curT < s.duration && Math.abs(curT - s.currentTime) > 0.12) s.currentTime = curT;
       }
 
       stopAll() {
@@ -1177,7 +1913,7 @@ body::after { opacity: .03; }
           .catch(() => {
             this.stopAll();
             const st = document.querySelector(`[data-state="${item.id}"] span`);
-            if (st) st.textContent = "Błąd odczytu";
+            if (st) st.textContent = t("stateErr");
           });
 
         if (!this.raf) this.raf = requestAnimationFrame(this.loop);
@@ -1273,7 +2009,7 @@ body::after { opacity: .03; }
           const btn = card.querySelector("[data-play]");
           if (btn) btn.setAttribute("aria-pressed", String(playing));
           const st = card.querySelector("[data-state] span");
-          if (st) st.textContent = playing ? "Play" : active ? "Pauza" : "Stby";
+          if (st) st.textContent = playing ? t("statePlay") : active ? t("statePause") : t("stateStby");
         });
       }
     }
@@ -1295,9 +2031,9 @@ body::after { opacity: .03; }
 
         let sleeve;
         if (item.coverUrl && item.coverType === "logo") {
-          sleeve = `<div class="sleeve sleeve--logo"><img src="${item.coverUrl}" alt="${item.title} - logo" loading="lazy" onerror="this.parentElement.hidden=true" /></div>`;
+          sleeve = `<div class="sleeve sleeve--logo"><img data-cover-img="${item.id}" src="${item.coverUrl}" alt="${item.title} - ${t("altLogo")}" loading="lazy" onerror="this.parentElement.hidden=true" /></div>`;
         } else if (item.coverUrl) {
-          sleeve = `<div class="sleeve sleeve--square"><img src="${item.coverUrl}" alt="${item.title} - okładka" loading="lazy" onerror="this.parentElement.hidden=true" /></div>`;
+          sleeve = `<div class="sleeve sleeve--square"><img data-cover-img="${item.id}" src="${item.coverUrl}" alt="${item.title} - ${t("altCover")}" loading="lazy" onerror="this.parentElement.hidden=true" /></div>`;
         } else {
           sleeve = `<div class="sleeve sleeve--blank" aria-hidden="true"><span class="reels"><i></i><i></i></span><span class="no mono">${no}</span></div>`;
         }
@@ -1319,22 +2055,22 @@ body::after { opacity: .03; }
                   <span>${item.bpm}</span>
                   ${spotify}
                   <span class="sep">/</span>
-                  <span class="state" data-state="${item.id}"><i class="lamp" aria-hidden="true"></i><span>Stby</span></span>
+                  <span class="state" data-state="${item.id}"><i class="lamp" aria-hidden="true"></i><span>${t("stateStby")}</span></span>
                 </div>
                 <h3 class="track__title">${main}${sub ? `<span class="track__sub">(${sub})</span>` : ""}</h3>
-                <p class="track__role">${item.artist}</p>
+                <p class="track__role" data-track-role="${item.id}">${item.artist[currentLang]}</p>
               </div>
             </div>
 
-            <p class="track__notes rv" style="--i:1">${item.notes}</p>
+            <p class="track__notes rv" style="--i:1" data-track-notes="${item.id}">${item.notes[currentLang]}</p>
 
             <div class="deck rv" style="--i:2">
-              <button type="button" class="play" data-play="${item.id}" aria-pressed="false" aria-label="Odtwórz lub wstrzymaj ${item.title}">
+              <button type="button" class="play" data-play="${item.id}" aria-pressed="false" aria-label="${t("ariaPlay")} ${item.title}">
                 <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
                 <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5h4v15H6zM14 4.5h4v15h-4z"/></svg>
               </button>
 
-              <div class="ab" data-ab="${item.id}" data-mode="mix" role="group" aria-label="Tryb odsłuchu: ${main}">
+              <div class="ab" data-ab="${item.id}" data-mode="mix" role="group" aria-label="${t("ariaMode")}: ${main}">
                 <button type="button" class="ab__btn" data-btn-raw="${item.id}" data-mode-set="raw" aria-pressed="false">RAW</button>
                 <button type="button" class="ab__btn" data-btn-mix="${item.id}" data-mode-set="mix" aria-pressed="true">MIX</button>
                 <span class="ab__ink" aria-hidden="true"><span>RAW</span><span>MIX</span></span>
@@ -1343,7 +2079,7 @@ body::after { opacity: .03; }
               <div class="rail">
                 <span class="rail__bed" aria-hidden="true"></span>
                 <span class="rail__fill" data-fill="${item.id}" aria-hidden="true"></span>
-                <input class="range" data-slider="${item.id}" type="range" min="0" max="100" step="0.1" value="0" aria-label="Postęp utworu ${item.title}" />
+                <input class="range" data-slider="${item.id}" type="range" min="0" max="100" step="0.1" value="0" aria-label="${t("ariaProgress")}: ${item.title}" />
               </div>
 
               <span class="time mono" data-time="${item.id}">0:00 / 0:00</span>
@@ -1351,6 +2087,30 @@ body::after { opacity: .03; }
           </article>
         `;
       }).join("");
+    }
+
+    function updateMusicCardsLanguage() {
+      MUSIC_DEMOS.forEach(item => {
+        const m = item.title.match(/^(.*?)\s*\((.+)\)\s*$/);
+        const main = m ? m[1] : item.title;
+        const roleEl = document.querySelector(`[data-track-role="${item.id}"]`);
+        const notesEl = document.querySelector(`[data-track-notes="${item.id}"]`);
+        const playBtn = document.querySelector(`[data-play="${item.id}"]`);
+        const abGroup = document.querySelector(`[data-ab="${item.id}"]`);
+        const slider = document.querySelector(`[data-slider="${item.id}"]`);
+        const coverImg = document.querySelector(`[data-cover-img="${item.id}"]`);
+
+        if (roleEl) roleEl.textContent = item.artist[currentLang];
+        if (notesEl) notesEl.textContent = item.notes[currentLang];
+        if (playBtn) playBtn.setAttribute("aria-label", `${t("ariaPlay")} ${item.title}`);
+        if (abGroup) abGroup.setAttribute("aria-label", `${t("ariaMode")}: ${main}`);
+        if (slider) slider.setAttribute("aria-label", `${t("ariaProgress")}: ${item.title}`);
+        if (coverImg) {
+          const suffix = item.coverType === "logo" ? t("altLogo") : t("altCover");
+          coverImg.alt = `${item.title} - ${suffix}`;
+        }
+      });
+      player.renderState();
     }
 
     renderMusicCards();
@@ -1377,35 +2137,154 @@ body::after { opacity: .03; }
     // =====================================================================
     const dubbingContainer = document.getElementById("dubbing-container");
 
-    dubbingContainer.innerHTML = DUBBING_PROJECTS.map(dub => {
-      const roles = dub.role.split("•").map(r => r.trim()).filter(Boolean);
-      return `
-        <article class="dub">
-          <div class="dub__media" data-reveal="wipe">
-            <div class="dub__frame">
-              <iframe src="${dub.youtubeEmbedUrl}" title="${dub.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    function renderDubbingProjects() {
+      dubbingContainer.innerHTML = DUBBING_PROJECTS.map(dub => {
+        const roles = dub.role[currentLang].split("•").map(r => r.trim()).filter(Boolean);
+        return `
+          <article class="dub" data-dub="${dub.id}">
+            <div class="dub__media" data-reveal="wipe">
+              <div class="dub__frame">
+                <iframe data-dub-iframe="${dub.id}" src="${dub.youtubeEmbedUrl}" title="${dub.title[currentLang]}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              </div>
+              <div class="dub__cap mono"><span data-dub-cap-l="${dub.id}">${t("dubCapLeft")}</span><span data-dub-cap-r="${dub.id}">${t("dubCapRight")}</span></div>
+              <p class="dub__tip" data-dub-tip="${dub.id}">${t("dubTip")}</p>
             </div>
-            <div class="dub__cap mono"><span>Podgląd / YouTube</span><span>16:9 · Ścieżka PL</span></div>
-            <p class="dub__tip">
-              Wskazówka: jeśli odtwarzacz uruchomi domyślną ścieżkę językową wideo, wybierz język <strong>Polski</strong> w ikonie koła zębatego (Ustawienia → Ścieżka dźwiękowa) na pasku YouTube.
-            </p>
-          </div>
 
-          <div class="dub__body" data-reveal="inner" style="--d:260ms">
-            <p class="dub__kicker mono rv"><i class="lamp" aria-hidden="true"></i>Dubbing & Postprodukcja</p>
-            <h3 class="dub__title rv" style="--i:1">${dub.title}</h3>
-            <ol class="roles rv" style="--i:2">
-              ${roles.map((r, i) => `<li><span class="mono">R.${i + 1}</span>${r}</li>`).join("")}
-            </ol>
-            <p class="dub__desc rv" style="--i:3">${dub.description}</p>
-            <a class="link rv" style="--i:4" href="${dub.studioUrl}" target="_blank" rel="noopener noreferrer">
-              Odwiedź studio ${dub.studioName}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
-            </a>
-          </div>
-        </article>
-      `;
-    }).join("");
+            <div class="dub__body" data-reveal="inner" style="--d:260ms">
+              <p class="dub__kicker mono rv"><i class="lamp" aria-hidden="true"></i><span data-dub-kicker="${dub.id}">${t("dubKicker")}</span></p>
+              <h3 class="dub__title rv" style="--i:1" data-dub-title="${dub.id}">${dub.title[currentLang]}</h3>
+              <ol class="roles rv" style="--i:2" data-dub-roles="${dub.id}">
+                ${roles.map((r, i) => `<li><span class="mono">R.${i + 1}</span>${r}</li>`).join("")}
+              </ol>
+              <p class="dub__desc rv" style="--i:3" data-dub-desc="${dub.id}">${dub.description[currentLang]}</p>
+              <a class="link rv" style="--i:4" href="${dub.studioUrl}" target="_blank" rel="noopener noreferrer">
+                <span data-dub-visit="${dub.id}">${t("dubVisit")} ${dub.studioName}</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12h17M14 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function updateDubbingLanguage() {
+      DUBBING_PROJECTS.forEach(dub => {
+        const roles = dub.role[currentLang].split("•").map(r => r.trim()).filter(Boolean);
+        const iframe = document.querySelector(`[data-dub-iframe="${dub.id}"]`);
+        const capL = document.querySelector(`[data-dub-cap-l="${dub.id}"]`);
+        const capR = document.querySelector(`[data-dub-cap-r="${dub.id}"]`);
+        const tip = document.querySelector(`[data-dub-tip="${dub.id}"]`);
+        const kicker = document.querySelector(`[data-dub-kicker="${dub.id}"]`);
+        const title = document.querySelector(`[data-dub-title="${dub.id}"]`);
+        const rolesEl = document.querySelector(`[data-dub-roles="${dub.id}"]`);
+        const desc = document.querySelector(`[data-dub-desc="${dub.id}"]`);
+        const visit = document.querySelector(`[data-dub-visit="${dub.id}"]`);
+
+        if (iframe) iframe.title = dub.title[currentLang];
+        if (capL) capL.textContent = t("dubCapLeft");
+        if (capR) capR.textContent = t("dubCapRight");
+        if (tip) tip.innerHTML = t("dubTip");
+        if (kicker) kicker.textContent = t("dubKicker");
+        if (title) title.textContent = dub.title[currentLang];
+        if (rolesEl) rolesEl.innerHTML = roles.map((r, i) => `<li><span class="mono">R.${i + 1}</span>${r}</li>`).join("");
+        if (desc) desc.textContent = dub.description[currentLang];
+        if (visit) visit.textContent = `${t("dubVisit")} ${dub.studioName}`;
+      });
+    }
+
+    renderDubbingProjects();
+
+    // =====================================================================
+    // PRZEŁĄCZNIK JĘZYKA (PL / EN) + ZAPIS STANU I PARAMETR ?lang=en
+    // =====================================================================
+    function setLanguage(lang, opts = {}) {
+      const next = lang === "en" ? "en" : "pl";
+      currentLang = next;
+      const dict = I18N[next];
+
+      document.documentElement.lang = next;
+      document.title = dict.metaTitle;
+
+      const setMeta = (sel, val) => { const el = document.querySelector(sel); if (el) el.setAttribute("content", val); };
+      setMeta('meta[name="description"]', dict.metaDesc);
+      setMeta('meta[property="og:locale"]', dict.ogLocale);
+      setMeta('meta[property="og:title"]', dict.metaTitle);
+      setMeta('meta[property="og:description"]', dict.ogDesc);
+      setMeta('meta[name="twitter:title"]', dict.metaTitle);
+      setMeta('meta[name="twitter:description"]', dict.twDesc);
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (key in dict) el.textContent = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-html]").forEach(el => {
+        const key = el.dataset.i18nHtml;
+        if (key in dict) el.innerHTML = dict[key];
+      });
+      document.querySelectorAll("[data-i18n-roll]").forEach(el => {
+        const key = el.dataset.i18nRoll;
+        if (key in dict) {
+          el.querySelectorAll("span").forEach(sp => { sp.textContent = dict[key]; });
+        }
+      });
+      document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+        const key = el.dataset.i18nPlaceholder;
+        if (key in dict) el.setAttribute("placeholder", dict[key]);
+      });
+      document.querySelectorAll("[data-i18n-aria]").forEach(el => {
+        const key = el.dataset.i18nAria;
+        if (key in dict) el.setAttribute("aria-label", dict[key]);
+      });
+
+      const selectEl = document.getElementById("service-type");
+      if (selectEl && Array.isArray(dict.serviceOptions)) {
+        const idx = Math.max(0, selectEl.selectedIndex);
+        Array.from(selectEl.options).forEach((opt, i) => {
+          if (dict.serviceOptions[i]) {
+            opt.value = dict.serviceOptions[i];
+            opt.textContent = dict.serviceOptions[i];
+          }
+        });
+        selectEl.selectedIndex = idx;
+      }
+
+      document.querySelectorAll("[data-lang-set]").forEach(btn => {
+        btn.setAttribute("aria-pressed", String(btn.dataset.langSet === next));
+      });
+
+      updateMusicCardsLanguage();
+      updateDubbingLanguage();
+
+      if (opts.persist !== false) {
+        try { localStorage.setItem("lrstudio-lang", next); } catch (_) {}
+      }
+      if (opts.updateUrl !== false && window.location.protocol !== "file:") {
+        try {
+          const url = new URL(window.location.href);
+          if (next === "en") url.searchParams.set("lang", "en");
+          else url.searchParams.delete("lang");
+          window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+        } catch (_) {}
+      }
+    }
+
+    document.querySelectorAll("[data-lang-set]").forEach(btn => {
+      btn.addEventListener("click", () => setLanguage(btn.dataset.langSet));
+    });
+
+    (function initLanguage() {
+      let initial = "pl";
+      try {
+        const param = new URLSearchParams(window.location.search).get("lang");
+        if (param === "en" || param === "pl") {
+          initial = param;
+        } else {
+          const saved = localStorage.getItem("lrstudio-lang");
+          if (saved === "en" || saved === "pl") initial = saved;
+        }
+      } catch (_) {}
+      setLanguage(initial, { persist: false, updateUrl: false });
+    })();
 
     // =====================================================================
     // WEJŚCIA SEKCJI (INTERSECTION OBSERVER)
@@ -1423,7 +2302,7 @@ body::after { opacity: .03; }
             observer.unobserve(entry.target);
           }
         });
-      }, { threshold: 0, rootMargin: "0px 0px -9% 0px" });
+      }, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
       revealEls.forEach(el => revealObserver.observe(el));
     }
     reducedMotion.addEventListener?.("change", e => { if (e.matches) showAll(); });
@@ -1445,31 +2324,175 @@ body::after { opacity: .03; }
     document.querySelectorAll("[data-section]").forEach(s => sectionObserver.observe(s));
 
     // =====================================================================
-    // PARALAKSA (TYLKO WARSTWY TŁA) + POSTĘP STRONY
+    // ANIMACJE WEKTOROWYCH KSZTAŁTÓW NA SCROLL (TYLKO TRANSFORM)
+    // Obsługa: data-scroll-y, data-scroll-x, data-scroll-rot, data-scroll-scale
     // =====================================================================
-    const parallaxEls = [...document.querySelectorAll("[data-parallax]")];
+    const scrollEls = [...document.querySelectorAll("[data-scroll]")];
     const progEl = document.querySelector(".hdr__prog");
-    let ticking = false;
+    let scrollTicking = false;
+    let currentScrollY = window.scrollY || 0;
 
-    function onFrame() {
-      ticking = false;
-      const vh = window.innerHeight;
+    function updateScrollEffects() {
+      scrollTicking = false;
+      currentScrollY = window.scrollY || 0;
+      const vh = window.innerHeight || 1;
       const max = document.documentElement.scrollHeight - vh;
-      progEl.style.transform = `scaleX(${max > 0 ? (window.scrollY / max).toFixed(4) : 0})`;
+      progEl.style.transform = `scaleX(${max > 0 ? (currentScrollY / max).toFixed(4) : 0})`;
 
       if (reducedMotion.matches) return;
-      parallaxEls.forEach(el => {
-        const r = el.parentElement.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) return;
-        const speed = parseFloat(el.dataset.parallax) || 0;
-        const offset = -(r.top + r.height / 2 - vh / 2) * speed;
-        el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+
+      scrollEls.forEach(el => {
+        const ref = el.closest("section, footer") || el.parentElement;
+        const r = ref.getBoundingClientRect();
+        if (r.bottom < -260 || r.top > vh + 260) return;
+
+        // Znormalizowany postęp sekcji względem środka ekranu (-1.5 .. 1.5)
+        const delta = (r.top + r.height * 0.5 - vh * 0.5);
+        const norm = Math.max(-1.5, Math.min(1.5, delta / vh));
+
+        const sy = parseFloat(el.dataset.scrollY) || 0;
+        const sx = parseFloat(el.dataset.scrollX) || 0;
+        const srot = parseFloat(el.dataset.scrollRot) || 0;
+        const sscale = parseFloat(el.dataset.scrollScale) || 0;
+
+        const ty = (-delta * sy).toFixed(1);
+        const tx = (-delta * sx).toFixed(1);
+        let tr = `translate3d(${tx}px, ${ty}px, 0)`;
+        if (srot) tr += ` rotate(${(-norm * srot).toFixed(2)}deg)`;
+        if (sscale) {
+          const sc = Math.max(0.75, Math.min(1.25, 1 + (-norm * sscale)));
+          tr += ` scale(${sc.toFixed(3)})`;
+        }
+        el.style.transform = tr;
       });
     }
-    const requestFrame = () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } };
-    window.addEventListener("scroll", requestFrame, { passive: true });
-    window.addEventListener("resize", requestFrame, { passive: true });
-    onFrame();
+
+    const requestScrollFrame = () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(updateScrollEffects);
+      }
+    };
+    window.addEventListener("scroll", requestScrollFrame, { passive: true });
+    window.addEventListener("resize", requestScrollFrame, { passive: true });
+    updateScrollEffects();
+
+    // =====================================================================
+    // SUBTELNE PARTICLES (GWIEZDNY PYŁ + ISKRY, PARALAKSA NA SCROLL)
+    // =====================================================================
+    (function initParticles() {
+      const canvas = document.getElementById("bg-particles");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const palette = [
+        "rgba(240, 238, 233, ", // paper
+        "rgba(196, 181, 253, ", // soft violet
+        "rgba(253, 230, 138, ", // warm amber
+        "rgba(233, 74, 46, "    // signal
+      ];
+
+      let width = 0, height = 0, dpr = 1;
+      let particles = [];
+      let rafId = null;
+
+      function seedParticles() {
+        const count = Math.min(72, Math.max(32, Math.floor((width * height) / 22000)));
+        particles = Array.from({ length: count }, (_, i) => {
+          const depth = 0.2 + Math.random() * 0.8;
+          const color = palette[i % 9 === 0 ? 3 : i % 5 === 0 ? 2 : i % 2 === 0 ? 1 : 0];
+          return {
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.7 + depth * 1.45,
+            depth,
+            vx: (Math.random() - 0.5) * 0.14 * depth,
+            vy: -(0.06 + Math.random() * 0.14) * depth,
+            phase: Math.random() * Math.PI * 2,
+            twinkle: 0.008 + Math.random() * 0.016,
+            spark: i % 11 === 0,
+            color
+          };
+        });
+      }
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        seedParticles();
+        draw(false);
+      }
+
+      function draw(animate) {
+        ctx.clearRect(0, 0, width, height);
+        const scrollShift = currentScrollY;
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          if (animate) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.phase += p.twinkle;
+            if (p.x < -10) p.x = width + 10;
+            if (p.x > width + 10) p.x = -10;
+            if (p.y < -10) p.y = height + 10;
+            if (p.y > height + 10) p.y = -10;
+          }
+
+          // Płynne przesunięcie pionowe względem przewijania zależne od głębi cząsteczki
+          let py = (p.y - scrollShift * (0.08 + p.depth * 0.22)) % height;
+          if (py < 0) py += height;
+
+          const alpha = (0.18 + 0.52 * (0.5 + 0.5 * Math.sin(p.phase))) * (0.45 + p.depth * 0.55);
+          ctx.fillStyle = `${p.color}${alpha.toFixed(3)})`;
+
+          if (p.spark) {
+            const s = p.r * 2.4;
+            ctx.beginPath();
+            ctx.moveTo(p.x, py - s);
+            ctx.lineTo(p.x + s * 0.28, py - s * 0.28);
+            ctx.lineTo(p.x + s, py);
+            ctx.lineTo(p.x + s * 0.28, py + s * 0.28);
+            ctx.lineTo(p.x, py + s);
+            ctx.lineTo(p.x - s * 0.28, py + s * 0.28);
+            ctx.lineTo(p.x - s, py);
+            ctx.lineTo(p.x - s * 0.28, py - s * 0.28);
+            ctx.closePath();
+            ctx.fill();
+          } else {
+            ctx.beginPath();
+            ctx.arc(p.x, py, p.r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+      }
+
+      function tick() {
+        draw(true);
+        rafId = requestAnimationFrame(tick);
+      }
+
+      function syncMotion() {
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        if (reducedMotion.matches || document.hidden) {
+          draw(false);
+        } else {
+          rafId = requestAnimationFrame(tick);
+        }
+      }
+
+      window.addEventListener("resize", resize, { passive: true });
+      document.addEventListener("visibilitychange", syncMotion);
+      reducedMotion.addEventListener?.("change", syncMotion);
+
+      resize();
+      syncMotion();
+    })();
 
     // =====================================================================
     // MODAL WYCENY (NATYWNY <dialog>: FOCUS, ESC, BEZ BLOKADY SCROLLA)
@@ -1508,8 +2531,8 @@ body::after { opacity: .03; }
       const contact = document.getElementById("client-contact").value;
       const msg = document.getElementById("client-message").value;
 
-      const subject = encodeURIComponent(`[LRStudio] Zapytanie: ${service}`);
-      const body = encodeURIComponent(`Usługa: ${service}\nKontakt zwrotny: ${contact}\n\nSzczegóły projektu:\n${msg}`);
+      const subject = encodeURIComponent(`${t("mailSubjectPrefix")} ${service}`);
+      const body = encodeURIComponent(`${t("mailBodyService")}: ${service}\n${t("mailBodyContact")}: ${contact}\n\n${t("mailBodyDetails")}:\n${msg}`);
       window.location.href = `mailto:${SITE_CONFIG.email}?subject=${subject}&body=${body}`;
       closeContactModal();
     }
@@ -1522,6 +2545,7 @@ body::after { opacity: .03; }
 
     window.openContactModal = openContactModal;
     window.closeContactModal = closeContactModal;
+    window.setLanguage = setLanguage;
     window.player = player;
   </script>
 </body>
