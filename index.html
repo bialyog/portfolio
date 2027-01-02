@@ -88,17 +88,6 @@
       hanging-punctuation: first last;
     }
 
-    /* DELIKATNE ZIARNO TAŚMY */
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: 90;
-      pointer-events: none;
-      opacity: .028;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
     /* WARSTWA PARTICLES (GWIEZDNY PYŁ REAGUJĄCY NA SCROLL) */
     .particles {
       position: fixed;
@@ -222,6 +211,7 @@
       position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
       background: linear-gradient(90deg, var(--violet-bright), var(--signal), var(--amber));
       transform: scaleX(0); transform-origin: left center;
+      will-change: transform;
     }
 
     .hdr__left {
@@ -231,30 +221,19 @@
       min-width: 0;
     }
 
-    @keyframes langGlow {
-      0%, 100% {
-        border-color: rgba(186, 168, 240, .34);
-        box-shadow: 0 0 0 1px rgba(168, 85, 247, .24), 0 0 12px -2px rgba(233, 74, 46, .2);
-      }
-      50% {
-        border-color: rgba(233, 74, 46, .74);
-        box-shadow: 0 0 0 1px rgba(233, 74, 46, .58), 0 0 22px 1px rgba(233, 74, 46, .42), 0 0 32px -4px rgba(168, 85, 247, .42);
-      }
-    }
     .lang {
       display: inline-flex;
       align-items: stretch;
       height: 32px;
-      border: 1px solid var(--line-2);
+      border: 1px solid rgba(186, 168, 240, .38);
       background: rgba(17, 15, 30, .85);
       border-radius: 10px;
       overflow: hidden;
       flex: none;
-      animation: langGlow 3.6s ease-in-out infinite;
+      box-shadow: 0 0 0 1px rgba(168, 85, 247, .24), 0 0 14px -2px rgba(233, 74, 46, .28);
       transition: border-color .25s var(--ease), box-shadow .25s var(--ease);
     }
     .lang:hover, .lang:focus-within {
-      animation-play-state: paused;
       border-color: var(--signal);
       box-shadow: 0 0 0 1px rgba(233, 74, 46, .75), 0 0 22px 0 rgba(233, 74, 46, .45);
     }
@@ -417,8 +396,8 @@
       height: 240px;
       margin-left: calc(min(640px, 92vw) / -2);
       border-radius: 50%;
-      background: radial-gradient(ellipse at 50% 60%, rgba(253, 224, 150, .55) 0%, rgba(233, 74, 46, .35) 35%, rgba(168, 85, 247, .12) 65%, transparent 78%);
-      filter: blur(18px);
+      background: radial-gradient(ellipse at 50% 60%, rgba(253, 224, 150, .48) 0%, rgba(233, 74, 46, .28) 38%, rgba(168, 85, 247, .1) 66%, transparent 78%);
+      will-change: transform, opacity;
       animation: pulseGlow 8s ease-in-out infinite;
     }
 
@@ -501,7 +480,8 @@
     .hero__status i { font-style: normal; color: var(--muted); }
 
     .hero__title {
-      margin: 0;
+      margin: 0 auto;
+      text-align: center;
       font-weight: 800; font-stretch: 86%;
       font-size: clamp(2.2rem, 5.2vw, 4.7rem);
       line-height: 1.04; letter-spacing: -.02em;
@@ -515,14 +495,6 @@
               background-clip: text;
       color: transparent;
     }
-    .ln--lead > span { display: flex; align-items: center; gap: .28em; }
-    .lead {
-      flex: 1; min-width: .8em; height: 2px;
-      background: linear-gradient(90deg, var(--paper) 0%, rgba(168, 85, 247, .5) 65%, transparent 100%);
-      transform-origin: left center;
-      transition: transform 1.3s var(--ease-io) .75s;
-    }
-    .js [data-reveal]:not(.is-in) .lead { transform: scaleX(0); }
 
     .hero__row {
       display: grid; gap: 36px;
@@ -626,6 +598,7 @@
       border-radius: 20px;
       overflow: hidden;
       background: rgba(14, 11, 25, .9);
+      contain: layout style;
     }
     .track::before {
       content: ""; position: absolute; inset: 0; z-index: -1;
@@ -757,19 +730,19 @@
       background: linear-gradient(90deg, var(--paper) 0 50%, var(--signal) 50% 100%);
       color: var(--ink);
       clip-path: inset(0 0 0 50%);
-      transition: clip-path .5s var(--ease-io);
+      transition: clip-path .46s cubic-bezier(.34, 1.32, .64, 1);
     }
     .ab[data-mode="raw"] .ab__ink { clip-path: inset(0 50% 0 0); }
 
     .rail { grid-area: rail; position: relative; height: 48px; min-width: 0; }
     .rail__bed, .rail__fill { position: absolute; left: 0; right: 0; top: 50%; height: 12px; margin-top: -6px; border-radius: 999px; pointer-events: none; }
     .rail__bed {
-      border-top: 1px solid var(--line-2); border-bottom: 1px solid var(--line-2);
-      background: linear-gradient(90deg, var(--line-2) 1px, transparent 1px) 0 0 / 10px 100% repeat-x;
+      background: #ffffff;
     }
     .rail__fill {
       background: linear-gradient(90deg, var(--violet-bright), var(--signal));
       transform: scaleX(0); transform-origin: left center;
+      will-change: transform;
     }
     .range {
       position: relative; display: block; width: 100%; height: 48px; margin: 0;
@@ -802,7 +775,6 @@
     .sec--paper :focus-visible { outline-color: var(--ink); }
     .sec--paper ::selection { background: var(--ink); color: var(--paper); }
 
-    /* 3. screen: usuń linię i wyśrodkuj napis w sekcji dubbingu */
     #dubbing .shead__bar {
       justify-content: center;
     }
@@ -894,7 +866,7 @@
     .dub__body .link { margin-top: 20px; }
 
     /* =========================================================
-       PROCES 01-03 + KSZTAŁTY WEKTOROWE (4. SCREEN: SMUKŁA CZCIONKA)
+       PROCES 01-03 + KSZTAŁTY WEKTOROWE
        ========================================================= */
     .sec--proces {
       background:
@@ -1112,7 +1084,6 @@
     }
 
     .ab__btn:active, .lang__btn:active { transform: scale(.94); }
-    .ab__ink { transition: clip-path .46s cubic-bezier(.34, 1.32, .64, 1); }
 
     .btn--mag {
       will-change: transform;
@@ -1231,7 +1202,7 @@
         <div class="hero__sun" data-scroll data-scroll-y="0.16" data-scroll-scale="0.12"></div>
 
         <div class="hero__mics" data-scroll data-scroll-y="0.14">
-          <img src="hero_mics.png" alt="" onerror="this.parentElement.style.display='none'" />
+          <img src="hero_mics.png" alt="" decoding="async" onerror="this.parentElement.style.display='none'" />
         </div>
 
         <div class="v-shape hero__ring-arc" data-scroll data-scroll-y="-0.18" data-scroll-rot="38">
@@ -1338,7 +1309,7 @@
           <span class="ln" style="--i:0"><span data-i18n="heroL1">Czysty dźwięk</span></span>
           <span class="ln" style="--i:1"><span data-i18n-html="heroL2">i <em>spójna przestrzeń</em></span></span>
           <span class="ln" style="--i:2"><span data-i18n="heroL3">dla Twoich utworów</span></span>
-          <span class="ln ln--lead" style="--i:3"><span><span data-i18n="heroL4">oraz animacji.</span><i class="lead" aria-hidden="true"></i></span></span>
+          <span class="ln" style="--i:3"><span data-i18n="heroL4">oraz animacji</span></span>
         </h1>
 
         <div class="hero__row">
@@ -1734,7 +1705,7 @@
         "heroL1": "Czysty dźwięk",
         "heroL2": "i <em>spójna przestrzeń</em>",
         "heroL3": "dla Twoich utworów",
-        "heroL4": "oraz animacji.",
+        "heroL4": "oraz animacji",
         "heroCopy": "<strong>LRStudio</strong> (Lyrical Redemption Studio) - nazywam się <strong>Bartek</strong>, działam również pod pseudonimem <strong>Johnny</strong>. Od 2022 roku łączę realizację dźwięku w muzyce (mix multitrack, wokal, mastering) z postprodukcją dubbingu do seriali animowanych. Włącz dowolny utwór poniżej i przełączaj tryb <span class=\"tag\">RAW</span>/<span class=\"tag tag--mix\">MIX</span>, aby usłyszeć różnicę w detalach i dynamice.",
         "heroCta1": "Posłuchaj porównań A/B",
         "heroCta2": "Realizacje dubbingowe",
@@ -1836,7 +1807,7 @@
         "heroL1": "Clean sound",
         "heroL2": "and <em>cohesive space</em>",
         "heroL3": "for your tracks",
-        "heroL4": "and animations.",
+        "heroL4": "and animations",
         "heroCopy": "<strong>LRStudio</strong> (Lyrical Redemption Studio) - I'm <strong>Bartek</strong>, also working under the name <strong>Johnny</strong>. Since 2022, I've combined music audio engineering (multitrack mixing, vocal production, mastering) with dubbing post-production for animated series. Play any track below and toggle <span class=\"tag\">RAW</span>/<span class=\"tag tag--mix\">MIX</span> to hear the difference in clarity and dynamics.",
         "heroCta1": "Listen to A/B demos",
         "heroCta2": "Dubbing work",
@@ -2044,6 +2015,7 @@
         this.dragging = false;
         this.raf = null;
         this.lastLabel = "";
+        this.activeDom = null;
 
         this.rawAudio = new Audio();
         this.mixAudio = new Audio();
@@ -2054,7 +2026,10 @@
 
         this.mixAudio.addEventListener("timeupdate", () => this.correctDrift());
         this.mixAudio.addEventListener("loadedmetadata", () => this.syncProgressUI());
-        this.mixAudio.addEventListener("ended", () => this.stopAll());
+        this.mixAudio.addEventListener("ended", () => this.handleEnded());
+        this.rawAudio.addEventListener("ended", () => {
+          if (this.getMode(this.activeId) === "raw") this.handleEnded();
+        });
         this.loop = this.loop.bind(this);
       }
 
@@ -2062,16 +2037,38 @@
       audible() { return this.getMode(this.activeId) === "raw" ? this.rawAudio : this.mixAudio; }
       silent()  { return this.getMode(this.activeId) === "raw" ? this.mixAudio : this.rawAudio; }
 
+      cacheActiveDom(id) {
+        this.activeDom = {
+          fill: document.querySelector(`[data-fill="${id}"]`),
+          slider: document.querySelector(`[data-slider="${id}"]`),
+          time: document.querySelector(`[data-time="${id}"]`)
+        };
+      }
+
       correctDrift() {
         if (!this.isPlaying) return;
         const a = this.audible(), s = this.silent();
-        if (s.seeking || !s.duration) return;
+        if (s.seeking || !s.duration || s.readyState < 2) return;
         const curT = a.currentTime;
         if (curT < s.duration && Math.abs(curT - s.currentTime) > 0.12) s.currentTime = curT;
       }
 
+      handleEnded() {
+        const id = this.activeId;
+        this.stopAll();
+        if (id !== null) {
+          this.rawAudio.currentTime = 0;
+          this.mixAudio.currentTime = 0;
+          this.resetCardUI(id);
+        }
+      }
+
       stopAll() {
         this.isPlaying = false;
+        if (this.raf) {
+          cancelAnimationFrame(this.raf);
+          this.raf = null;
+        }
         this.rawAudio.pause();
         this.mixAudio.pause();
         this.renderState();
@@ -2090,6 +2087,7 @@
         const prevId = this.activeId;
         this.stopAll();
         this.activeId = item.id;
+        this.cacheActiveDom(item.id);
 
         if (!isSameTrack) {
           if (prevId !== null) this.resetCardUI(prevId);
@@ -2156,22 +2154,20 @@
       }
 
       syncProgressUI() {
-        if (this.activeId === null) return;
+        if (this.activeId === null || !this.activeDom) return;
         const dur = this.mixAudio.duration || 0;
         const cur = this.audible().currentTime || 0;
         if (!dur) return;
         const p = Math.min(1, Math.max(0, cur / dur));
-        const fill = document.querySelector(`[data-fill="${this.activeId}"]`);
-        if (fill) fill.style.transform = `scaleX(${p.toFixed(4)})`;
-        if (!this.dragging) {
-          const slider = document.querySelector(`[data-slider="${this.activeId}"]`);
-          if (slider) slider.value = (p * 100).toFixed(1);
+        if (this.activeDom.fill) this.activeDom.fill.style.transform = `scaleX(${p.toFixed(4)})`;
+        if (!this.dragging && this.activeDom.slider) {
+          this.activeDom.slider.value = (p * 100).toFixed(1);
         }
-        this.updateTimeLabels(this.activeId, cur, dur);
+        this.updateTimeLabels(cur, dur);
       }
 
-      updateTimeLabels(id, cur, dur) {
-        const el = document.querySelector(`[data-time="${id}"]`);
+      updateTimeLabels(cur, dur) {
+        const el = this.activeDom && this.activeDom.time;
         if (!el) return;
         const fmt = s => {
           const m = Math.floor(s / 60);
@@ -2192,6 +2188,7 @@
         if (fill) fill.style.transform = "scaleX(0)";
         if (slider) slider.value = 0;
         if (time) time.textContent = "0:00 / 0:00";
+        this.lastLabel = "";
       }
 
       renderState() {
@@ -2223,9 +2220,9 @@
 
         let sleeve;
         if (item.coverUrl && item.coverType === "logo") {
-          sleeve = `<div class="sleeve sleeve--logo"><img data-cover-img="${item.id}" src="${item.coverUrl}" alt="${item.title} - ${t("altLogo")}" loading="lazy" onerror="this.parentElement.hidden=true" /></div>`;
+          sleeve = `<div class="sleeve sleeve--logo"><img data-cover-img="${item.id}" src="${item.coverUrl}" alt="${item.title} - ${t("altLogo")}" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true" /></div>`;
         } else if (item.coverUrl) {
-          sleeve = `<div class="sleeve sleeve--square"><img data-cover-img="${item.id}" src="${item.coverUrl}" alt="${item.title} - ${t("altCover")}" loading="lazy" onerror="this.parentElement.hidden=true" /></div>`;
+          sleeve = `<div class="sleeve sleeve--square"><img data-cover-img="${item.id}" src="${item.coverUrl}" alt="${item.title} - ${t("altCover")}" loading="lazy" decoding="async" onerror="this.parentElement.hidden=true" /></div>`;
         } else {
           sleeve = `<div class="sleeve sleeve--blank" aria-hidden="true"><span class="reels"><i></i><i></i></span><span class="no mono">${no}</span></div>`;
         }
@@ -2342,7 +2339,7 @@
             <div class="dub__media" data-reveal="wipe">
               <div class="dub__frame" data-dub-frame="${dub.id}">
                 <button type="button" class="dub__facade" data-dub-load="${dub.id}" aria-label="${t("dubPlayAria")}: ${dub.title[currentLang]}">
-                  ${thumbMax ? `<img src="${thumbMax}" alt="${dub.title[currentLang]}" loading="lazy" onerror="if(this.src!=='${thumbHq}')this.src='${thumbHq}'" />` : ""}
+                  ${thumbMax ? `<img src="${thumbMax}" alt="${dub.title[currentLang]}" loading="lazy" decoding="async" onerror="if(this.src!=='${thumbHq}')this.src='${thumbHq}'" />` : ""}
                   <span class="dub__play">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
                     <span data-dub-play-label="${dub.id}">${t("dubPlayBtn")}</span>
@@ -2374,6 +2371,7 @@
       const dub = DUBBING_PROJECTS.find(d => d.id === dubId);
       const frame = document.querySelector(`[data-dub-frame="${dubId}"]`);
       if (!dub || !frame) return;
+      player.stopAll();
       const sep = dub.youtubeEmbedUrl.includes("?") ? "&" : "?";
       const src = `${dub.youtubeEmbedUrl}${sep}autoplay=1&playsinline=1&rel=0`;
       frame.innerHTML = `<iframe data-dub-iframe="${dub.id}" src="${src}" title="${dub.title[currentLang]}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
@@ -2418,6 +2416,8 @@
     }
 
     renderDubbingProjects();
+
+    let refreshScrollMetrics = () => {};
 
     function setLanguage(lang, opts = {}) {
       if (typeof stopLangScramble === "function") stopLangScramble();
@@ -2491,6 +2491,8 @@
           window.history.replaceState({}, "", url.pathname + url.search + url.hash);
         } catch (_) {}
       }
+
+      refreshScrollMetrics();
 
       if (opts.animate && typeof runLangSlotScramble === "function") {
         runLangSlotScramble();
@@ -2646,43 +2648,55 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     document.querySelectorAll("[data-section]").forEach(s => sectionObserver.observe(s));
 
-    const scrollEls = [...document.querySelectorAll("[data-scroll]")];
+    /* ZOPTYMALIZOWANY SCROLL (BRAK LAYOUT THRASHING) */
+    const scrollItems = [...document.querySelectorAll("[data-scroll]")].map(el => ({
+      el,
+      ref: el.closest("section, footer") || el.parentElement,
+      sy: parseFloat(el.dataset.scrollY) || 0,
+      sx: parseFloat(el.dataset.scrollX) || 0,
+      srot: parseFloat(el.dataset.scrollRot) || 0,
+      sscale: parseFloat(el.dataset.scrollScale) || 0
+    }));
+    const uniqueScrollRefs = [...new Set(scrollItems.map(item => item.ref))];
     const progEl = document.querySelector(".hdr__prog");
     let scrollTicking = false;
     let currentScrollY = window.scrollY || 0;
+    let viewportH = window.innerHeight || 1;
+    let maxScroll = Math.max(0, document.documentElement.scrollHeight - viewportH);
 
     function updateScrollEffects() {
       scrollTicking = false;
       currentScrollY = window.scrollY || 0;
-      const vh = window.innerHeight || 1;
-      const max = document.documentElement.scrollHeight - vh;
-      progEl.style.transform = `scaleX(${max > 0 ? (currentScrollY / max).toFixed(4) : 0})`;
+      progEl.style.transform = `scaleX(${maxScroll > 0 ? Math.min(1, Math.max(0, currentScrollY / maxScroll)).toFixed(4) : 0})`;
 
       if (reducedMotion.matches) return;
 
-      scrollEls.forEach(el => {
-        const ref = el.closest("section, footer") || el.parentElement;
-        const r = ref.getBoundingClientRect();
-        if (r.bottom < -260 || r.top > vh + 260) return;
+      /* 1. Faza odczytu DOM (tylko raz na sekcję) */
+      const rectMap = new Map();
+      for (let i = 0; i < uniqueScrollRefs.length; i++) {
+        const ref = uniqueScrollRefs[i];
+        rectMap.set(ref, ref.getBoundingClientRect());
+      }
 
-        const delta = (r.top + r.height * 0.5 - vh * 0.5);
-        const norm = Math.max(-1.5, Math.min(1.5, delta / vh));
+      /* 2. Faza zapisu DOM */
+      for (let i = 0; i < scrollItems.length; i++) {
+        const item = scrollItems[i];
+        const r = rectMap.get(item.ref);
+        if (!r || r.bottom < -260 || r.top > viewportH + 260) continue;
 
-        const sy = parseFloat(el.dataset.scrollY) || 0;
-        const sx = parseFloat(el.dataset.scrollX) || 0;
-        const srot = parseFloat(el.dataset.scrollRot) || 0;
-        const sscale = parseFloat(el.dataset.scrollScale) || 0;
+        const delta = (r.top + r.height * 0.5 - viewportH * 0.5);
+        const norm = Math.max(-1.5, Math.min(1.5, delta / viewportH));
 
-        const ty = (-delta * sy).toFixed(1);
-        const tx = (-delta * sx).toFixed(1);
+        const ty = (-delta * item.sy).toFixed(1);
+        const tx = (-delta * item.sx).toFixed(1);
         let tr = `translate3d(${tx}px, ${ty}px, 0)`;
-        if (srot) tr += ` rotate(${(-norm * srot).toFixed(2)}deg)`;
-        if (sscale) {
-          const sc = Math.max(0.75, Math.min(1.25, 1 + (-norm * sscale)));
+        if (item.srot) tr += ` rotate(${(-norm * item.srot).toFixed(2)}deg)`;
+        if (item.sscale) {
+          const sc = Math.max(0.75, Math.min(1.25, 1 + (-norm * item.sscale)));
           tr += ` scale(${sc.toFixed(3)})`;
         }
-        el.style.transform = tr;
-      });
+        item.el.style.transform = tr;
+      }
     }
 
     const requestScrollFrame = () => {
@@ -2691,10 +2705,19 @@
         requestAnimationFrame(updateScrollEffects);
       }
     };
+
+    refreshScrollMetrics = () => {
+      viewportH = window.innerHeight || 1;
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - viewportH);
+      requestScrollFrame();
+    };
+
     window.addEventListener("scroll", requestScrollFrame, { passive: true });
-    window.addEventListener("resize", requestScrollFrame, { passive: true });
+    window.addEventListener("resize", refreshScrollMetrics, { passive: true });
+    window.addEventListener("load", refreshScrollMetrics, { passive: true });
     updateScrollEffects();
 
+    /* ZOPTYMALIZOWANE PARTICLES (~30 FPS, OGRANICZONY DPR) */
     (function initParticles() {
       const canvas = document.getElementById("bg-particles");
       if (!canvas) return;
@@ -2711,28 +2734,30 @@
       let width = 0, height = 0, dpr = 1;
       let particles = [];
       let rafId = null;
+      let lastFrame = 0;
+      const FRAME_MS = 33;
 
       function seedParticles() {
-        const count = Math.min(72, Math.max(32, Math.floor((width * height) / 22000)));
+        const count = Math.min(54, Math.max(24, Math.floor((width * height) / 28000)));
         particles = Array.from({ length: count }, (_, i) => {
           const depth = 0.2 + Math.random() * 0.8;
           const color = palette[i % 9 === 0 ? 3 : i % 5 === 0 ? 2 : i % 2 === 0 ? 1 : 0];
           return {
             x: Math.random() * width,
             y: Math.random() * height,
-            r: 0.7 + depth * 1.45,
+            size: 1.4 + depth * 2.2,
             depth,
-            vx: (Math.random() - 0.5) * 0.14 * depth,
-            vy: -(0.06 + Math.random() * 0.14) * depth,
+            vx: (Math.random() - 0.5) * 0.26 * depth,
+            vy: -(0.12 + Math.random() * 0.26) * depth,
             phase: Math.random() * Math.PI * 2,
-            twinkle: 0.008 + Math.random() * 0.016,
+            twinkle: 0.016 + Math.random() * 0.03,
             color
           };
         });
       }
 
       function resize() {
-        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         width = window.innerWidth;
         height = window.innerHeight;
         canvas.width = Math.floor(width * dpr);
@@ -2762,23 +2787,25 @@
           if (py < 0) py += height;
 
           const alpha = (0.18 + 0.52 * (0.5 + 0.5 * Math.sin(p.phase))) * (0.45 + p.depth * 0.55);
-          ctx.fillStyle = `${p.color}${alpha.toFixed(3)})`;
-
-          ctx.beginPath();
-          ctx.arc(p.x, py, p.r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = `${p.color}${alpha.toFixed(2)})`;
+          ctx.fillRect(p.x, py, p.size, p.size);
         }
       }
 
-      function tick() {
-        draw(true);
+      function tick(now) {
         rafId = requestAnimationFrame(tick);
+        if (now - lastFrame < FRAME_MS) return;
+        lastFrame = now;
+        draw(true);
       }
 
       function syncMotion() {
         if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         if (reducedMotion.matches || document.hidden) draw(false);
-        else rafId = requestAnimationFrame(tick);
+        else {
+          lastFrame = 0;
+          rafId = requestAnimationFrame(tick);
+        }
       }
 
       window.addEventListener("resize", resize, { passive: true });
