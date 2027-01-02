@@ -820,8 +820,43 @@
       position: relative; aspect-ratio: 16 / 9; background: var(--ink);
       border: 1px solid var(--ink);
       box-shadow: 0 24px 50px -28px rgba(10, 9, 18, .45);
+      overflow: hidden;
     }
     .dub__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    .dub__facade {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      display: grid; place-items: center;
+      padding: 0; margin: 0; border: 0;
+      background: var(--ink); color: var(--paper);
+      cursor: pointer; touch-action: pan-y;
+    }
+    .dub__facade img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; opacity: .78;
+      transition: transform .7s var(--ease), opacity .35s var(--ease);
+    }
+    .dub__facade::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(10, 9, 18, .12) 0%, rgba(10, 9, 18, .58) 100%);
+      pointer-events: none;
+    }
+    .dub__facade:hover img, .dub__facade:focus-visible img { transform: scale(1.03); opacity: .9; }
+    .dub__play {
+      position: relative; z-index: 2;
+      display: inline-flex; align-items: center; gap: 12px;
+      height: 54px; padding: 0 22px;
+      background: var(--paper); color: var(--ink);
+      border: 1px solid var(--ink);
+      font: 700 12px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase;
+      box-shadow: 0 14px 36px -10px rgba(10, 9, 18, .75);
+      transition: background-color .25s var(--ease), color .25s var(--ease), transform .25s var(--ease);
+    }
+    .dub__play svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+    .dub__facade:hover .dub__play, .dub__facade:focus-visible .dub__play {
+      background: var(--signal); color: var(--paper); border-color: var(--signal);
+      transform: scale(1.03);
+    }
+    .dub__facade:active .dub__play { transform: scale(.96); }
     .dub__cap {
       display: flex; justify-content: space-between; gap: 12px; padding: 10px 0;
       border-bottom: 1px solid var(--ink);
@@ -1770,7 +1805,9 @@
         "legalH2": "Pamięć przeglądarki i zasoby zewnętrzne",
         "legalP2": "Strona nie używa reklam ani narzędzi analityki marketingowej. W pamięci lokalnej przeglądarki (localStorage) zapisywany jest wyłącznie wybrany język interfejsu (PL/EN). Serwis korzysta z zewnętrznych zasobów: czcionek Google Fonts oraz osadzonego odtwarzacza YouTube (iframe), które mogą nawiązywać połączenie z serwerami swoich dostawców.",
         "legalH3": "Zasady współpracy",
-        "legalP3": "Standardowy czas realizacji wynosi 3-5 dni roboczych (zależnie od liczby śladów i zakresu projektu). Wycena, liczba darmowych poprawek oraz formaty plików wynikowych (standardowo WAV 24-bit/48kHz i MP3 320kbps) są potwierdzane indywidualnie przed rozpoczęciem pracy."
+        "legalP3": "Standardowy czas realizacji wynosi 3-5 dni roboczych (zależnie od liczby śladów i zakresu projektu). Wycena, liczba darmowych poprawek oraz formaty plików wynikowych (standardowo WAV 24-bit/48kHz i MP3 320kbps) są potwierdzane indywidualnie przed rozpoczęciem pracy.",
+        "dubPlayBtn": "Odtwórz podgląd",
+        "dubPlayAria": "Odtwórz wideo"
       },
       "en": {
         "metaTitle": "LRStudio | Lyrical Redemption Studio - Mixing, Mastering & Dubbing",
@@ -1867,7 +1904,9 @@
         "legalH2": "Browser Storage & External Resources",
         "legalP2": "This site does not run ads or marketing analytics trackers. Browser localStorage is used strictly to remember your selected language (PL/EN). The page loads external resources from Google Fonts and an embedded YouTube player (iframe), which may connect directly to their respective providers.",
         "legalH3": "Working Terms",
-        "legalP3": "Typical turnaround is 3-5 business days depending on track count and project scope. Pricing, included revisions, and delivery formats (typically 24-bit/48kHz WAV and 320kbps MP3) are confirmed individually before work begins."
+        "legalP3": "Typical turnaround is 3-5 business days depending on track count and project scope. Pricing, included revisions, and delivery formats (typically 24-bit/48kHz WAV and 320kbps MP3) are confirmed individually before work begins.",
+        "dubPlayBtn": "Play preview",
+        "dubPlayAria": "Play video"
       }
     };
 
@@ -2308,14 +2347,28 @@
     // =====================================================================
     const dubbingContainer = document.getElementById("dubbing-container");
 
+    function getYoutubeId(url) {
+      const m = String(url || "").match(/\/embed\/([^?&/]+)/);
+      return m ? m[1] : "";
+    }
+
     function renderDubbingProjects() {
       dubbingContainer.innerHTML = DUBBING_PROJECTS.map(dub => {
         const roles = dub.role[currentLang].split("•").map(r => r.trim()).filter(Boolean);
+        const ytId = getYoutubeId(dub.youtubeEmbedUrl);
+        const thumbMax = ytId ? `https://i.ytimg.com/vi/${ytId}/maxresdefault.jpg` : "";
+        const thumbHq = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : "";
         return `
           <article class="dub" data-dub="${dub.id}">
             <div class="dub__media" data-reveal="wipe">
-              <div class="dub__frame">
-                <iframe data-dub-iframe="${dub.id}" src="${dub.youtubeEmbedUrl}" title="${dub.title[currentLang]}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+              <div class="dub__frame" data-dub-frame="${dub.id}">
+                <button type="button" class="dub__facade" data-dub-load="${dub.id}" aria-label="${t("dubPlayAria")}: ${dub.title[currentLang]}">
+                  ${thumbMax ? `<img src="${thumbMax}" alt="${dub.title[currentLang]}" loading="lazy" onerror="if(this.src!=='${thumbHq}')this.src='${thumbHq}'" />` : ""}
+                  <span class="dub__play">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg>
+                    <span data-dub-play-label="${dub.id}">${t("dubPlayBtn")}</span>
+                  </span>
+                </button>
               </div>
               <div class="dub__cap mono"><span data-dub-cap-l="${dub.id}">${t("dubCapLeft")}</span><span data-dub-cap-r="${dub.id}">${t("dubCapRight")}</span></div>
               <p class="dub__tip" data-dub-tip="${dub.id}">${t("dubTip")}</p>
@@ -2338,10 +2391,26 @@
       }).join("");
     }
 
+    function loadDubbingIframe(dubId) {
+      const dub = DUBBING_PROJECTS.find(d => d.id === dubId);
+      const frame = document.querySelector(`[data-dub-frame="${dubId}"]`);
+      if (!dub || !frame) return;
+      const sep = dub.youtubeEmbedUrl.includes("?") ? "&" : "?";
+      const src = `${dub.youtubeEmbedUrl}${sep}autoplay=1&playsinline=1&rel=0`;
+      frame.innerHTML = `<iframe data-dub-iframe="${dub.id}" src="${src}" title="${dub.title[currentLang]}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    dubbingContainer.addEventListener("click", e => {
+      const btn = e.target.closest("[data-dub-load]");
+      if (btn) loadDubbingIframe(btn.dataset.dubLoad);
+    });
+
     function updateDubbingLanguage() {
       DUBBING_PROJECTS.forEach(dub => {
         const roles = dub.role[currentLang].split("•").map(r => r.trim()).filter(Boolean);
         const iframe = document.querySelector(`[data-dub-iframe="${dub.id}"]`);
+        const facade = document.querySelector(`[data-dub-load="${dub.id}"]`);
+        const playLabel = document.querySelector(`[data-dub-play-label="${dub.id}"]`);
         const capL = document.querySelector(`[data-dub-cap-l="${dub.id}"]`);
         const capR = document.querySelector(`[data-dub-cap-r="${dub.id}"]`);
         const tip = document.querySelector(`[data-dub-tip="${dub.id}"]`);
@@ -2352,6 +2421,12 @@
         const visit = document.querySelector(`[data-dub-visit="${dub.id}"]`);
 
         if (iframe) iframe.title = dub.title[currentLang];
+        if (facade) {
+          facade.setAttribute("aria-label", `${t("dubPlayAria")}: ${dub.title[currentLang]}`);
+          const img = facade.querySelector("img");
+          if (img) img.alt = dub.title[currentLang];
+        }
+        if (playLabel) playLabel.textContent = t("dubPlayBtn");
         if (capL) capL.textContent = t("dubCapLeft");
         if (capR) capR.textContent = t("dubCapRight");
         if (tip) tip.innerHTML = t("dubTip");
